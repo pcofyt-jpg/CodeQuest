@@ -764,7 +764,7 @@ export const course2: Lesson[] = [
       "Чтобы картинки никогда не были шире экрана, добавь правило img { max-width: 100%; }.",
     ],
     additions: {
-      css: "\n/* Урок 9: карточки фиксированной ширины — на телефоне они не помещаются */\n.card {\n  flex: none;\n  width: 220px;\n}\n",
+      css: "\n.card {\n  flex: none;\n  width: 220px;\n}\n",
     },
     focusFile: "css",
     hints: [

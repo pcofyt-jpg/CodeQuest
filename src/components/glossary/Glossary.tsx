@@ -177,7 +177,7 @@ export function GlossaryDrawer({
             ref={closeRef}
             type="button"
             onClick={onClose}
-            className="rounded-lg px-3 py-1.5 font-semibold text-route hover:bg-route-soft"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg px-3 py-1.5 font-semibold text-route hover:bg-route-soft"
           >
             Закрыть
           </button>

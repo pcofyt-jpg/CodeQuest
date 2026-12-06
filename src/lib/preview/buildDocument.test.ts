@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildPreviewDocument, PREVIEW_CSP, toUserJsLine } from "./buildDocument";
+import type { Check } from "@/content/lessons/types";
 
 const files = { html: "<h1>Привет</h1>", css: "h1 { color: red; }", js: "const a = 1;\nconsole.log(a);" };
 
@@ -49,6 +50,42 @@ describe("errorLine", () => {
     const { errorLine } = await import("./buildDocument");
     const built = buildPreviewDocument({ html: "", css: "", js: "let n = 0;\nwhile (true) {\n  n++;\n}" }, { token: "t" });
     expect(errorLine(built, "Uncaught Error: __CQ_INFINITE_LOOP__:0", 5)).toBe(2);
+  });
+});
+
+describe("проверки раскладки и colorFromVar в скрипте", () => {
+  it("скрипт проверки разбирается и не шлёт результат при нулевой ширине", () => {
+    const colorCheck: Check = {
+      kind: "colorFromVar",
+      selector: "h1",
+      property: "color",
+      variable: "--accent",
+      scope: ":root",
+      valueMustBeColor: true,
+      sourceMustUseVar: true,
+      allowInherited: false,
+      allowFallback: false,
+      minContrast: 3,
+      minContrastCompare: "unrounded",
+      uncomputableBackground: "skip",
+      message: "Заголовок берёт тёмный цвет из --accent",
+      fix: "Проверь, что в :root у --accent тёмный цвет, например #c74d38. Потом в CSS у h1 напиши color: var(--accent);",
+    };
+    const built = buildPreviewDocument(
+      { html: "<h1>x</h1>", css: "", js: "" },
+      {
+        token: "t",
+        checks: [
+          colorCheck,
+          { kind: "styleMatches", selector: ".gallery", property: "grid-template-columns", pattern: "px", message: "колонки", fix: "grid-template-columns: repeat(3, 1fr);" },
+        ],
+      },
+    );
+    expect(built.html).toContain("function runColorFromVar");
+    expect(built.html).toContain("window.innerWidth <= 0) return");
+    const start = built.html.indexOf("(function (cfg)");
+    const script = built.html.slice(start, built.html.indexOf("</script>", start));
+    expect(() => new Function(script)).not.toThrow();
   });
 });
 

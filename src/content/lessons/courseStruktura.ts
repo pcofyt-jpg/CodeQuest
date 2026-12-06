@@ -622,7 +622,7 @@ nav a {
     checks: [
       { kind: "count", selector: "main", min: 1, max: 1, message: "Один <main>", fix: "Удали лишние </main> и <main> между разделами." },
       { kind: "count", selector: ".cards > .card", min: 3, max: 3, message: "Три карточки с классом card", fix: "Исправь класс kard и закрой карточку «Море» тегом </div>." },
-      { kind: "styleIs", selector: "#title", property: "color", values: ["rgb(143, 124, 245)"], message: "Заголовок сиреневый", fix: "В CSS замени .title на #title." },
+      { kind: "styleIs", selector: "#title", property: "color", values: ["rgb(143, 124, 245)", "rgb(106, 90, 205)"], message: "Заголовок сиреневый", fix: "В CSS замени .title на #title." },
       { kind: "structureOk", message: "Помощник в консоли молчит", fix: "Посмотри подсказки в консоли." },
     ],
     learned: [
