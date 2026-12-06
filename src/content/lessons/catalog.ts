@@ -260,7 +260,7 @@ h1 {
     hints: [
       "Цвет фона задаёт свойство background-color, а цвет текста — свойство color.",
       "Заменяй только слово перед точкой с запятой: background-color: lavender;",
-      "Попробуй так: в body напиши background-color: midnightblue; и color: white; а в h1 — color: gold;",
+      "Попробуй так: в body напиши background-color: lavender; и color: navy; а в h1 — color: navy;",
     ],
     practice: [
       {
@@ -293,7 +293,7 @@ h1 {
         property: "color",
         values: ["rgb(0, 0, 0)"],
         message: "Цвет заголовка больше не чёрный",
-        fix: "В правиле h1 замени black на другой цвет, например tomato. Проверь, что после цвета стоит точка с запятой.",
+        fix: "В правиле h1 замени black на другой цвет, например navy. Проверь, что после цвета стоит точка с запятой.",
       },
     ],
     learned: [

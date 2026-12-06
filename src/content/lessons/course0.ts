@@ -66,7 +66,7 @@ export const course0: Lesson[] = [
     ],
     starter: {
       html: "<h1>Привет!</h1>\n<p>Это моя первая страница.</p>\n",
-      css: "h1 {\n  color: tomato;\n}\n",
+      css: "h1 {\n  color: #c74d38;\n}\n",
       js: "",
     },
     focusFile: "html",

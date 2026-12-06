@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { courseLessons, getLessonIndex, lessons } from "@/content/lessons/catalog";
 import { ImagesDrawer } from "@/components/images/ImagesDrawer";
 import { PythonPanel, usePythonChecks } from "@/components/python/PythonPanel";
@@ -13,6 +13,7 @@ import { courseLabel, courses } from "@/content/courses";
 import { attemptsStore } from "@/lib/lessons/attempts";
 import { useHydrated, useProgress } from "@/lib/progress/useProgress";
 import { lessonCheckpoint, lessonStarter } from "@/lib/lessons/projectFlow";
+import { isProjectReviewLesson } from "@/lib/lessons/solutionReview";
 import { GlossaryDrawer, GlossaryProvider } from "@/components/glossary/Glossary";
 import { CodeEditor } from "./CodeEditor";
 import { ResultPanel } from "./ResultPanel";
@@ -113,6 +114,7 @@ function Workspace({ lesson, index, completedSlugs, starter, checkpoint, initial
     [lesson.lang],
   );
   const [files, setFiles] = useState<ProjectFiles>(initialFiles);
+  const openedFiles = useRef(initialFiles);
   const isPython = lesson.lang === "python";
   const [activeFile, setActiveFile] = useState<CodeFile>(isPython ? "py" : lesson.focusFile);
   const [hintsShown, setHintsShown] = useState(0);
@@ -138,18 +140,30 @@ function Workspace({ lesson, index, completedSlugs, starter, checkpoint, initial
     return () => window.clearTimeout(t);
   }, [files, lesson, lessonStart]);
 
+  // Счётчик разбора живёт только в памяти: открытие фиксирует код, уход из урока его стирает.
+  useEffect(() => {
+    attemptsStore.begin(lesson.slug, openedFiles.current);
+    return () => attemptsStore.clear(lesson.slug);
+  }, [lesson.slug]);
+
   // Засчитываем урок, когда все проверки пройдены; неудачи считаем для «Разбора решения».
   useEffect(() => {
     if (runner.outcome.status === "done" && runner.outcome.passed) {
       progressStore.markCompleted(lesson.slug, runner.outcome.files);
+      attemptsStore.noteCheck(lesson.slug, runner.outcome.files, true);
     } else if (runner.outcome.status === "done") {
-      attemptsStore.noteFailed(lesson.slug);
+      attemptsStore.noteCheck(lesson.slug, runner.outcome.files, false);
     }
   }, [runner.outcome, lesson.slug]);
   const failedAttempts = useSyncExternalStore(
     attemptsStore.subscribe,
     () => attemptsStore.get(lesson.slug),
     () => 0,
+  );
+  const reviewAfterRestart = useSyncExternalStore(
+    attemptsStore.subscribe,
+    () => attemptsStore.allowsReviewDespiteComplete(lesson.slug),
+    () => false,
   );
 
   const handleChange = useCallback((file: CodeFile, value: string) => {
@@ -167,7 +181,13 @@ function Workspace({ lesson, index, completedSlugs, starter, checkpoint, initial
   const handleReset = () => {
     replaceCode(lessonStart);
     progressStore.clearDraft(lesson.slug);
+    attemptsStore.restart(lesson.slug, lessonStart);
   };
+
+  const plusBaseline =
+    isProjectReviewLesson(lesson.slug) && lesson.track === "project"
+      ? (checkpoint ?? lesson.starter ?? lessonStart)
+      : files;
 
   const handleCheckpoint = checkpoint ? () => replaceCode(checkpoint) : null;
 
@@ -223,6 +243,8 @@ function Workspace({ lesson, index, completedSlugs, starter, checkpoint, initial
             hintsShown={hintsShown}
             failedAttempts={failedAttempts}
             currentFiles={files}
+            plusBaseline={plusBaseline}
+            reviewAfterRestart={reviewAfterRestart}
             onShowHint={() => setHintsShown((n) => Math.min(n + 1, lesson.hints.length))}
             outcome={runner.outcome}
             onCheck={handleCheck}

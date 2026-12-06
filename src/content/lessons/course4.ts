@@ -395,8 +395,8 @@ section {
     title: "Переменные CSS",
     goal: "Ты вынесешь главный цвет сайта в переменную — и сможешь перекрасить сайт одной строкой.",
     explanation: [
-      "На этой странице один и тот же цвет #8f7cf5 написан в трёх местах. Захочешь сменить цвет — придётся искать его везде. Профессионалы выносят такие значения в переменные CSS.",
-      "Переменную объявляют в :root (это вся страница): --accent: #8f7cf5; — имя начинается с двух дефисов. Используют через var(): color: var(--accent);. Теперь цвет меняется в одном месте.",
+      "На этой странице один и тот же цвет #7666ca написан в трёх местах. Захочешь сменить цвет — придётся искать его везде. Профессионалы выносят такие значения в переменные CSS.",
+      "Переменную объявляют в :root (это вся страница): --accent: #7666ca; — имя начинается с двух дефисов. Используют через var(): color: var(--accent);. Теперь цвет меняется в одном месте.",
     ],
     newTerms: ["css-var"],
     practice: [
@@ -417,9 +417,9 @@ section {
       },
     ],
     steps: [
-      "Напиши в начале CSS: :root { --accent: #8f7cf5; }",
-      "Замени все три #8f7cf5 на var(--accent).",
-      "Попробуй поменять цвет в :root — перекрасится всё сразу.",
+      "Напиши в начале CSS: :root { --accent: #7666ca; }",
+      "Замени все три #7666ca на var(--accent).",
+      "Попробуй поставить у --accent в :root другой тёмный цвет, например #c74d38. Перекрасится всё сразу.",
     ],
     starter: {
       html: `<h1>Клуб любителей космоса</h1>
@@ -428,16 +428,16 @@ section {
 `,
       css: `${B}
 h1 {
-  color: #8f7cf5;
+  color: #7666ca;
 }
 
 p {
-  border-left: 4px solid #8f7cf5;
+  border-left: 4px solid #7666ca;
   padding-left: 8px;
 }
 
 button {
-  background-color: #8f7cf5;
+  background-color: #7666ca;
   color: white;
   border: none;
   padding: 10px 18px;
@@ -448,14 +448,29 @@ button {
     },
     focusFile: "css",
     hints: [
-      "Сначала объяви: :root { --accent: #8f7cf5; }",
-      "Потом в трёх местах вместо #8f7cf5 — var(--accent).",
+      "Сначала объяви: :root { --accent: #7666ca; }",
+      "Потом в трёх местах вместо #7666ca — var(--accent).",
       "Пример: h1 { color: var(--accent); }",
     ],
     checks: [
-      { kind: "source", file: "css", pattern: "--[\\w-]+\\s*:", message: "Объявлена переменная CSS", fix: "Напиши :root { --accent: #8f7cf5; }" },
-      { kind: "source", file: "css", pattern: "var\\(\\s*--", minMatches: 3, message: "Переменная используется в трёх местах", fix: "Замени три #8f7cf5 на var(--accent)." },
-      { kind: "styleIs", selector: "h1", property: "color", values: ["rgb(143, 124, 245)"], message: "Цвет заголовка сохранился", fix: "Проверь значение переменной: --accent: #8f7cf5;" },
+      { kind: "source", file: "css", pattern: "--[\\w-]+\\s*:", message: "Объявлена переменная CSS", fix: "Напиши :root { --accent: #7666ca; }" },
+      { kind: "source", file: "css", pattern: "var\\(\\s*--", minMatches: 3, message: "Переменная используется в трёх местах", fix: "Замени три #7666ca на var(--accent)." },
+      {
+        kind: "colorFromVar",
+        selector: "h1",
+        property: "color",
+        variable: "--accent",
+        scope: ":root",
+        valueMustBeColor: true,
+        sourceMustUseVar: true,
+        allowInherited: false,
+        allowFallback: false,
+        minContrast: 3,
+        minContrastCompare: "unrounded",
+        uncomputableBackground: "skip",
+        message: "Заголовок берёт тёмный цвет из --accent",
+        fix: "Проверь, что в :root у --accent тёмный цвет, например #c74d38. Потом в CSS у h1 напиши color: var(--accent);",
+      },
     ],
     learned: ["Переменная CSS: --имя: значение; в :root.", "Использование: var(--имя).", "Одно значение — одно место, где его менять."],
     quiz: [

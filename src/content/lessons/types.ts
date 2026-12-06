@@ -32,6 +32,26 @@ export type Check = CheckBase &
     | { kind: "stacked"; selector: string; direction: "vertical" | "horizontal" }
     /** вычисленный CSS-стиль равен одному из значений */
     | { kind: "styleIs"; selector: string; property: string; values: string[] }
+    /**
+     * Цвет элемента берётся из переменной CSS (CQ-037).
+     * Порог контраста хранится здесь, не в тексте для ребёнка.
+     * minContrastCompare: "unrounded" — с порогом сравнивается неокруглённое отношение.
+     * uncomputableBackground: "skip" — градиент или картинка не ставят ✗.
+     */
+    | {
+        kind: "colorFromVar";
+        selector: string;
+        property: "color";
+        variable: string;
+        scope: string;
+        valueMustBeColor: boolean;
+        sourceMustUseVar: boolean;
+        allowInherited: boolean;
+        allowFallback: boolean;
+        minContrast: number;
+        minContrastCompare: "unrounded";
+        uncomputableBackground: "skip";
+      }
     /** у элемента есть атрибут: не короче minLength и/или подходит под pattern */
     | { kind: "attr"; selector: string; attribute: string; minLength?: number; pattern?: string }
     /** ссылок вида href="#…" внутри selector не меньше min, и каждая ведёт на существующий id */
@@ -116,6 +136,12 @@ type LessonBase = {
   checks: Check[];
   /** чему научился ребёнок */
   learned: string[];
+  /**
+   * Пункты «Почему так» в разборе решения (CQ-032).
+   * Пустое или отсутствует — в разборе остаётся итог урока (learned).
+   * Утверждённых текстов пока нет, поле в уроках не заполняется.
+   */
+  why?: string[];
   /** короткий тест после урока */
   quiz: QuizQuestion[];
   /** короткие задания «Попробуй» перед основным заданием */

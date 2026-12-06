@@ -1,4 +1,5 @@
 import type { Check, ProjectFiles } from "@/content/lessons/types";
+import { COLOR_FROM_VAR_DOM_SOURCE, COLOR_FROM_VAR_SOURCE } from "@/lib/checks/colorFromVar";
 import { INFINITE_LOOP_MARKER, loopRuntime, parseLoopError, protectLoops } from "./loopProtect";
 import { resolveLibraryImages } from "@/content/images";
 
@@ -64,6 +65,38 @@ function escapeClosingTag(text: string, tag: "style" | "script"): string {
 function bridgeScript(config: { token: string; checks: DomCheck[] | null; marker: string }): string {
   return `(function (cfg) {
   "use strict";
+  ${COLOR_FROM_VAR_SOURCE}
+  ${COLOR_FROM_VAR_DOM_SOURCE}
+  var LAYOUT_KINDS = { styleMatches: 1, noOverflow: 1, stacked: 1 };
+  function needsLayout(checks) {
+    for (var i = 0; i < checks.length; i++) if (LAYOUT_KINDS[checks[i].kind]) return true;
+    return false;
+  }
+  // Проверки раскладки — только после ненулевой ширины и отрисовки кадра (CQ-022).
+  // Ширина 0 не считается проходом и не отправляет результат: проверка ждёт кадр.
+  function framePainted() {
+    var tries = 0;
+    function paintTwice() {
+      return new Promise(function (resolve) {
+        requestAnimationFrame(function () { requestAnimationFrame(resolve); });
+      });
+    }
+    return (async function () {
+      while (tries < 40) {
+        if (window.innerWidth > 0) {
+          await paintTwice();
+          if (window.innerWidth > 0) {
+            void document.documentElement.offsetWidth;
+            await paintTwice();
+            return window.innerWidth > 0;
+          }
+        }
+        await wait(50);
+        tries++;
+      }
+      return false;
+    })();
+  }
   var parentWin = window.parent;
   function send(msg) {
     msg.cq = "preview"; msg.token = cfg.token;
@@ -237,6 +270,8 @@ function bridgeScript(config: { token: string; checks: DomCheck[] | null; marker
         el = document.querySelector(c.selector);
         if (!el) return false;
         return c.values.indexOf(getComputedStyle(el).getPropertyValue(c.property).trim()) !== -1;
+      case "colorFromVar":
+        return runColorFromVar(c);
       case "attr":
         el = document.querySelector(c.selector);
         if (!el) return false;
@@ -312,11 +347,17 @@ function bridgeScript(config: { token: string; checks: DomCheck[] | null; marker
   }
   window.addEventListener("load", function () {
     yieldTask().then(async function () {
+      if (needsLayout(cfg.checks)) {
+        var ready = await framePainted();
+        if (!ready || window.innerWidth <= 0) return;
+      }
       var results = [];
       for (var k = 0; k < cfg.checks.length; k++) {
+        if (LAYOUT_KINDS[cfg.checks[k].kind] && window.innerWidth <= 0) return;
         try { results.push(await runOne(cfg.checks[k])); }
         catch (e) { results.push(false); }
       }
+      if (needsLayout(cfg.checks) && window.innerWidth <= 0) return;
       send({ type: "checks", results: results });
     });
   });

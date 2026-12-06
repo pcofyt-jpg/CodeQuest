@@ -1,7 +1,7 @@
 {
   "kak-ustroen-sajt": {
     "html": "<h1>Всем привет, я учусь кодить!</h1>\n<p>Это моя первая страница.</p>\n",
-    "css": "h1 {\n  color: tomato;\n}\n",
+    "css": "h1 {\n  color: #c74d38;\n}\n",
     "js": ""
   },
   "klaviatura": {
@@ -116,7 +116,7 @@
   },
   "telefon": {
     "html": "<header>\n  <h1>Мой футбол</h1>\n  <nav>\n    <a href=\"#o-sebe\">О себе</a>\n    <a href=\"#lyublyu\">Что я люблю</a>\n    <a href=\"#galereya\">Галерея</a>\n    <a href=\"#pozicii\">Позиции</a>\n  </nav>\n</header>\n\n<main>\n  <section id=\"o-sebe\">\n    <h2>О себе</h2>\n    <p>Я играю в футбол с семи лет. Здесь я расскажу, за что люблю эту игру.</p>\n  </section>\n\n  <section id=\"lyublyu\">\n    <h2>Что мне нравится</h2>\n    <ul>\n      <li>Забивать голы</li>\n      <li>Играть в команде</li>\n      <li>Смотреть матчи с папой</li>\n    </ul>\n  </section>\n\n  <section id=\"galereya\">\n    <h2>Галерея</h2>\n    <img src=\"kartinki/myach.svg\" alt=\"Футбольный мяч\">\n  </section>\n\n  <section id=\"pozicii\">\n    <h2>Позиции в команде</h2>\n    <div class=\"cards\">\n      <div class=\"card\">\n        <h3>Вратарь</h3>\n        <p>Ловит мяч и защищает ворота.</p>\n      </div>\n      <div class=\"card\">\n        <h3>Защитник</h3>\n        <p>Отбирает мяч у соперников.</p>\n      </div>\n      <div class=\"card\">\n        <h3>Нападающий</h3>\n        <p>Забивает голы.</p>\n      </div>\n    </div>\n  </section>\n</main>\n\n<footer>\n  <p>Сайт сделан в CodeQuest</p>\n</footer>\n",
-    "css": "body {\n  font-family: Verdana, sans-serif;\n  margin: 0;\n  background-color: #f1f3f5;\n  color: #212529;\n}\n\nsection {\n  background-color: white;\n  padding: 16px;\n  margin-bottom: 16px;\n  border-radius: 12px;\n}\n\nmain {\n  max-width: 700px;\n  margin: 0 auto;\n  padding: 16px;\n}\n\nsection {\n  border: 2px solid #dee2e6;\n}\n\n.cards {\n  display: flex;\n  gap: 16px;\n}\n\n.card {\n  background-color: #e7f5ff;\n  padding: 12px;\n  border-radius: 10px;\n}\n\nheader {\n  text-align: center;\n  background-color: #2b8a3e;\n  color: white;\n  padding: 16px;\n}\n\nnav {\n  display: flex;\n  justify-content: center;\n  gap: 16px;\n}\n\nnav a {\n  color: white;\n}\n\n/* Урок 9: карточки фиксированной ширины — на телефоне они не помещаются */\n.card {\n  flex: none;\n  width: 220px;\n}\n\n.cards {\n  flex-wrap: wrap;\n}\n\nnav {\n  flex-wrap: wrap;\n}\n\nimg {\n  max-width: 100%;\n}\n\n@media (max-width: 600px) {\n  h1 {\n    font-size: 24px;\n  }\n\n  .card {\n    width: 100%;\n  }\n}\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  margin: 0;\n  background-color: #f1f3f5;\n  color: #212529;\n}\n\nsection {\n  background-color: white;\n  padding: 16px;\n  margin-bottom: 16px;\n  border-radius: 12px;\n}\n\nmain {\n  max-width: 700px;\n  margin: 0 auto;\n  padding: 16px;\n}\n\nsection {\n  border: 2px solid #dee2e6;\n}\n\n.cards {\n  display: flex;\n  gap: 16px;\n}\n\n.card {\n  background-color: #e7f5ff;\n  padding: 12px;\n  border-radius: 10px;\n}\n\nheader {\n  text-align: center;\n  background-color: #2b8a3e;\n  color: white;\n  padding: 16px;\n}\n\nnav {\n  display: flex;\n  justify-content: center;\n  gap: 16px;\n}\n\nnav a {\n  color: white;\n}\n\n.card {\n  flex: none;\n  width: 220px;\n}\n\n.cards {\n  flex-wrap: wrap;\n}\n\nnav {\n  flex-wrap: wrap;\n}\n\nimg {\n  max-width: 100%;\n}\n\n@media (max-width: 600px) {\n  h1 {\n    font-size: 24px;\n  }\n\n  .card {\n    width: 100%;\n  }\n}\n",
     "js": ""
   },
   "pochini-verstku": {
@@ -351,7 +351,7 @@
   },
   "najdi-vse-oshibki": {
     "html": "<header>\n  <h1 id=\"title\">Клуб юных художников</h1>\n</header>\n\n<main>\n  <section id=\"o-klube\">\n    <h2>Наш клуб</h2>\n    <p>Мы рисуем по субботам.</p>\n  </section>\n\n  <section id=\"raboty\">\n    <h2>Работы</h2>\n    <div class=\"cards\">\n      <div class=\"card\">Закат</div>\n      <div class=\"card\">Кот</div>\n      <div class=\"card\">Море</div>\n    </div>\n  </section>\n</main>\n",
-    "css": "body {\n  font-family: Verdana, sans-serif;\n  margin: 16px;\n}\n\n#title {\n  color: #8f7cf5;\n}\n\n.cards {\n  display: flex;\n  gap: 12px;\n}\n\n.card {\n  background-color: #fff3bf;\n  padding: 12px;\n  border-radius: 10px;\n}\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  margin: 16px;\n}\n\n#title {\n  color: slateblue;\n}\n\n.cards {\n  display: flex;\n  gap: 12px;\n}\n\n.card {\n  background-color: #fff3bf;\n  padding: 12px;\n  border-radius: 10px;\n}\n",
     "js": ""
   },
   "po-sheme": {
@@ -366,7 +366,7 @@
   },
   "z1-cveta": {
     "html": "<h1>Моё лето</h1>\n<p>Я ездил на море.</p>\n<p>Я научился плавать.</p>\n",
-    "css": "/* Задача: фон lightyellow, заголовок tomato, абзацы navy */\nbody {\n  background-color: lightyellow;\n}\n\nh1 {\n  color: tomato;\n}\n\np {\n  color: navy;\n}\n",
+    "css": "/* Задача: фон lightyellow, заголовок firebrick, абзацы navy */\nbody {\n  background-color: lightyellow;\n}\n\nh1 {\n  color: firebrick;\n}\n\np {\n  color: navy;\n}\n",
     "js": ""
   },
   "z1-kartochka": {
@@ -471,7 +471,7 @@
   },
   "pro-peremennye": {
     "html": "<h1>Клуб любителей космоса</h1>\n<p>Встречаемся по пятницам.</p>\n<button>Записаться</button>\n",
-    "css": ":root {\n  --accent: #8f7cf5;\n}\n\nbody {\n  font-family: Verdana, sans-serif;\n  margin: 16px;\n}\n\nh1 {\n  color: var(--accent);\n}\n\np {\n  border-left: 4px solid var(--accent);\n  padding-left: 8px;\n}\n\nbutton {\n  background-color: var(--accent);\n  color: white;\n  border: none;\n  padding: 10px 18px;\n  border-radius: 10px;\n}\n",
+    "css": ":root {\n  --accent: #7666ca;\n}\n\nbody {\n  font-family: Verdana, sans-serif;\n  margin: 16px;\n}\n\nh1 {\n  color: var(--accent);\n}\n\np {\n  border-left: 4px solid var(--accent);\n  padding-left: 8px;\n}\n\nbutton {\n  background-color: var(--accent);\n  color: white;\n  border: none;\n  padding: 10px 18px;\n  border-radius: 10px;\n}\n",
     "js": ""
   },
   "pro-plavnost": {
