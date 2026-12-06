@@ -38,7 +38,7 @@ export function SolutionReview({
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="mt-2 inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-xl bg-sun px-4 py-2 font-semibold text-on-accent"
+            className="mt-2 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl bg-sun px-4 py-2 font-semibold text-on-accent"
           >
             Открыть разбор
           </button>
