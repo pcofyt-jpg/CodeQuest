@@ -68,6 +68,15 @@ describe("colorFromVar: контраст без округления и несч
     expect(solid).toEqual({ kind: "color", r: 230, g: 230, b: 250 });
   });
 
+  it("transparent и альфа меньше 1 не проходят, непрозрачный #7666ca проходит", () => {
+    const white = { r: 255, g: 255, b: 255 };
+    const purple = { r: 118, g: 102, b: 202 };
+    expect(h.foregroundPassesContrast({ ...purple, a: 1 }, white, 3)).toBe(true);
+    expect(h.foregroundPassesContrast({ ...purple, a: 0.5 }, white, 3)).toBe(false);
+    expect(h.foregroundPassesContrast({ r: 0, g: 0, b: 0, a: 0 }, white, 3)).toBe(false);
+    expect(h.foregroundPassesContrast(null, white, 3)).toBe(false);
+  });
+
   it("полупрозрачный фон смешивается с белым", () => {
     const mixed = h.resolveBackground([{ image: "none", color: { r: 0, g: 0, b: 0, a: 0.5 } }]);
     expect(mixed.kind).toBe("color");
@@ -80,6 +89,8 @@ describe("colorFromVar: скрипт предпросмотра", () => {
     expect(COLOR_FROM_VAR_SOURCE).toContain("function contrastMeets");
     expect(COLOR_FROM_VAR_SOURCE).not.toContain("toFixed");
     expect(COLOR_FROM_VAR_DOM_SOURCE).toContain("function runColorFromVar");
+    expect(COLOR_FROM_VAR_DOM_SOURCE).toContain("foregroundPassesContrast");
+    expect(COLOR_FROM_VAR_SOURCE).toContain("!(fg.a >= 1)");
     expect(COLOR_FROM_VAR_DOM_SOURCE).toContain("uncomputableBackground");
   });
 });

@@ -133,6 +133,11 @@ function contrastRatio(fg, bg) {
 function contrastMeets(ratio, min) {
   return ratio >= min;
 }
+function foregroundPassesContrast(fg, bg, min) {
+  // D30: transparent и альфа < 1 — это ✗, даже если непрозрачный вариант того же RGB прошёл бы 3:1.
+  if (!fg || !(fg.a >= 1)) return false;
+  return contrastMeets(contrastRatio(fg, bg), min);
+}
 function parseHexColor(hex) {
   var h = String(hex || "").replace("#", "").trim();
   if (h.length === 3) h = h.charAt(0) + h.charAt(0) + h.charAt(1) + h.charAt(1) + h.charAt(2) + h.charAt(2);
@@ -219,8 +224,7 @@ function runColorFromVar(c) {
   var bg = backgroundOf(el);
   if (bg.kind === "skip") return c.uncomputableBackground === "skip";
   var fg = parseComputedColor(computed);
-  if (!fg) return false;
-  return contrastMeets(contrastRatio(fg, bg), c.minContrast);
+  return foregroundPassesContrast(fg, bg, c.minContrast);
 }
 `;
 
@@ -234,6 +238,11 @@ export type ColorFromVarHelpers = {
   ) => { kind: "skip" } | { kind: "color"; r: number; g: number; b: number };
   contrastRatio: (fg: Rgb, bg: Rgb) => number;
   contrastMeets: (ratio: number, min: number) => boolean;
+  foregroundPassesContrast: (
+    fg: { r: number; g: number; b: number; a: number } | null,
+    bg: Rgb,
+    min: number,
+  ) => boolean;
   parseHexColor: (hex: string) => Rgb | null;
   colorValueWithoutPriority: (declaration: string) => string;
 };
@@ -241,7 +250,7 @@ export type ColorFromVarHelpers = {
 /** Те же функции, что исполняются в предпросмотре. */
 export function loadColorFromVarHelpers(): ColorFromVarHelpers {
   const load = new Function(
-    `${COLOR_FROM_VAR_SOURCE}; return { selectorGroupTargetsTag, specifiedColorUsesVariable, isRealColorValue, resolveBackground, contrastRatio, contrastMeets, parseHexColor, colorValueWithoutPriority };`,
+    `${COLOR_FROM_VAR_SOURCE}; return { selectorGroupTargetsTag, specifiedColorUsesVariable, isRealColorValue, resolveBackground, contrastRatio, contrastMeets, foregroundPassesContrast, parseHexColor, colorValueWithoutPriority };`,
   );
   return load() as ColorFromVarHelpers;
 }
