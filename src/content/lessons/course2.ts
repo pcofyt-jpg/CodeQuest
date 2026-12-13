@@ -667,7 +667,7 @@ export const course2: Lesson[] = [
     newTerms: ["text-align", "justify-content", "align-items"],
     steps: [
       "В CSS под комментарием «Урок 8» напиши правило header { text-align: center; } — заголовок встанет по центру.",
-      "В то же правило добавь фон шапки и цвет текста, например background-color: #2b8a3e; color: white; и padding.",
+      "В то же правило добавь фон шапки и цвет текста, например background-color: #2a853c; color: white; и padding.",
       "Напиши правило nav { display: flex; justify-content: center; gap: 16px; } — меню встанет в ряд по центру.",
       "Если ссылки плохо видно на новом фоне, задай им цвет правилом nav a { color: white; }.",
     ],

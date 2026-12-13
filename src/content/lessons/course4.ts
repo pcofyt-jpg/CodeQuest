@@ -260,7 +260,7 @@ header, aside, main, footer {
 }
 
 .badge {
-  background-color: #fa5252;
+  background-color: #cf4444;
   color: white;
   padding: 4px 10px;
   border-radius: 99px;

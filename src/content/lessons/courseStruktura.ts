@@ -147,7 +147,7 @@ export const courseStruktura: Lesson[] = [
   </section>
 </main>
 `,
-      css: baseCss + "\nfooter {\n  color: gray;\n}\n",
+      css: baseCss + "\nfooter {\n  color: #707070;\n}\n",
       js: "",
     },
     focusFile: "html",
@@ -599,7 +599,7 @@ nav a {
 `,
       css: `${baseCss}
 .title {
-  color: #8f7cf5;
+  color: slateblue;
 }
 
 .cards {
