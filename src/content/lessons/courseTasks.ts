@@ -76,17 +76,17 @@ const z1: TaskSpec[] = [
   {
     slug: "z1-cveta",
     title: "Раскрась страницу",
-    task: "Сделай фон страницы lightyellow, заголовок — tomato, а абзацы — navy.",
+    task: "Сделай фон страницы lightyellow, заголовок — firebrick, а абзацы — navy.",
     why: "Каждое CSS-правило отвечает на два вопроса: кого оформляем (body, h1, p) и что меняем (background-color или color). Фон всей страницы задают у body.",
-    steps: ["Правило body { } — фон: background-color: lightyellow;", "Правило h1 { } — color: tomato;", "Правило p { } — color: navy;"],
-    starter: page("<h1>Моё лето</h1>\n<p>Я ездил на море.</p>\n<p>Я научился плавать.</p>\n", "/* Задача: фон lightyellow, заголовок tomato, абзацы navy */\n"),
+    steps: ["Правило body { } — фон: background-color: lightyellow;", "Правило h1 { } — color: firebrick;", "Правило p { } — color: navy;"],
+    starter: page("<h1>Моё лето</h1>\n<p>Я ездил на море.</p>\n<p>Я научился плавать.</p>\n", "/* Задача: фон lightyellow, заголовок firebrick, абзацы navy */\n"),
     focusFile: "css",
     checks: [
       { kind: "styleIs", selector: "body", property: "background-color", values: ["rgb(255, 255, 224)"], message: "Фон страницы lightyellow", fix: "body { background-color: lightyellow; }" },
-      { kind: "styleIs", selector: "h1", property: "color", values: ["rgb(255, 99, 71)"], message: "Заголовок tomato", fix: "h1 { color: tomato; }" },
+      { kind: "styleIs", selector: "h1", property: "color", values: ["rgb(255, 99, 71)", "rgb(178, 34, 34)"], message: "Заголовок firebrick", fix: "h1 { color: firebrick; }" },
       { kind: "styleIs", selector: "p", property: "color", values: ["rgb(0, 0, 128)"], message: "Абзацы navy", fix: "p { color: navy; }" },
     ],
-    hints: ["Три правила: body, h1 и p.", "body { background-color: lightyellow; } h1 { color: tomato; } p { color: navy; }"],
+    hints: ["Три правила: body, h1 и p.", "body { background-color: lightyellow; } h1 { color: firebrick; } p { color: navy; }"],
     learned: "Правило CSS: кого оформляем { что меняем: значение; }.",
   },
   {

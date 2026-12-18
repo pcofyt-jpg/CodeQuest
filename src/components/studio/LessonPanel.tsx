@@ -16,6 +16,7 @@ import { PROJECT_COURSES } from "@/content/courses";
 import { PracticeBlock } from "./PracticeBlock";
 import { SolutionReview } from "./SolutionReview";
 import { REVIEW_AFTER_FAILS } from "@/lib/lessons/attempts";
+import { isExampleApproved } from "@/content/lessons/approvedExamples";
 import { RichText } from "./RichText";
 
 type Props = {
@@ -29,6 +30,10 @@ type Props = {
   failedAttempts?: number;
   /** текущий код ребёнка — чтобы показать в разборе, каких строк нет */
   currentFiles?: ProjectFiles;
+  /** с чем сравнивать строки «+»: стартовая точка урока или код ребёнка */
+  plusBaseline?: ProjectFiles;
+  /** после «Начать урок заново» разбор снова возможен, даже если урок уже завершён */
+  reviewAfterRestart?: boolean;
   outcome: CheckOutcome;
   onCheck: () => void;
   onReset: () => void;
@@ -50,6 +55,8 @@ export function LessonPanel({
   onShowHint,
   failedAttempts = 0,
   currentFiles,
+  plusBaseline,
+  reviewAfterRestart = false,
   outcome,
   onCheck,
   onReset,
@@ -149,7 +156,7 @@ export function LessonPanel({
         )}
 
         {lesson.practice && lesson.practice.length > 0 && (
-          <PracticeBlock key={lesson.slug} exercises={lesson.practice} />
+          <PracticeBlock key={`practice-${lesson.slug}`} exercises={lesson.practice} />
         )}
 
         {lesson.sample && (
@@ -242,9 +249,13 @@ export function LessonPanel({
           </p>
         )}
 
-        {!completed && currentFiles && failedAttempts >= REVIEW_AFTER_FAILS && hintsShown >= lesson.hints.length && (
-          <SolutionReview lesson={lesson} current={currentFiles} />
-        )}
+        {currentFiles &&
+          isExampleApproved(lesson.slug) &&
+          failedAttempts >= REVIEW_AFTER_FAILS &&
+          hintsShown >= lesson.hints.length &&
+          (!completed || reviewAfterRestart) && (
+            <SolutionReview lesson={lesson} current={currentFiles} plusBaseline={plusBaseline ?? currentFiles} />
+          )}
 
         {outcome.status === "done" && (
           <section ref={resultsRef} aria-labelledby="results-title" role="status">
@@ -317,7 +328,7 @@ export function LessonPanel({
 
         {(justPassed || completed) && (
           lesson.quiz.length > 0 && (
-            <QuizBlock key={lesson.slug} questions={lesson.quiz} previous={quizScore} onFinish={onQuizFinish} />
+            <QuizBlock key={`quiz-${lesson.slug}`} questions={lesson.quiz} previous={quizScore} onFinish={onQuizFinish} />
           )
         )}
 

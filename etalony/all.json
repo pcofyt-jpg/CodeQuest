@@ -1,0 +1,1938 @@
+{
+ "meta": {
+  "built": "Mon Nov 16 2026 20:08:03 GMT+0200 (Eastern European Standard Time)",
+  "source": "site-lessons.json (07.11.2026) + черновики методиста",
+  "note": "slug → эталон по файлам; status — см. CQ-021-etalony.md. Решения Foxy 16.11 (вопросы 1–5) и правки по проверке редактора 18:32 (editor-review/CQ-021-editor.md; pro-final — по уточнению Foxy 18:37) — решение Foxy (рабочее), ждёт утверждения Нейлы",
+  "decisions": {
+   "1": "Свободные финалы (sayt-s-nulya, svoya-igra, pro-final): «Разбор» показывается как пример",
+   "2": "o-landing: font-size у кнопки убираем",
+   "3": "kiber-paroli: эталон с elif остаётся, в урок добавляется одна строка объяснения elif; текст проверит редактор",
+   "4": "CQ-021 выкладывается вместе с вариантом (а), CQ-029",
+   "5": "весь набор утверждается одним решением",
+   "status": "решение Foxy (рабочее), ждёт утверждения Нейлы"
+  }
+ },
+ "termsChange": [
+  {
+   "id": "css-var",
+   "term": "Переменные CSS",
+   "introducedIn": "pro-peremennye",
+   "source": "сборка 1c02d47, чанк 1gc8m--2byito.js, массив glossary",
+   "note": "Карточка показывается в уроке pro-peremennye и в шпаргалке. В пакет CQ-021, требование «одним пакетом». Решение Foxy (рабочее), ждёт утверждения Нейлы. #8f7cf5 → #7666ca, остальной текст без изменений.",
+   "changes": [
+    {
+     "field": "terms[css-var].what",
+     "where": "карточка термина «Переменные CSS» (id css-var) в уроке pro-peremennye и в шпаргалке; источник сборки 1c02d47 — чанк 1gc8m--2byito.js, массив glossary",
+     "was": "Повторяющееся значение выносят в переменную: --accent: #8f7cf5; в :root, а используют через var(--accent). Меняешь в одном месте — меняется везде.",
+     "text": "Повторяющееся значение выносят в переменную: --accent: #7666ca; в :root, а используют через var(--accent). Меняешь в одном месте — меняется везде.",
+     "status": "требование «одним пакетом», решение Foxy (рабочее), ждёт утверждения Нейлы"
+    },
+    {
+     "field": "terms[css-var].example",
+     "where": "карточка термина «Переменные CSS» (id css-var) в уроке pro-peremennye и в шпаргалке; источник сборки 1c02d47 — чанк 1gc8m--2byito.js, массив glossary",
+     "was": ":root {\n  --accent: #8f7cf5;\n}\nh1 {\n  color: var(--accent);\n}",
+     "text": ":root {\n  --accent: #7666ca;\n}\nh1 {\n  color: var(--accent);\n}",
+     "status": "требование «одним пакетом», решение Foxy (рабочее), ждёт утверждения Нейлы"
+    }
+   ]
+  }
+ ],
+ "lessons": {
+  "kak-ustroen-sajt": {
+   "course": "start",
+   "number": 1,
+   "status": "доработан: черновик готов",
+   "changed": true,
+   "change": "h1 tomato → #c74d38 на белом: 2.95 → 4.62 — М15, контраст (QA Н4), решение Foxy 19:27/19:29; решение Foxy (рабочее), ждёт утверждения Нейлы",
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": {
+    "field": "starter.css",
+    "was": "  color: tomato;",
+    "text": "  color: #c74d38;",
+    "where": "стартовый CSS, правило h1",
+    "status": "М15 (контраст), решение Foxy 19:27/19:29; решение Foxy (рабочее), ждёт утверждения Нейлы"
+   },
+   "reference": {
+    "html": "<h1>Всем привет, я учусь кодить!</h1>\n<p>Это моя первая страница.</p>\n",
+    "css": "h1 {\n  color: #c74d38;\n}\n",
+    "js": ""
+   }
+  },
+  "klaviatura": {
+   "course": "start",
+   "number": 2,
+   "status": "утверждён",
+   "changed": false,
+   "change": null,
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "<p>Я умею печатать код!</p>\n",
+    "css": "",
+    "js": ""
+   }
+  },
+  "tegi": {
+   "course": "start",
+   "number": 3,
+   "status": "утверждён",
+   "changed": false,
+   "change": null,
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "<div>\n  <h2>Мой питомец</h2>\n  <p>Его зовут Барсик.</p>\n</div>\n",
+    "css": "div {\n  border: 3px dashed #4dabf7;\n  padding: 12px;\n}\n",
+    "js": ""
+   }
+  },
+  "studiya": {
+   "course": "start",
+   "number": 4,
+   "status": "утверждён",
+   "changed": false,
+   "change": null,
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "<h1>Студия</h1>\n<p>Загляни в консоль под окном результата.</p>\n",
+    "css": "",
+    "js": "console.log(\"Я в студии!\");\n"
+   }
+  },
+  "zagolovok": {
+   "course": "pervyj-sajt",
+   "number": 1,
+   "status": "готов",
+   "changed": false,
+   "change": null,
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "<h1>Мой кот Барсик</h1>\n",
+    "css": "",
+    "js": ""
+   }
+  },
+  "opisanie": {
+   "course": "pervyj-sajt",
+   "number": 2,
+   "status": "готов",
+   "changed": false,
+   "change": null,
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "<h1>Мой кот Барсик</h1>\n<p>Барсику три года. Он любит спать на клавиатуре и охотиться на фантики.</p>\n",
+    "css": "",
+    "js": ""
+   }
+  },
+  "cveta": {
+   "course": "pervyj-sajt",
+   "number": 3,
+   "status": "доработан: черновик готов",
+   "changed": true,
+   "change": "черновик М13 (metodist-M13-pack1.md §2), сборка QA cq16/m13-drafts.cjs; подсказка 3 (CQ-034) — новый текст в lessonTextChange, QA согласна (20:01), принято Foxy; подсказка к проверке 2: «например tomato» → «например navy» — предложение QA, принято Foxy — М15, решение Foxy 19:36; решение Foxy (рабочее), ждёт утверждения Нейлы",
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": [
+    {
+     "field": "hints[2]",
+     "was": "Попробуй так: в body напиши background-color: midnightblue; и color: white; а в h1 — color: gold;",
+     "text": "Попробуй так: в body замени white на lavender, а в h1 замени black на navy. Светлый фон и тёмный текст хорошо читаются.",
+     "status": "CQ-034, QA согласна (20:01), принято Foxy; решение Foxy (рабочее), ждёт утверждения Нейлы"
+    },
+    {
+     "field": "checks[1].fix",
+     "was": "В правиле h1 замени black на другой цвет, например tomato. Проверь, что после цвета стоит точка с запятой.",
+     "text": "В правиле h1 замени black на другой цвет, например navy. Проверь, что после цвета стоит точка с запятой.",
+     "status": "предложение QA, принято Foxy; решение Foxy (рабочее), ждёт утверждения Нейлы",
+     "where": "подсказка (fix) к проверке 2 «Цвет заголовка больше не чёрный»"
+    }
+   ],
+   "reference": {
+    "html": "<h1>Мой кот Барсик</h1>\n<p>Барсику три года. Он любит спать на клавиатуре и охотиться на фантики.</p>\n",
+    "css": "body {\n  background-color: lavender;\n  color: black;\n}\n\nh1 {\n  color: rebeccapurple;\n}\n",
+    "js": ""
+   }
+  },
+  "kartochka": {
+   "course": "pervyj-sajt",
+   "number": 4,
+   "status": "доработан: черновик готов",
+   "changed": true,
+   "change": "по цепочке от cveta: color: #1b2440; → color: black; в правиле body",
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "<h1>Мой кот Барсик</h1>\n<p>Барсику три года. Он любит спать на клавиатуре и охотиться на фантики.</p>\n\n<div class=\"card\">\n  <h2>Чем занимается Барсик</h2>\n  <p>Спит, ест и смотрит в окно на птиц.</p>\n</div>\n",
+    "css": "body {\n  background-color: lavender;\n  color: black;\n}\n\nh1 {\n  color: rebeccapurple;\n}\n\n.card {\n  background-color: white;\n  padding: 20px;\n  border-radius: 16px;\n}\n",
+    "js": ""
+   }
+  },
+  "naiti-element": {
+   "course": "pervyj-sajt",
+   "number": 5,
+   "status": "доработан: черновик готов",
+   "changed": true,
+   "change": "по цепочке от cveta: color: #1b2440; → color: black; в правиле body",
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "<h1>Мой кот Барсик</h1>\n<p>Барсику три года. Он любит спать на клавиатуре и охотиться на фантики.</p>\n\n<div class=\"card\">\n  <h2>Чем занимается Барсик</h2>\n  <p>Спит, ест и смотрит в окно на птиц.</p>\n</div>\n\n<!-- Урок 5: абзац для сообщения -->\n<p id=\"message\">Пока здесь пусто</p>\n",
+    "css": "body {\n  background-color: lavender;\n  color: black;\n}\n\nh1 {\n  color: rebeccapurple;\n}\n\n.card {\n  background-color: white;\n  padding: 20px;\n  border-radius: 16px;\n}\n",
+    "js": "// Урок 5: находим абзац по id\nconst message = document.querySelector(\"#message\");\n\nmessage.textContent = \"Мой сайт работает на JavaScript!\";\n"
+   }
+  },
+  "knopka": {
+   "course": "pervyj-sajt",
+   "number": 6,
+   "status": "доработан: черновик готов",
+   "changed": true,
+   "change": "по цепочке от cveta: color: #1b2440; → color: black; в правиле body",
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "<h1>Мой кот Барсик</h1>\n<p>Барсику три года. Он любит спать на клавиатуре и охотиться на фантики.</p>\n\n<div class=\"card\">\n  <h2>Чем занимается Барсик</h2>\n  <p>Спит, ест и смотрит в окно на птиц.</p>\n</div>\n\n<!-- Урок 5: абзац для сообщения -->\n<p id=\"message\">Пока здесь пусто</p>\n\n<!-- Урок 6: кнопка. Можешь перенести её внутрь карточки — перед </div>. -->\n<button id=\"like-button\">Нравится</button>\n",
+    "css": "body {\n  background-color: lavender;\n  color: black;\n}\n\nh1 {\n  color: rebeccapurple;\n}\n\n.card {\n  background-color: white;\n  padding: 20px;\n  border-radius: 16px;\n}\n",
+    "js": "// Урок 5: находим абзац по id\nconst message = document.querySelector(\"#message\");\n\nmessage.textContent = \"Мой сайт работает на JavaScript!\";\n\n// Урок 6: находим кнопку и говорим ей, что делать при нажатии\nconst button = document.querySelector(\"#like-button\");\n\nbutton.addEventListener(\"click\", function () {\n  message.textContent = \"Спасибо за лайк!\";\n});\n"
+   }
+  },
+  "dizajn": {
+   "course": "pervyj-sajt",
+   "number": 7,
+   "status": "доработан: черновик готов",
+   "changed": true,
+   "change": "черновик М13 (metodist-M13-pack1.md §2), сборка QA cq16/m13-drafts.cjs; по цепочке от cveta: color: #1b2440; → color: black; в правиле body",
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "<h1>Мой кот Барсик</h1>\n<p>Барсику три года. Он любит спать на клавиатуре и охотиться на фантики.</p>\n\n<div class=\"card\">\n  <h2>Чем занимается Барсик</h2>\n  <p>Спит, ест и смотрит в окно на птиц.</p>\n</div>\n\n<!-- Урок 5: абзац для сообщения -->\n<p id=\"message\">Пока здесь пусто</p>\n\n<!-- Урок 6: кнопка. Можешь перенести её внутрь карточки — перед </div>. -->\n<button id=\"like-button\">Нравится</button>\n",
+    "css": "body {\n  background-color: lavender;\n  color: black;\n}\n\nh1 {\n  color: rebeccapurple;\n}\n\n.card {\n  background-color: white;\n  padding: 20px;\n  border-radius: 16px;\n}\n\n/* Урок 7: сделай дизайн лучше — тень карточки, шрифт, кнопка и :hover */\n.card {\n  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);\n}\n\nbody {\n  font-family: Verdana, sans-serif;\n}\n\nbutton {\n  background-color: tomato;\n}\n\nbutton:hover {\n  background-color: gold;\n}\n",
+    "js": "// Урок 5: находим абзац по id\nconst message = document.querySelector(\"#message\");\n\nmessage.textContent = \"Мой сайт работает на JavaScript!\";\n\n// Урок 6: находим кнопку и говорим ей, что делать при нажатии\nconst button = document.querySelector(\"#like-button\");\n\nbutton.addEventListener(\"click\", function () {\n  message.textContent = \"Спасибо за лайк!\";\n});\n"
+   }
+  },
+  "oshibka": {
+   "course": "pervyj-sajt",
+   "number": 8,
+   "status": "утверждён",
+   "changed": false,
+   "change": null,
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "<div class=\"card\">\n  <h2>Ракета готова?</h2>\n  <p id=\"status\">Ракета ждёт команды.</p>\n  <button id=\"start-button\">Старт</button>\n</div>\n",
+    "css": "",
+    "js": "const button = document.querySelector(\"#start-button\");\nconst statusText = document.querySelector(\"#status\");\n\nbutton.addEventListener(\"click\", function () {\n  statusText.textContent = \"3... 2... 1... Поехали!\";\n});\n"
+   }
+  },
+  "schetchik": {
+   "course": "pervyj-sajt",
+   "number": 9,
+   "status": "доработан: черновик готов",
+   "changed": true,
+   "change": "черновик М13 (metodist-M13-pack1.md §2), сборка QA cq16/m13-drafts.cjs; по цепочке от cveta: color: #1b2440; → color: black; в правиле body",
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "<h1>Мой кот Барсик</h1>\n<p>Барсику три года. Он любит спать на клавиатуре и охотиться на фантики.</p>\n\n<div class=\"card\">\n  <h2>Чем занимается Барсик</h2>\n  <p>Спит, ест и смотрит в окно на птиц.</p>\n</div>\n\n<!-- Урок 5: абзац для сообщения -->\n<p id=\"message\">Пока здесь пусто</p>\n\n<!-- Урок 6: кнопка. Можешь перенести её внутрь карточки — перед </div>. -->\n<button id=\"like-button\">Нравится</button>\n\n<!-- Урок 9: счётчик лайков -->\n<p>Лайков: <span id=\"count\">0</span></p>\n<button id=\"plus\">+1</button>\n",
+    "css": "body {\n  background-color: lavender;\n  color: black;\n}\n\nh1 {\n  color: rebeccapurple;\n}\n\n.card {\n  background-color: white;\n  padding: 20px;\n  border-radius: 16px;\n}\n\n/* Урок 7: сделай дизайн лучше — тень карточки, шрифт, кнопка и :hover */\n.card {\n  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);\n}\n\nbody {\n  font-family: Verdana, sans-serif;\n}\n\nbutton {\n  background-color: tomato;\n}\n\nbutton:hover {\n  background-color: gold;\n}\n",
+    "js": "// Урок 5: находим абзац по id\nconst message = document.querySelector(\"#message\");\n\nmessage.textContent = \"Мой сайт работает на JavaScript!\";\n\n// Урок 6: находим кнопку и говорим ей, что делать при нажатии\nconst button = document.querySelector(\"#like-button\");\n\nbutton.addEventListener(\"click\", function () {\n  message.textContent = \"Спасибо за лайк!\";\n});\n\n// Урок 9: счётчик\nlet count = 0;\nconst countText = document.querySelector(\"#count\");\nconst plusButton = document.querySelector(\"#plus\");\n\n// Когда нажимают «+1»:\n// 1) увеличь count на 1\n// 2) покажи новое значение в countText\nplusButton.addEventListener(\"click\", function () {\n  count = count + 1;\n  countText.textContent = count;\n});\n"
+   }
+  },
+  "svoya-versiya": {
+   "course": "pervyj-sajt",
+   "number": 10,
+   "status": "доработан: черновик готов",
+   "changed": true,
+   "change": "черновик М13 (metodist-M13-pack1.md §2), сборка QA cq16/m13-drafts.cjs; пять фактов в формулировках редактора (находка 2) — правка редактора (editor-review/CQ-021-editor.md); решение Foxy (рабочее), ждёт утверждения Нейлы; факт про улитку заменён на «Колибри умеет летать задом наперёд.» (источник: https://nationalzoo.si.edu/migratory-birds/hummingbirds — «they can fly backward and upside-down», страница открыта 16.11 18:45) — решение Foxy 18:41, решение Foxy (рабочее), ждёт утверждения Нейлы; кнопка: белый на seagreen (#2e8b57) → #2c8453: 4.25 → 4.63 — М15, контраст (QA Н4), решение Foxy 19:27/19:29; решение Foxy (рабочее), ждёт утверждения Нейлы",
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": [
+    {
+     "field": "steps[1]",
+     "was": "Во вкладке JavaScript добавь в массив facts минимум два своих факта (всего — не меньше пяти). Не забудь кавычки и запятые.",
+     "text": "Во вкладке JavaScript замени факты в массиве facts на свои — всего не меньше пяти. Не забудь кавычки и запятые.",
+     "short": "Шаг 2. Замени факты на свои — не меньше пяти.",
+     "shortNote": "короткая версия редактора для строки задания на 320 px (≤ 47 знаков), если она нужна по CQ-030",
+     "status": "формулировка редактора (находка 3, решение В24); решение Foxy (рабочее), ждёт утверждения Нейлы"
+    },
+    {
+     "field": "starter.js",
+     "was": "  \"На Венере сутки длиннее, чем год.\",",
+     "text": "  \"Венера поворачивается вокруг себя дольше, чем облетает Солнце.\",",
+     "where": "строка 2 стартового JS (первый элемент массива facts); остальной стартовый код без изменений",
+     "status": "формулировка редактора (находка 10, источник NASA); решение Foxy (рабочее), ждёт утверждения Нейлы"
+    },
+    {
+     "field": "checks[2].fix",
+     "was": "Во вкладке CSS в правиле button замени #3b5bdb на другой цвет, например seagreen.",
+     "text": "Во вкладке CSS в правиле button замени #3b5bdb на другой цвет, например #2c8453.",
+     "where": "текст fix проверки «У кнопки новый цвет» (селектор и значения проверки не меняются)",
+     "status": "М15 (контраст), решение Foxy 19:27/19:29; решение Foxy (рабочее), ждёт утверждения Нейлы"
+    }
+   ],
+   "reference": {
+    "html": "<div class=\"card\">\n  <h1>Факты о животных</h1>\n  <p id=\"fact\">Нажми на кнопку, чтобы узнать факт.</p>\n  <button id=\"next-fact\">Новый факт</button>\n</div>\n",
+    "css": "body {\n  background-color: #eef3fb;\n  font-family: sans-serif;\n  padding: 16px;\n}\n\n.card {\n  max-width: 340px;\n  padding: 20px;\n  border-radius: 16px;\n  background-color: white;\n}\n\nbutton {\n  padding: 10px 18px;\n  font-size: 16px;\n  border: none;\n  border-radius: 10px;\n  color: white;\n  background-color: #2c8453;\n}\n",
+    "js": "const facts = [\n  \"Кожа осьминога чувствует свет.\",\n  \"Колибри умеет летать задом наперёд.\",\n  \"У жирафа тёмный сине-фиолетовый язык.\",\n  \"У коров бывают лучшие подруги.\",\n  \"Некоторые пингвины дарят камушки для гнезда.\",\n];\n\nconst factText = document.querySelector(\"#fact\");\nconst button = document.querySelector(\"#next-fact\");\n\nbutton.addEventListener(\"click\", function () {\n  const index = Math.floor(Math.random() * facts.length);\n  factText.textContent = facts[index];\n});\n"
+   }
+  },
+  "moj-proekt": {
+   "course": "pervyj-sajt",
+   "number": 11,
+   "status": "доработан: черновик готов",
+   "changed": true,
+   "change": "черновик М13 (metodist-M13-pack1.md §2), сборка QA cq16/m13-drafts.cjs; по цепочке от cveta: color: #1b2440; → color: black; в правиле body",
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "<h1>Мой кот Барсик</h1>\n<p>Барсику три года. Он любит спать на клавиатуре и охотиться на фантики.</p>\n\n<div class=\"card\">\n  <h2>Чем занимается Барсик</h2>\n  <p>Спит, ест и смотрит в окно на птиц.</p>\n</div>\n\n<!-- Урок 5: абзац для сообщения -->\n<p id=\"message\">Пока здесь пусто</p>\n\n<!-- Урок 6: кнопка. Можешь перенести её внутрь карточки — перед </div>. -->\n<button id=\"like-button\">Нравится</button>\n\n<!-- Урок 9: счётчик лайков -->\n<p>Лайков: <span id=\"count\">0</span></p>\n<button id=\"plus\">+1</button>\n\n<!-- Урок 11: добавь сюда свою новую кнопку -->\n<button id=\"title-button\">Сменить заголовок</button>\n",
+    "css": "body {\n  background-color: lavender;\n  color: black;\n}\n\nh1 {\n  color: rebeccapurple;\n}\n\n.card {\n  background-color: white;\n  padding: 20px;\n  border-radius: 16px;\n}\n\n/* Урок 7: сделай дизайн лучше — тень карточки, шрифт, кнопка и :hover */\n.card {\n  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);\n}\n\nbody {\n  font-family: Verdana, sans-serif;\n}\n\nbutton {\n  background-color: tomato;\n}\n\nbutton:hover {\n  background-color: gold;\n}\n",
+    "js": "// Урок 5: находим абзац по id\nconst message = document.querySelector(\"#message\");\n\nmessage.textContent = \"Мой сайт работает на JavaScript!\";\n\n// Урок 6: находим кнопку и говорим ей, что делать при нажатии\nconst button = document.querySelector(\"#like-button\");\n\nbutton.addEventListener(\"click\", function () {\n  message.textContent = \"Спасибо за лайк!\";\n});\n\n// Урок 9: счётчик\nlet count = 0;\nconst countText = document.querySelector(\"#count\");\nconst plusButton = document.querySelector(\"#plus\");\n\n// Когда нажимают «+1»:\n// 1) увеличь count на 1\n// 2) покажи новое значение в countText\nplusButton.addEventListener(\"click\", function () {\n  count = count + 1;\n  countText.textContent = count;\n});\n\n// Урок 11: здесь оживи свою новую кнопку\nconst titleButton = document.querySelector(\"#title-button\");\nconst title = document.querySelector(\"h1\");\n\ntitleButton.addEventListener(\"click\", function () {\n  title.textContent = \"Барсик — король дивана\";\n});\n"
+   }
+  },
+  "para-tegov": {
+   "course": "struktura",
+   "number": 1,
+   "status": "готов",
+   "changed": false,
+   "change": null,
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "<h1>Мой питомец</h1>\n<p>Его зовут Рыжик.</p>\n<p>Он любит <b>спать на солнце</b></p>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  margin: 16px;\n}\n",
+    "js": ""
+   }
+  },
+  "odin-main": {
+   "course": "struktura",
+   "number": 2,
+   "status": "доработан: черновик готов",
+   "changed": true,
+   "change": "подвал: gray (#808080) → #707070 на белом: 3.95 → 4.95 — М15, контраст (QA Н4), решение Foxy 19:27/19:29; решение Foxy (рабочее), ждёт утверждения Нейлы",
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": {
+    "field": "starter.css",
+    "was": "  color: gray;",
+    "text": "  color: #707070;",
+    "where": "стартовый CSS, правило footer",
+    "status": "М15 (контраст), решение Foxy 19:27/19:29; решение Foxy (рабочее), ждёт утверждения Нейлы"
+   },
+   "reference": {
+    "html": "<header>\n  <h1>Моя страница</h1>\n</header>\n\n<main>\n  <section id=\"o-sebe\">\n    <h2>О себе</h2>\n    <p>Мне 10 лет, я люблю рисовать.</p>\n  </section>\n\n  <section id=\"hobbi\">\n    <h2>Хобби</h2>\n    <p>Рисую котов и драконов.</p>\n  </section>\n</main>\n\n<footer>\n  <p>Сделано в CodeQuest</p>\n</footer>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  margin: 16px;\n}\n\nfooter {\n  color: #707070;\n}\n",
+    "js": ""
+   }
+  },
+  "roditel-deti": {
+   "course": "struktura",
+   "number": 3,
+   "status": "готов",
+   "changed": false,
+   "change": null,
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "<h1>Мои любимые игры</h1>\n<div class=\"cards\">\n  <div class=\"card\">Шахматы</div>\n  <div class=\"card\">Майнкрафт</div>\n  <div class=\"card\">Футбол</div>\n</div>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  margin: 16px;\n}\n\n.cards {\n  display: flex;\n  gap: 12px;\n}\n\n.card {\n  background-color: #e7f5ff;\n  padding: 16px;\n  border-radius: 12px;\n}\n",
+    "js": ""
+   }
+  },
+  "id-ili-class": {
+   "course": "struktura",
+   "number": 4,
+   "status": "готов",
+   "changed": false,
+   "change": null,
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "<p id=\"note\">Важно: завтра нет уроков!</p>\n<div class=\"box\">Коробка с карандашами</div>\n<div class=\"box\">Коробка с красками</div>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  margin: 16px;\n}\n\n#note {\n  color: #d6336c;\n  font-weight: bold;\n}\n\n.box {\n  background-color: #fff3bf;\n  padding: 8px;\n  margin-bottom: 8px;\n}\n",
+    "js": ""
+   }
+  },
+  "menyu-stolbikom": {
+   "course": "struktura",
+   "number": 5,
+   "status": "готов",
+   "changed": false,
+   "change": null,
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "<header>\n  <h1>Мой сайт</h1>\n  <nav>\n    <a href=\"#o-sebe\">О себе</a>\n    <a href=\"#hobbi\">Хобби</a>\n    <a href=\"#foto\">Фото</a>\n  </nav>\n</header>\n\n<main>\n  <section id=\"o-sebe\"><h2>О себе</h2></section>\n  <section id=\"hobbi\"><h2>Хобби</h2></section>\n  <section id=\"foto\"><h2>Фото</h2></section>\n</main>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  margin: 16px;\n}\n\nnav a {\n  margin-right: 12px;\n  display: block;\n  margin-bottom: 8px;\n}\n",
+    "js": ""
+   }
+  },
+  "chitaem-zadanie": {
+   "course": "struktura",
+   "number": 6,
+   "status": "готов",
+   "changed": false,
+   "change": null,
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "<section>\n  <h2>Мои игрушки</h2>\n  <div class=\"toys\">\n    <div class=\"toy\"><h3>Конструктор</h3></div>\n    <div class=\"toy\"><h3>Робот</h3></div>\n    <div class=\"toy\"><h3>Мяч</h3></div>\n  </div>\n</section>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  margin: 16px;\n}\n\n.toys {\n  display: flex;\n  gap: 12px;\n}\n\n.toy {\n  background-color: #e3fafc;\n  padding: 12px;\n  border-radius: 10px;\n}\n",
+    "js": ""
+   }
+  },
+  "najdi-vse-oshibki": {
+   "course": "struktura",
+   "number": 7,
+   "status": "доработан: черновик готов",
+   "changed": true,
+   "change": "#title #8f7cf5 → slateblue на белом: 3.30 → 5.31; slateblue вместо #7666ca — решение Foxy 20:04 — М15, решение Foxy 19:36; решение Foxy (рабочее), ждёт утверждения Нейлы; зависит от правки проверки, без неё выкладывать нельзя",
+   "decision": null,
+   "flag": "зависит от правки проверки, без неё выкладывать нельзя",
+   "lessonTextChange": [
+    {
+     "field": "starter.css",
+     "was": "body {\n  font-family: Verdana, sans-serif;\n  margin: 16px;\n}\n\n.title {\n  color: #8f7cf5;\n}\n\n.cards {\n  display: flex;\n  gap: 12px;\n}\n\n.card {\n  background-color: #fff3bf;\n  padding: 12px;\n  border-radius: 10px;\n}\n",
+     "text": "body {\n  font-family: Verdana, sans-serif;\n  margin: 16px;\n}\n\n.title {\n  color: slateblue;\n}\n\n.cards {\n  display: flex;\n  gap: 12px;\n}\n\n.card {\n  background-color: #fff3bf;\n  padding: 12px;\n  border-radius: 10px;\n}\n",
+     "status": "najdi-vse-oshibki: #8f7cf5 → slateblue (решение Foxy 20:04, вместо #7666ca); решение Foxy (рабочее), ждёт утверждения Нейлы"
+    },
+    {
+     "field": "checks[2]",
+     "was": {
+      "kind": "styleIs",
+      "selector": "#title",
+      "property": "color",
+      "values": [
+       "rgb(143, 124, 245)"
+      ],
+      "message": "Заголовок сиреневый",
+      "fix": "В CSS замени .title на #title."
+     },
+     "text": {
+      "kind": "styleIs",
+      "selector": "#title",
+      "property": "color",
+      "values": [
+       "rgb(143, 124, 245)",
+       "rgb(106, 90, 205)"
+      ],
+      "message": "Заголовок сиреневый",
+      "fix": "В CSS замени .title на #title."
+     },
+     "status": "najdi-vse-oshibki: #8f7cf5 → slateblue (решение Foxy 20:04, вместо #7666ca); решение Foxy (рабочее), ждёт утверждения Нейлы; зависит от правки проверки, без неё выкладывать нельзя",
+     "checkChange": true
+    }
+   ],
+   "reference": {
+    "html": "<header>\n  <h1 id=\"title\">Клуб юных художников</h1>\n</header>\n\n<main>\n  <section id=\"o-klube\">\n    <h2>Наш клуб</h2>\n    <p>Мы рисуем по субботам.</p>\n  </section>\n\n  <section id=\"raboty\">\n    <h2>Работы</h2>\n    <div class=\"cards\">\n      <div class=\"card\">Закат</div>\n      <div class=\"card\">Кот</div>\n      <div class=\"card\">Море</div>\n    </div>\n  </section>\n</main>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  margin: 16px;\n}\n\n#title {\n  color: slateblue;\n}\n\n.cards {\n  display: flex;\n  gap: 12px;\n}\n\n.card {\n  background-color: #fff3bf;\n  padding: 12px;\n  border-radius: 10px;\n}\n",
+    "js": ""
+   }
+  },
+  "po-sheme": {
+   "course": "struktura",
+   "number": 8,
+   "status": "готов",
+   "changed": false,
+   "change": null,
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "<header>\n  <h1>Моя коллекция камней</h1>\n  <nav>\n    <a href=\"#rasskaz\">О коллекции</a>\n    <a href=\"#kollekciya\">Экспонаты</a>\n  </nav>\n</header>\n\n<main>\n  <section id=\"rasskaz\">\n    <h2>О коллекции</h2>\n    <p>Я собираю камни с моря и из путешествий.</p>\n  </section>\n\n  <section id=\"kollekciya\">\n    <h2>Экспонаты</h2>\n    <div class=\"cards\">\n      <div class=\"card\">Морская галька</div>\n      <div class=\"card\">Кварц</div>\n      <div class=\"card\">Яшма</div>\n    </div>\n  </section>\n</main>\n\n<footer>\n  <p>Коллекция собрана мной</p>\n</footer>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  margin: 16px;\n}\n\n.cards {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 12px;\n}\n\n.card {\n  background-color: #e7f5ff;\n  padding: 12px;\n  border-radius: 10px;\n}\n",
+    "js": ""
+   }
+  },
+  "z1-zagolovki": {
+   "course": "zadachnik-1",
+   "number": 1,
+   "status": "готов",
+   "changed": false,
+   "change": null,
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "<h1>Мой день</h1>\n<p>Утром я делаю зарядку и завтракаю.</p>\n<p>Вечером я читаю книгу про космос.</p>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  margin: 16px;\n}\n",
+    "js": ""
+   }
+  },
+  "z1-cveta": {
+   "course": "zadachnik-1",
+   "number": 2,
+   "status": "доработан: черновик готов",
+   "changed": true,
+   "change": "h1 tomato → firebrick на lightyellow: 2.89 → 6.56 (и комментарий-задача в первой строке); firebrick вместо #c74d38 — решение Foxy 20:04 — М15, решение Foxy 19:36; решение Foxy (рабочее), ждёт утверждения Нейлы; зависит от правки проверки, без неё выкладывать нельзя",
+   "decision": null,
+   "flag": "зависит от правки проверки, без неё выкладывать нельзя",
+   "lessonTextChange": [
+    {
+     "field": "goal",
+     "was": "Сделай фон страницы lightyellow, заголовок — tomato, а абзацы — navy.",
+     "text": "Сделай фон страницы lightyellow, заголовок — firebrick, а абзацы — navy.",
+     "status": "z1-cveta: tomato → firebrick (решение Foxy 20:04, вместо #c74d38); решение Foxy (рабочее), ждёт утверждения Нейлы"
+    },
+    {
+     "field": "explanation[0]",
+     "was": "Сделай фон страницы lightyellow, заголовок — tomato, а абзацы — navy.",
+     "text": "Сделай фон страницы lightyellow, заголовок — firebrick, а абзацы — navy.",
+     "status": "z1-cveta: tomato → firebrick (решение Foxy 20:04, вместо #c74d38); решение Foxy (рабочее), ждёт утверждения Нейлы"
+    },
+    {
+     "field": "steps[1]",
+     "was": "Правило h1 { } — color: tomato;",
+     "text": "Правило h1 { } — color: firebrick;",
+     "status": "z1-cveta: tomato → firebrick (решение Foxy 20:04, вместо #c74d38); решение Foxy (рабочее), ждёт утверждения Нейлы"
+    },
+    {
+     "field": "hints[1]",
+     "was": "body { background-color: lightyellow; } h1 { color: tomato; } p { color: navy; }",
+     "text": "body { background-color: lightyellow; } h1 { color: firebrick; } p { color: navy; }",
+     "status": "z1-cveta: tomato → firebrick (решение Foxy 20:04, вместо #c74d38); решение Foxy (рабочее), ждёт утверждения Нейлы"
+    },
+    {
+     "field": "starter.css",
+     "was": "/* Задача: фон lightyellow, заголовок tomato, абзацы navy */\n",
+     "text": "/* Задача: фон lightyellow, заголовок firebrick, абзацы navy */\n",
+     "status": "z1-cveta: tomato → firebrick (решение Foxy 20:04, вместо #c74d38); решение Foxy (рабочее), ждёт утверждения Нейлы"
+    },
+    {
+     "field": "checks[1]",
+     "was": {
+      "kind": "styleIs",
+      "selector": "h1",
+      "property": "color",
+      "values": [
+       "rgb(255, 99, 71)"
+      ],
+      "message": "Заголовок tomato",
+      "fix": "h1 { color: tomato; }"
+     },
+     "text": {
+      "kind": "styleIs",
+      "selector": "h1",
+      "property": "color",
+      "values": [
+       "rgb(255, 99, 71)",
+       "rgb(178, 34, 34)"
+      ],
+      "message": "Заголовок firebrick",
+      "fix": "h1 { color: firebrick; }"
+     },
+     "status": "z1-cveta: tomato → firebrick (решение Foxy 20:04, вместо #c74d38); решение Foxy (рабочее), ждёт утверждения Нейлы; зависит от правки проверки, без неё выкладывать нельзя",
+     "checkChange": true
+    }
+   ],
+   "reference": {
+    "html": "<h1>Моё лето</h1>\n<p>Я ездил на море.</p>\n<p>Я научился плавать.</p>\n",
+    "css": "/* Задача: фон lightyellow, заголовок firebrick, абзацы navy */\nbody {\n  background-color: lightyellow;\n}\n\nh1 {\n  color: firebrick;\n}\n\np {\n  color: navy;\n}\n",
+    "js": ""
+   }
+  },
+  "z1-kartochka": {
+   "course": "zadachnik-1",
+   "number": 3,
+   "status": "доработан: черновик готов",
+   "changed": true,
+   "change": "убрано margin-bottom: 12px",
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "<div class=\"card\">Мой кот любит спать.</div>\n<div class=\"card\">Мой кот любит играть.</div>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  margin: 16px;\n  background-color: #e7f5ff;\n}\n\n.card {\n  background-color: white;\n  padding: 16px;\n  border-radius: 12px;\n}\n",
+    "js": ""
+   }
+  },
+  "z1-knopka": {
+   "course": "zadachnik-1",
+   "number": 4,
+   "status": "готов",
+   "changed": false,
+   "change": null,
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "<button id=\"hello\">Поздороваться</button>\n<p id=\"answer\"></p>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  margin: 16px;\n}\n",
+    "js": "const button = document.querySelector(\"#hello\");\nconst answer = document.querySelector(\"#answer\");\n\nbutton.addEventListener(\"click\", function () {\n  answer.textContent = \"Привет!\";\n});\n"
+   }
+  },
+  "z1-schetchik": {
+   "course": "zadachnik-1",
+   "number": 5,
+   "status": "готов",
+   "changed": false,
+   "change": null,
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "<p>Осталось: <span id=\"count\">10</span></p>\n<button id=\"minus\">−1</button>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  margin: 16px;\n}\n",
+    "js": "let count = 10;\nconst countText = document.querySelector(\"#count\");\nconst minus = document.querySelector(\"#minus\");\n\nminus.addEventListener(\"click\", function () {\n  count = count - 1;\n  countText.textContent = count;\n});\n"
+   }
+  },
+  "z1-dizajn": {
+   "course": "zadachnik-1",
+   "number": 6,
+   "status": "готов",
+   "changed": false,
+   "change": null,
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "<button class=\"btn\">Купить мороженое</button>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  margin: 16px;\n}\n\n.btn {\n  background-color: #ffd43b;\n  border: none;\n  border-radius: 12px;\n  padding: 12px 20px;\n  font-size: 18px;\n  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);\n}\n\n.btn:hover {\n  background-color: orange;\n}\n",
+    "js": ""
+   }
+  },
+  "karkas": {
+   "course": "nastoyashchij-sajt",
+   "number": 1,
+   "status": "готов",
+   "changed": false,
+   "change": null,
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "<header>\n  <h1>Мой футбол</h1>\n</header>\n\n<main>\n  <p>Я играю в футбол с семи лет. Здесь я расскажу, за что люблю эту игру.</p>\n</main>\n\n<footer>\n  <p>Сайт сделан в CodeQuest</p>\n</footer>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  margin: 0;\n  background-color: #f1f3f5;\n  color: #212529;\n}\n",
+    "js": ""
+   }
+  },
+  "spiski": {
+   "course": "nastoyashchij-sajt",
+   "number": 2,
+   "status": "готов",
+   "changed": false,
+   "change": null,
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "<header>\n  <h1>Мой футбол</h1>\n</header>\n\n<main>\n  <p>Я играю в футбол с семи лет. Здесь я расскажу, за что люблю эту игру.</p>\n\n  <h2>Что мне нравится</h2>\n  <ul>\n    <li>Забивать голы</li>\n    <li>Играть в команде</li>\n    <li>Смотреть матчи с папой</li>\n  </ul>\n</main>\n\n<footer>\n  <p>Сайт сделан в CodeQuest</p>\n</footer>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  margin: 0;\n  background-color: #f1f3f5;\n  color: #212529;\n}\n",
+    "js": ""
+   }
+  },
+  "menyu": {
+   "course": "nastoyashchij-sajt",
+   "number": 3,
+   "status": "готов",
+   "changed": false,
+   "change": null,
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "<header>\n  <h1>Мой футбол</h1>\n  <nav>\n    <a href=\"#o-sebe\">О себе</a>\n    <a href=\"#lyublyu\">Что я люблю</a>\n  </nav>\n</header>\n\n<main>\n  <section id=\"o-sebe\">\n    <h2>О себе</h2>\n    <p>Я играю в футбол с семи лет. Здесь я расскажу, за что люблю эту игру.</p>\n  </section>\n\n  <section id=\"lyublyu\">\n    <h2>Что мне нравится</h2>\n    <ul>\n      <li>Забивать голы</li>\n      <li>Играть в команде</li>\n      <li>Смотреть матчи с папой</li>\n    </ul>\n  </section>\n</main>\n\n<footer>\n  <p>Сайт сделан в CodeQuest</p>\n</footer>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  margin: 0;\n  background-color: #f1f3f5;\n  color: #212529;\n}\n",
+    "js": ""
+   }
+  },
+  "kartinki": {
+   "course": "nastoyashchij-sajt",
+   "number": 4,
+   "status": "готов",
+   "changed": false,
+   "change": null,
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "<header>\n  <h1>Мой футбол</h1>\n  <nav>\n    <a href=\"#o-sebe\">О себе</a>\n    <a href=\"#lyublyu\">Что я люблю</a>\n    <a href=\"#galereya\">Галерея</a>\n  </nav>\n</header>\n\n<main>\n  <section id=\"o-sebe\">\n    <h2>О себе</h2>\n    <p>Я играю в футбол с семи лет. Здесь я расскажу, за что люблю эту игру.</p>\n  </section>\n\n  <section id=\"lyublyu\">\n    <h2>Что мне нравится</h2>\n    <ul>\n      <li>Забивать голы</li>\n      <li>Играть в команде</li>\n      <li>Смотреть матчи с папой</li>\n    </ul>\n  </section>\n\n  <section id=\"galereya\">\n    <h2>Галерея</h2>\n    <img src=\"kartinki/myach.svg\" alt=\"Футбольный мяч\">\n  </section>\n</main>\n\n<footer>\n  <p>Сайт сделан в CodeQuest</p>\n</footer>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  margin: 0;\n  background-color: #f1f3f5;\n  color: #212529;\n}\n",
+    "js": ""
+   }
+  },
+  "otstupy": {
+   "course": "nastoyashchij-sajt",
+   "number": 5,
+   "status": "готов",
+   "changed": false,
+   "change": null,
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "<header>\n  <h1>Мой футбол</h1>\n  <nav>\n    <a href=\"#o-sebe\">О себе</a>\n    <a href=\"#lyublyu\">Что я люблю</a>\n    <a href=\"#galereya\">Галерея</a>\n  </nav>\n</header>\n\n<main>\n  <section id=\"o-sebe\">\n    <h2>О себе</h2>\n    <p>Я играю в футбол с семи лет. Здесь я расскажу, за что люблю эту игру.</p>\n  </section>\n\n  <section id=\"lyublyu\">\n    <h2>Что мне нравится</h2>\n    <ul>\n      <li>Забивать голы</li>\n      <li>Играть в команде</li>\n      <li>Смотреть матчи с папой</li>\n    </ul>\n  </section>\n\n  <section id=\"galereya\">\n    <h2>Галерея</h2>\n    <img src=\"kartinki/myach.svg\" alt=\"Футбольный мяч\">\n  </section>\n</main>\n\n<footer>\n  <p>Сайт сделан в CodeQuest</p>\n</footer>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  margin: 0;\n  background-color: #f1f3f5;\n  color: #212529;\n}\n\nsection {\n  background-color: white;\n  padding: 16px;\n  margin-bottom: 16px;\n  border-radius: 12px;\n}\n",
+    "js": ""
+   }
+  },
+  "ramki": {
+   "course": "nastoyashchij-sajt",
+   "number": 6,
+   "status": "готов",
+   "changed": false,
+   "change": null,
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "<header>\n  <h1>Мой футбол</h1>\n  <nav>\n    <a href=\"#o-sebe\">О себе</a>\n    <a href=\"#lyublyu\">Что я люблю</a>\n    <a href=\"#galereya\">Галерея</a>\n  </nav>\n</header>\n\n<main>\n  <section id=\"o-sebe\">\n    <h2>О себе</h2>\n    <p>Я играю в футбол с семи лет. Здесь я расскажу, за что люблю эту игру.</p>\n  </section>\n\n  <section id=\"lyublyu\">\n    <h2>Что мне нравится</h2>\n    <ul>\n      <li>Забивать голы</li>\n      <li>Играть в команде</li>\n      <li>Смотреть матчи с папой</li>\n    </ul>\n  </section>\n\n  <section id=\"galereya\">\n    <h2>Галерея</h2>\n    <img src=\"kartinki/myach.svg\" alt=\"Футбольный мяч\">\n  </section>\n</main>\n\n<footer>\n  <p>Сайт сделан в CodeQuest</p>\n</footer>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  margin: 0;\n  background-color: #f1f3f5;\n  color: #212529;\n}\n\nsection {\n  background-color: white;\n  padding: 16px;\n  margin-bottom: 16px;\n  border-radius: 12px;\n}\n\nmain {\n  max-width: 700px;\n  margin: 0 auto;\n  padding: 16px;\n}\n\nsection {\n  border: 2px solid #dee2e6;\n}\n",
+    "js": ""
+   }
+  },
+  "ryad": {
+   "course": "nastoyashchij-sajt",
+   "number": 7,
+   "status": "готов",
+   "changed": false,
+   "change": null,
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "<header>\n  <h1>Мой футбол</h1>\n  <nav>\n    <a href=\"#o-sebe\">О себе</a>\n    <a href=\"#lyublyu\">Что я люблю</a>\n    <a href=\"#galereya\">Галерея</a>\n    <a href=\"#pozicii\">Позиции</a>\n  </nav>\n</header>\n\n<main>\n  <section id=\"o-sebe\">\n    <h2>О себе</h2>\n    <p>Я играю в футбол с семи лет. Здесь я расскажу, за что люблю эту игру.</p>\n  </section>\n\n  <section id=\"lyublyu\">\n    <h2>Что мне нравится</h2>\n    <ul>\n      <li>Забивать голы</li>\n      <li>Играть в команде</li>\n      <li>Смотреть матчи с папой</li>\n    </ul>\n  </section>\n\n  <section id=\"galereya\">\n    <h2>Галерея</h2>\n    <img src=\"kartinki/myach.svg\" alt=\"Футбольный мяч\">\n  </section>\n\n  <section id=\"pozicii\">\n    <h2>Позиции в команде</h2>\n    <div class=\"cards\">\n      <div class=\"card\">\n        <h3>Вратарь</h3>\n        <p>Ловит мяч и защищает ворота.</p>\n      </div>\n      <div class=\"card\">\n        <h3>Защитник</h3>\n        <p>Отбирает мяч у соперников.</p>\n      </div>\n      <div class=\"card\">\n        <h3>Нападающий</h3>\n        <p>Забивает голы.</p>\n      </div>\n    </div>\n  </section>\n</main>\n\n<footer>\n  <p>Сайт сделан в CodeQuest</p>\n</footer>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  margin: 0;\n  background-color: #f1f3f5;\n  color: #212529;\n}\n\nsection {\n  background-color: white;\n  padding: 16px;\n  margin-bottom: 16px;\n  border-radius: 12px;\n}\n\nmain {\n  max-width: 700px;\n  margin: 0 auto;\n  padding: 16px;\n}\n\nsection {\n  border: 2px solid #dee2e6;\n}\n\n.cards {\n  display: flex;\n  gap: 16px;\n}\n\n.card {\n  background-color: #e7f5ff;\n  padding: 12px;\n  border-radius: 10px;\n}\n",
+    "js": ""
+   }
+  },
+  "centr": {
+   "course": "nastoyashchij-sajt",
+   "number": 8,
+   "status": "доработан: черновик готов",
+   "changed": true,
+   "change": "шапка: белый на #2b8a3e → #2a853c: 4.37 → 4.65 (цепочка centr → telefon) — М15, контраст (QA Н4), решение Foxy 19:27/19:29; решение Foxy (рабочее), ждёт утверждения Нейлы",
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": {
+    "field": "steps[1]",
+    "was": "В то же правило добавь фон шапки и цвет текста, например background-color: #2b8a3e; color: white; и padding.",
+    "text": "В то же правило добавь фон шапки и цвет текста, например background-color: #2a853c; color: white; и padding.",
+    "where": "шаг 2: пример цвета (проверки цвет не смотрят)",
+    "status": "М15 (контраст), решение Foxy 19:27/19:29; решение Foxy (рабочее), ждёт утверждения Нейлы"
+   },
+   "reference": {
+    "html": "<header>\n  <h1>Мой футбол</h1>\n  <nav>\n    <a href=\"#o-sebe\">О себе</a>\n    <a href=\"#lyublyu\">Что я люблю</a>\n    <a href=\"#galereya\">Галерея</a>\n    <a href=\"#pozicii\">Позиции</a>\n  </nav>\n</header>\n\n<main>\n  <section id=\"o-sebe\">\n    <h2>О себе</h2>\n    <p>Я играю в футбол с семи лет. Здесь я расскажу, за что люблю эту игру.</p>\n  </section>\n\n  <section id=\"lyublyu\">\n    <h2>Что мне нравится</h2>\n    <ul>\n      <li>Забивать голы</li>\n      <li>Играть в команде</li>\n      <li>Смотреть матчи с папой</li>\n    </ul>\n  </section>\n\n  <section id=\"galereya\">\n    <h2>Галерея</h2>\n    <img src=\"kartinki/myach.svg\" alt=\"Футбольный мяч\">\n  </section>\n\n  <section id=\"pozicii\">\n    <h2>Позиции в команде</h2>\n    <div class=\"cards\">\n      <div class=\"card\">\n        <h3>Вратарь</h3>\n        <p>Ловит мяч и защищает ворота.</p>\n      </div>\n      <div class=\"card\">\n        <h3>Защитник</h3>\n        <p>Отбирает мяч у соперников.</p>\n      </div>\n      <div class=\"card\">\n        <h3>Нападающий</h3>\n        <p>Забивает голы.</p>\n      </div>\n    </div>\n  </section>\n</main>\n\n<footer>\n  <p>Сайт сделан в CodeQuest</p>\n</footer>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  margin: 0;\n  background-color: #f1f3f5;\n  color: #212529;\n}\n\nsection {\n  background-color: white;\n  padding: 16px;\n  margin-bottom: 16px;\n  border-radius: 12px;\n}\n\nmain {\n  max-width: 700px;\n  margin: 0 auto;\n  padding: 16px;\n}\n\nsection {\n  border: 2px solid #dee2e6;\n}\n\n.cards {\n  display: flex;\n  gap: 16px;\n}\n\n.card {\n  background-color: #e7f5ff;\n  padding: 12px;\n  border-radius: 10px;\n}\n\nheader {\n  text-align: center;\n  background-color: #2a853c;\n  color: white;\n  padding: 16px;\n}\n\nnav {\n  display: flex;\n  justify-content: center;\n  gap: 16px;\n}\n\nnav a {\n  color: white;\n}\n",
+    "js": ""
+   }
+  },
+  "telefon": {
+   "course": "nastoyashchij-sajt",
+   "number": 9,
+   "status": "доработан: черновик готов",
+   "changed": true,
+   "change": "flex-wrap дописан в правила .cards и nav (шаги 1–2), убрано h1 { font-size: 24px; } из @media; удалён комментарий «Урок 9: … на телефоне они не помещаются» — противоречит уроку (находка 8) — правка редактора (editor-review/CQ-021-editor.md); решение Foxy (рабочее), ждёт утверждения Нейлы; тот же комментарий удаляется и из additions урока (lessonTextChange) — решение Foxy 18:41, решение Foxy (рабочее), ждёт утверждения Нейлы; шапка: белый на #2b8a3e → #2a853c: 4.37 → 4.65 (по цепочке от centr) — М15, контраст (QA Н4), решение Foxy 19:27/19:29; решение Foxy (рабочее), ждёт утверждения Нейлы",
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": {
+    "field": "additions.css",
+    "was": "\n/* Урок 9: карточки фиксированной ширины — на телефоне они не помещаются */\n.card {\n  flex: none;\n  width: 220px;\n}\n",
+    "text": "\n.card {\n  flex: none;\n  width: 220px;\n}\n",
+    "where": "additions.css урока telefon: удалить строку-комментарий, правило .card оставить",
+    "status": "решение Foxy 18:41 (вместе с CQ-021); решение Foxy (рабочее), ждёт утверждения Нейлы"
+   },
+   "reference": {
+    "html": "<header>\n  <h1>Мой футбол</h1>\n  <nav>\n    <a href=\"#o-sebe\">О себе</a>\n    <a href=\"#lyublyu\">Что я люблю</a>\n    <a href=\"#galereya\">Галерея</a>\n    <a href=\"#pozicii\">Позиции</a>\n  </nav>\n</header>\n\n<main>\n  <section id=\"o-sebe\">\n    <h2>О себе</h2>\n    <p>Я играю в футбол с семи лет. Здесь я расскажу, за что люблю эту игру.</p>\n  </section>\n\n  <section id=\"lyublyu\">\n    <h2>Что мне нравится</h2>\n    <ul>\n      <li>Забивать голы</li>\n      <li>Играть в команде</li>\n      <li>Смотреть матчи с папой</li>\n    </ul>\n  </section>\n\n  <section id=\"galereya\">\n    <h2>Галерея</h2>\n    <img src=\"kartinki/myach.svg\" alt=\"Футбольный мяч\">\n  </section>\n\n  <section id=\"pozicii\">\n    <h2>Позиции в команде</h2>\n    <div class=\"cards\">\n      <div class=\"card\">\n        <h3>Вратарь</h3>\n        <p>Ловит мяч и защищает ворота.</p>\n      </div>\n      <div class=\"card\">\n        <h3>Защитник</h3>\n        <p>Отбирает мяч у соперников.</p>\n      </div>\n      <div class=\"card\">\n        <h3>Нападающий</h3>\n        <p>Забивает голы.</p>\n      </div>\n    </div>\n  </section>\n</main>\n\n<footer>\n  <p>Сайт сделан в CodeQuest</p>\n</footer>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  margin: 0;\n  background-color: #f1f3f5;\n  color: #212529;\n}\n\nsection {\n  background-color: white;\n  padding: 16px;\n  margin-bottom: 16px;\n  border-radius: 12px;\n}\n\nmain {\n  max-width: 700px;\n  margin: 0 auto;\n  padding: 16px;\n}\n\nsection {\n  border: 2px solid #dee2e6;\n}\n\n.cards {\n  display: flex;\n  gap: 16px;\n  flex-wrap: wrap;\n}\n\n.card {\n  background-color: #e7f5ff;\n  padding: 12px;\n  border-radius: 10px;\n}\n\nheader {\n  text-align: center;\n  background-color: #2a853c;\n  color: white;\n  padding: 16px;\n}\n\nnav {\n  display: flex;\n  justify-content: center;\n  gap: 16px;\n  flex-wrap: wrap;\n}\n\nnav a {\n  color: white;\n}\n\n.card {\n  flex: none;\n  width: 220px;\n}\n\nimg {\n  max-width: 100%;\n}\n\n@media (max-width: 600px) {\n  .card {\n    width: 100%;\n  }\n}\n",
+    "js": ""
+   }
+  },
+  "pochini-verstku": {
+   "course": "nastoyashchij-sajt",
+   "number": 10,
+   "status": "готов",
+   "changed": false,
+   "change": null,
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "<header>\n  <h1>Мой кружок рисования</h1>\n  <nav>\n    <a href=\"#o-kruzhke\">О кружке</a>\n    <a href=\"#gallery\">Галерея</a>\n    <a href=\"#raspisanie\">Расписание</a>\n  </nav>\n</header>\n\n<main>\n  <section id=\"o-kruzhke\">\n    <h2>О кружке</h2>\n    <p>Мы рисуем красками, карандашами и на планшете.</p>\n  </section>\n\n  <section id=\"gallery\">\n    <h2>Галерея</h2>\n    <div class=\"cards\">\n      <div class=\"card\"><img src=\"kartinki/kraski.svg\" alt=\"Краски\"></div>\n      <div class=\"card\"><img src=\"kartinki/cvetok.svg\" alt=\"Цветок\"></div>\n      <div class=\"card\"><img src=\"kartinki/solnce.svg\" alt=\"Солнце\"></div>\n    </div>\n  </section>\n\n  <section id=\"raspisanie\">\n    <h2>Расписание</h2>\n    <p>Вторник и четверг, 16:00.</p>\n  </section>\n</main>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  margin: 0;\n}\n\n.cards {\n  display: flex;\n  gap: 12px;\n}\n\n.card {\n  background-color: #fff3bf;\n  padding: 8px;\n  border-radius: 10px;\n}\n",
+    "js": ""
+   }
+  },
+  "po-obrazcu": {
+   "course": "nastoyashchij-sajt",
+   "number": 11,
+   "status": "доработан: черновик готов",
+   "changed": true,
+   "change": "убрано flex-wrap: wrap (не просят шаги и fix)",
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "<header>\n  <h1>Клуб «Юный космонавт»</h1>\n  <nav>\n    <a href=\"#o-klube\">О клубе</a>\n    <a href=\"#galereya\">Галерея</a>\n    <a href=\"#zapis\">Запись</a>\n  </nav>\n</header>\n\n<main>\n  <section id=\"o-klube\">\n    <h2>О клубе</h2>\n    <p>Мы строим модели ракет и смотрим на звёзды в телескоп.</p>\n  </section>\n\n  <section id=\"galereya\">\n    <h2>Галерея</h2>\n    <div class=\"gallery\">\n      <img src=\"kartinki/raketa.svg\" alt=\"Ракета\">\n      <img src=\"kartinki/zvezda.svg\" alt=\"Звезда\">\n      <img src=\"kartinki/solnce.svg\" alt=\"Солнце\">\n    </div>\n  </section>\n\n  <section id=\"zapis\">\n    <h2>Запись</h2>\n    <p>Приходи в субботу в 11:00.</p>\n  </section>\n</main>\n\n<footer>\n  <p>Клуб «Юный космонавт»</p>\n</footer>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  margin: 0;\n}\n\n.gallery {\n  display: flex;\n  gap: 12px;\n}\n",
+    "js": ""
+   }
+  },
+  "sayt-s-nulya": {
+   "course": "nastoyashchij-sajt",
+   "number": 12,
+   "status": "готов",
+   "changed": false,
+   "change": null,
+   "decision": "вопрос 1: Свободные финалы (sayt-s-nulya, svoya-igra, pro-final): «Разбор» показывается как пример — решение Foxy (рабочее), ждёт утверждения Нейлы",
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "<header>\n  <h1>Мой аквариум</h1>\n  <nav>\n    <a href=\"#ryby\">Рыбки</a>\n    <a href=\"#uhod\">Уход</a>\n    <a href=\"#foto\">Фото</a>\n  </nav>\n</header>\n\n<main>\n  <section id=\"ryby\">\n    <h2>Мои рыбки</h2>\n    <ul>\n      <li>Гуппи</li>\n      <li>Неон</li>\n      <li>Сомик</li>\n    </ul>\n  </section>\n\n  <section id=\"uhod\">\n    <h2>Как ухаживать</h2>\n    <div class=\"cards\">\n      <div class=\"card\">Кормить утром и вечером</div>\n      <div class=\"card\">Менять воду раз в неделю</div>\n    </div>\n  </section>\n\n  <section id=\"foto\">\n    <h2>Фото</h2>\n    <img src=\"kartinki/solnce.svg\" alt=\"Лампа над аквариумом\">\n  </section>\n</main>\n\n<footer>\n  <p>Сайт сделан в CodeQuest</p>\n</footer>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  margin: 0;\n}\n\n.cards {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 12px;\n}\n\n.card {\n  background-color: #e3fafc;\n  padding: 12px;\n  border-radius: 10px;\n}\n\nimg {\n  max-width: 100%;\n}\n",
+    "js": ""
+   }
+  },
+  "z2-karkas": {
+   "course": "zadachnik-2",
+   "number": 1,
+   "status": "готов",
+   "changed": false,
+   "change": null,
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "<header>\n  <h1>Мой сайт</h1>\n</header>\n\n<main>\n  <p>Здесь будет всё самое интересное.</p>\n</main>\n\n<footer>\n  <p>Сделано в CodeQuest</p>\n</footer>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  margin: 16px;\n}\n",
+    "js": ""
+   }
+  },
+  "z2-menyu-spisok": {
+   "course": "zadachnik-2",
+   "number": 2,
+   "status": "готов",
+   "changed": false,
+   "change": null,
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "<header>\n  <h1>Мой сайт</h1>\n  <nav>\n    <ul>\n      <li><a href=\"#a\">Раздел А</a></li>\n      <li><a href=\"#b\">Раздел Б</a></li>\n      <li><a href=\"#c\">Раздел В</a></li>\n    </ul>\n  </nav>\n</header>\n\n<main>\n  <section id=\"a\"><h2>Раздел А</h2></section>\n  <section id=\"b\"><h2>Раздел Б</h2></section>\n  <section id=\"c\"><h2>Раздел В</h2></section>\n</main>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  margin: 16px;\n}\n",
+    "js": ""
+   }
+  },
+  "z2-galereya": {
+   "course": "zadachnik-2",
+   "number": 3,
+   "status": "готов",
+   "changed": false,
+   "change": null,
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "<h1>Мои любимые вещи</h1>\n<div class=\"gallery\">\n  <img src=\"kartinki/myach.svg\" alt=\"Мяч\">\n  <img src=\"kartinki/kniga.svg\" alt=\"Книга\">\n  <img src=\"kartinki/kraski.svg\" alt=\"Краски\">\n</div>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  margin: 16px;\n}\n\n.gallery {\n  display: flex;\n  gap: 12px;\n}\n",
+    "js": ""
+   }
+  },
+  "z2-centr": {
+   "course": "zadachnik-2",
+   "number": 4,
+   "status": "готов",
+   "changed": false,
+   "change": null,
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "<div class=\"box\">\n  <h2>Привет!</h2>\n  <p>Я стою по центру страницы.</p>\n</div>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  margin: 16px;\n}\n\n.box {\n  background-color: #e7f5ff;\n  padding: 16px;\n  max-width: 400px;\n  margin: 0 auto;\n  text-align: center;\n}\n",
+    "js": ""
+   }
+  },
+  "z2-otstupy": {
+   "course": "zadachnik-2",
+   "number": 5,
+   "status": "готов",
+   "changed": false,
+   "change": null,
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "<div class=\"card\">Понедельник — рисование</div>\n<div class=\"card\">Среда — плавание</div>\n<div class=\"card\">Пятница — шахматы</div>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  margin: 16px;\n}\n\n.card {\n  background-color: #fff3bf;\n  border-radius: 10px;\n  padding: 12px;\n  margin-bottom: 16px;\n}\n",
+    "js": ""
+   }
+  },
+  "z2-perenos": {
+   "course": "zadachnik-2",
+   "number": 6,
+   "status": "готов",
+   "changed": false,
+   "change": null,
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "<div class=\"cards\">\n  <div class=\"card\">Мяч</div>\n  <div class=\"card\">Ракетка</div>\n  <div class=\"card\">Шайба</div>\n  <div class=\"card\">Клюшка</div>\n</div>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  margin: 16px;\n}\n\n.cards {\n  display: flex;\n  gap: 12px;\n  flex-wrap: wrap;\n}\n\n.card {\n  flex: none;\n  width: 130px;\n  padding: 12px;\n  background-color: #d3f9d8;\n  border-radius: 10px;\n}\n",
+    "js": ""
+   }
+  },
+  "o-vizitka": {
+   "course": "obrazec",
+   "number": 1,
+   "status": "готов",
+   "changed": false,
+   "change": null,
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "<div class=\"vizitka\">\n  <h1>Кью</h1>\n  <p>Робот-курьер и помощник юных программистов.</p>\n  <ul>\n    <li>Нахожу дорогу по коду</li>\n    <li>Собираю кристаллы</li>\n    <li>Объясняю ошибки</li>\n  </ul>\n</div>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  margin: 16px;\n  background-color: #e7f5ff;\n}\n\n.vizitka {\n  max-width: 320px;\n  margin: 0 auto;\n  background-color: white;\n  padding: 20px;\n  border-radius: 16px;\n  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);\n}\n\n.vizitka h1 {\n  color: #2f5be8;\n  margin-top: 0;\n}\n",
+    "js": ""
+   }
+  },
+  "o-menyu-kafe": {
+   "course": "obrazec",
+   "number": 2,
+   "status": "доработан: черновик готов",
+   "changed": true,
+   "change": "h1: #d9480f → #c6420e на #fff4e6: 3.96 → 4.62 — М15, контраст (QA Н4), решение Foxy 19:27/19:29; решение Foxy (рабочее), ждёт утверждения Нейлы",
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "<h1>Кафе «Пончик»</h1>\n\n<section>\n  <h2>Напитки</h2>\n  <ul>\n    <li>Какао — 120 ₽</li>\n    <li>Морс — 90 ₽</li>\n    <li>Чай с мятой — 80 ₽</li>\n  </ul>\n</section>\n\n<section>\n  <h2>Десерты</h2>\n  <ul>\n    <li>Пончик — 70 ₽</li>\n    <li>Блинчики — 150 ₽</li>\n    <li>Мороженое — 110 ₽</li>\n  </ul>\n</section>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  margin: 16px;\n  background-color: #fff4e6;\n}\n\nh1 {\n  text-align: center;\n  color: #c6420e;\n}\n\nsection {\n  background-color: white;\n  padding: 12px 16px;\n  border-radius: 12px;\n  margin-bottom: 12px;\n}\n",
+    "js": ""
+   }
+  },
+  "o-pitomec": {
+   "course": "obrazec",
+   "number": 3,
+   "status": "доработан: черновик готов",
+   "changed": true,
+   "change": "шапка: белый на #f59f00 → #a26900: 2.13 → 4.61 — М15, контраст (QA Н4), решение Foxy 19:27/19:29; решение Foxy (рабочее), ждёт утверждения Нейлы; подвал: gray → #707070 на #fff9db: 3.73 → 4.68 — М15, контраст (QA Н4), решение Foxy 19:27/19:29; решение Foxy (рабочее), ждёт утверждения Нейлы",
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "<header>\n  <h1>Мой кот Пушок</h1>\n  <nav>\n    <a href=\"#foto\">Фото</a>\n    <a href=\"#fakty\">Факты</a>\n  </nav>\n</header>\n\n<main>\n  <section id=\"foto\">\n    <h2>Фото</h2>\n    <img src=\"kartinki/kot.svg\" alt=\"Рыжий кот Пушок\">\n  </section>\n\n  <section id=\"fakty\">\n    <h2>Факты</h2>\n    <ul>\n      <li>Пушку три года</li>\n      <li>Он любит рыбу</li>\n      <li>Он спит 16 часов в день</li>\n    </ul>\n  </section>\n</main>\n\n<footer>\n  <p>Страница сделана с любовью</p>\n</footer>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  margin: 0;\n  background-color: #fff9db;\n}\n\nheader {\n  background-color: #a26900;\n  color: white;\n  padding: 12px 16px;\n}\n\nnav a {\n  color: white;\n  margin-right: 12px;\n}\n\nmain {\n  padding: 16px;\n}\n\nfooter {\n  padding: 16px;\n  color: #707070;\n}\n",
+    "js": ""
+   }
+  },
+  "o-galereya": {
+   "course": "obrazec",
+   "number": 4,
+   "status": "готов",
+   "changed": false,
+   "change": null,
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "<h1>Моя галерея</h1>\n<div class=\"gallery\">\n  <img src=\"kartinki/kot.svg\" alt=\"Кот\">\n  <img src=\"kartinki/sobaka.svg\" alt=\"Собака\">\n  <img src=\"kartinki/raketa.svg\" alt=\"Ракета\">\n  <img src=\"kartinki/zvezda.svg\" alt=\"Звезда\">\n  <img src=\"kartinki/cvetok.svg\" alt=\"Цветок\">\n  <img src=\"kartinki/solnce.svg\" alt=\"Солнце\">\n</div>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  margin: 16px;\n  background-color: #e7f5ff;\n}\n\n.gallery {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 12px;\n}\n\n.gallery img {\n  width: 90px;\n  background-color: white;\n  padding: 8px;\n  border-radius: 10px;\n}\n",
+    "js": ""
+   }
+  },
+  "o-landing": {
+   "course": "obrazec",
+   "number": 5,
+   "status": "доработан: черновик готов",
+   "changed": true,
+   "change": "убрано font-size: 18px у кнопки (меняет образец на экране); решение Foxy (рабочее), ждёт утверждения Нейлы; подвал: gray → #707070 на белом: 3.95 → 4.95 — М15, контраст (QA Н4), решение Foxy 19:27/19:29; решение Foxy (рабочее), ждёт утверждения Нейлы",
+   "decision": "вопрос 2: o-landing: font-size у кнопки убираем — решение Foxy (рабочее), ждёт утверждения Нейлы",
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "<header>\n  <h1>Космо-гонки</h1>\n  <p>Гонки на ракетах среди звёзд!</p>\n  <button>Играть</button>\n</header>\n\n<section class=\"features\">\n  <div class=\"feature\">\n    <h3>10 трасс</h3>\n    <p>От Луны до Юпитера.</p>\n  </div>\n  <div class=\"feature\">\n    <h3>Свои ракеты</h3>\n    <p>Собери и раскрась.</p>\n  </div>\n  <div class=\"feature\">\n    <h3>Игра с другом</h3>\n    <p>На одном компьютере.</p>\n  </div>\n</section>\n\n<footer>\n  <p>Космо-гонки — игра для всей семьи</p>\n</footer>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  margin: 0;\n}\n\nheader {\n  text-align: center;\n  background-color: #11122b;\n  color: white;\n  padding: 32px 16px;\n}\n\nheader button {\n  padding: 12px 28px;\n  border: none;\n  border-radius: 12px;\n  background-color: #3ef2c6;\n}\n\n.features {\n  display: flex;\n  gap: 12px;\n  padding: 16px;\n}\n\n.feature {\n  flex: 1;\n  background-color: #e7f5ff;\n  padding: 12px;\n  border-radius: 12px;\n}\n\nfooter {\n  text-align: center;\n  color: #707070;\n  padding: 16px;\n}\n",
+    "js": ""
+   }
+  },
+  "o-portfolio": {
+   "course": "obrazec",
+   "number": 6,
+   "status": "готов",
+   "changed": false,
+   "change": null,
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "<header>\n  <h1>Портфолио юного творца</h1>\n  <nav>\n    <a href=\"#o-sebe\">Обо мне</a>\n    <a href=\"#raboty\">Работы</a>\n    <a href=\"#kontakty\">Контакты</a>\n  </nav>\n</header>\n\n<main>\n  <section id=\"o-sebe\">\n    <h2>Обо мне</h2>\n    <p>Я рисую, собираю модели и пишу код.</p>\n  </section>\n\n  <section id=\"raboty\">\n    <h2>Работы</h2>\n    <div class=\"cards\">\n      <div class=\"card\">\n        <img src=\"kartinki/kraski.svg\" alt=\"Рисунки\">\n        <h3>Рисунки</h3>\n      </div>\n      <div class=\"card\">\n        <img src=\"kartinki/raketa.svg\" alt=\"Модели ракет\">\n        <h3>Модели ракет</h3>\n      </div>\n      <div class=\"card\">\n        <img src=\"kartinki/kniga.svg\" alt=\"Рассказы\">\n        <h3>Рассказы</h3>\n      </div>\n      <div class=\"card\">\n        <img src=\"kartinki/dzhojstik.svg\" alt=\"Игры\">\n        <h3>Игры</h3>\n      </div>\n    </div>\n  </section>\n\n  <section id=\"kontakty\">\n    <h2>Контакты</h2>\n    <p>Спроси у моих родителей!</p>\n  </section>\n</main>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  margin: 0;\n}\n\nheader {\n  background-color: #2f5be8;\n  color: white;\n  padding: 12px 16px;\n}\n\nnav {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 12px;\n}\n\nnav a {\n  color: white;\n}\n\nmain {\n  padding: 16px;\n}\n\n.cards {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 12px;\n}\n\n.card {\n  width: 140px;\n  background-color: #e7f5ff;\n  padding: 10px;\n  border-radius: 12px;\n  text-align: center;\n}\n\nimg {\n  max-width: 100%;\n}\n\n@media (max-width: 600px) {\n  .card {\n    width: 120px;\n  }\n}\n",
+    "js": ""
+   }
+  },
+  "robot-start": {
+   "course": "python",
+   "number": 1,
+   "status": "готов",
+   "changed": false,
+   "change": null,
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "",
+    "css": "",
+    "js": "",
+    "py": "# Помоги Кью дойти до флажка!\nrobot.right()\nrobot.right()\nrobot.right()\nrobot.right()\nrobot.right()\n"
+   }
+  },
+  "robot-marshrut": {
+   "course": "python",
+   "number": 2,
+   "status": "готов",
+   "changed": false,
+   "change": null,
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "",
+    "css": "",
+    "js": "",
+    "py": "robot.up(2)\nrobot.right(3)\nrobot.up(2)\nrobot.right(2)\n"
+   }
+  },
+  "robot-cikl": {
+   "course": "python",
+   "number": 3,
+   "status": "готов",
+   "changed": false,
+   "change": null,
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "",
+    "css": "",
+    "js": "",
+    "py": "for i in range(5):\n    robot.right()\n    robot.up()\n"
+   }
+  },
+  "py-print": {
+   "course": "python",
+   "number": 4,
+   "status": "готов",
+   "changed": false,
+   "change": null,
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "",
+    "css": "",
+    "js": "",
+    "py": "print(\"Привет! Меня зовут Кью.\")\nprint(\"Я робот-программист.\")\nprint(\"Я люблю собирать кристаллы.\")\nprint(7 * 6)\n"
+   }
+  },
+  "py-peremennye": {
+   "course": "python",
+   "number": 5,
+   "status": "готов",
+   "changed": false,
+   "change": null,
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "",
+    "css": "",
+    "js": "",
+    "py": "batteries = 3\nfound = 5\ntotal = batteries + found\nprint(\"Всего батареек:\", total)\n"
+   }
+  },
+  "py-input": {
+   "course": "python",
+   "number": 6,
+   "status": "готов",
+   "changed": false,
+   "change": null,
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "",
+    "css": "",
+    "js": "",
+    "py": "animal = input(\"Какое животное тебе нравится? \")\nprint(\"Кью тоже любит, когда рядом\", animal)\nnumber = int(input(\"Введи число: \"))\nprint(\"Вдвое больше:\", number * 2)\n"
+   }
+  },
+  "py-esli": {
+   "course": "python",
+   "number": 7,
+   "status": "готов",
+   "changed": false,
+   "change": null,
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "",
+    "css": "",
+    "js": "",
+    "py": "t = int(input(\"Какая температура? \"))\nif t > 20:\n    print(\"Тепло, можно гулять!\")\nelse:\n    print(\"Холодно, надень куртку!\")\n"
+   }
+  },
+  "py-while": {
+   "course": "python",
+   "number": 8,
+   "status": "готов",
+   "changed": false,
+   "change": null,
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "",
+    "css": "",
+    "js": "",
+    "py": "n = int(input(\"С какого числа считаем? \"))\nwhile n > 0:\n    print(n)\n    n = n - 1\nprint(\"Старт!\")\n"
+   }
+  },
+  "py-ugadaj": {
+   "course": "python",
+   "number": 9,
+   "status": "доработан: черновик готов",
+   "changed": true,
+   "change": "print(\"Угадал!\") вместо print(\"Угадал! Это\", secret)",
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "",
+    "css": "",
+    "js": "",
+    "py": "secret = 7\nguess = int(input(\"Твоя догадка: \"))\nwhile guess != secret:\n    if guess < secret:\n        print(\"Больше!\")\n    else:\n        print(\"Меньше!\")\n    guess = int(input(\"Твоя догадка: \"))\nprint(\"Угадал!\")\n"
+   }
+  },
+  "py-def": {
+   "course": "python",
+   "number": 10,
+   "status": "готов",
+   "changed": false,
+   "change": null,
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "",
+    "css": "",
+    "js": "",
+    "py": "def lesenka():\n    robot.right()\n    robot.up()\n    robot.right()\n    robot.up()\n\n\nlesenka()\nrobot.right(2)\nlesenka()\n"
+   }
+  },
+  "kiber-vhod": {
+   "course": "kiber",
+   "number": 1,
+   "status": "готов",
+   "changed": false,
+   "change": null,
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "",
+    "css": "",
+    "js": "",
+    "py": "password = input(\"Пароль: \")\nif password == \"кью123\":\n    print(\"Доступ разрешён\")\nelse:\n    print(\"Доступ запрещён\")\n"
+   }
+  },
+  "kiber-bajty": {
+   "course": "kiber",
+   "number": 2,
+   "status": "готов",
+   "changed": false,
+   "change": null,
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "",
+    "css": "",
+    "js": "",
+    "py": "codes = [1055, 1088, 1080, 1074, 1077, 1090]\ntext = \"\"\nfor code in codes:\n    text = text + chr(code)\nprint(text)\n"
+   }
+  },
+  "kiber-cezar": {
+   "course": "kiber",
+   "number": 3,
+   "status": "готов",
+   "changed": false,
+   "change": null,
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "",
+    "css": "",
+    "js": "",
+    "py": "alphabet = \"абвгдеёжзийклмнопрстуфхцчшщъыьэюя\"\ntext = input(\"Текст: \")\nshift = int(input(\"Сдвиг: \"))\nresult = \"\"\nfor letter in text:\n    if letter in alphabet:\n        index = alphabet.index(letter)\n        new_index = (index + shift) % 33\n        result = result + alphabet[new_index]\n    else:\n        result = result + letter\nprint(result)\n"
+   }
+  },
+  "kiber-perebor": {
+   "course": "kiber",
+   "number": 4,
+   "status": "доработан: черновик готов",
+   "changed": true,
+   "change": "тело decrypt переписано как шифровальщик урока 3: index → new_index → result",
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "",
+    "css": "",
+    "js": "",
+    "py": "alphabet = \"абвгдеёжзийклмнопрстуфхцчшщъыьэюя\"\nsecret = \"жцчхйье ш цчехузу ишёе\"\n\n\ndef decrypt(text, shift):\n    result = \"\"\n    for letter in text:\n        if letter in alphabet:\n            index = alphabet.index(letter)\n            new_index = (index - shift) % 33\n            result = result + alphabet[new_index]\n        else:\n            result = result + letter\n    return result\n\n\nfor shift in range(1, 33):\n    print(shift, decrypt(secret, shift))\n"
+   }
+  },
+  "kiber-chastota": {
+   "course": "kiber",
+   "number": 5,
+   "status": "готов",
+   "changed": false,
+   "change": null,
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "",
+    "css": "",
+    "js": "",
+    "py": "alphabet = \"абвгдеёжзийклмнопрстуфхцчшщъыьэюя\"\nsecret = \"щхщцщ ьэкыщнщ щтпык м ащцщошщч цпью хэщ эщ щьэкмуц хщыщлхю щ хщэщыщф шухэщ шувпнщ шп тшкц\"\nbest_letter = \"\"\nbest_count = 0\nfor letter in alphabet:\n    count = secret.count(letter)\n    if count > best_count:\n        best_count = count\n        best_letter = letter\nshift = (alphabet.index(best_letter) - alphabet.index(\"о\")) % 33\nprint(\"Самая частая буква:\", best_letter)\nprint(\"Сдвиг:\", shift)\n"
+   }
+  },
+  "kiber-paroli": {
+   "course": "kiber",
+   "number": 6,
+   "status": "готов",
+   "changed": false,
+   "change": null,
+   "decision": "вопрос 3: kiber-paroli: эталон с elif остаётся, в урок добавляется одна строка объяснения elif; текст проверит редактор — решение Foxy (рабочее), ждёт утверждения Нейлы",
+   "flag": null,
+   "lessonTextChange": {
+    "field": "explanation",
+    "where": "новый 4-й элемент массива — после абзаца про ch.isdigit()/isupper()/isalnum()/len, перед шагами",
+    "text": "Слово elif значит «иначе, если». Его пишут между if и else, тоже с двоеточием. Python проверяет условия сверху вниз, выполняет первую ветку, где условие верно, и пропускает остальные. Если не подошло ни одно условие, выполняется else. Поэтому elif score <= 3: сработает, только если очков 2 или 3: случай «1 и меньше» уже забрал if выше.",
+    "status": "вариант редактора (находка 4, с правилом про else); решение Foxy (рабочее), ждёт утверждения Нейлы"
+   },
+   "reference": {
+    "html": "",
+    "css": "",
+    "js": "",
+    "py": "password = input(\"Пароль: \")\nscore = 0\nif len(password) >= 8:\n    score = score + 1\nhas_digit = False\nhas_upper = False\nhas_special = False\nfor ch in password:\n    if ch.isdigit():\n        has_digit = True\n    elif ch.isupper():\n        has_upper = True\n    elif not ch.isalnum():\n        has_special = True\nif has_digit:\n    score = score + 1\nif has_upper:\n    score = score + 1\nif has_special:\n    score = score + 1\nif score <= 1:\n    print(\"Пароль слабый\")\nelif score <= 3:\n    print(\"Пароль средний\")\nelse:\n    print(\"Пароль надёжный\")\n"
+   }
+  },
+  "kiber-hesh": {
+   "course": "kiber",
+   "number": 7,
+   "status": "готов",
+   "changed": false,
+   "change": null,
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "",
+    "css": "",
+    "js": "",
+    "py": "import hashlib\n\n# Сайт хранит не пароль, а его хеш — «отпечаток»\nSAVED_HASH = \"d302300c52a96c599ace5e12a240a481c70b67809e5cef0944ccf7b1463f0f72\"\npassword = input(\"Пароль: \")\nh = hashlib.sha256(password.encode()).hexdigest()\nif h == SAVED_HASH:\n    print(\"Вход разрешён\")\nelse:\n    print(\"Вход запрещён\")\n"
+   }
+  },
+  "kiber-stego": {
+   "course": "kiber",
+   "number": 8,
+   "status": "готов",
+   "changed": false,
+   "change": null,
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "",
+    "css": "",
+    "js": "",
+    "py": "lines = [\n    \"Кошка спала на тёплом окне.\",\n    \"Лето было долгим и жарким.\",\n    \"Аист улетел на юг в сентябре.\",\n    \"Дождь шёл до самого утра.\",\n]\nhidden = \"\"\nfor line in lines:\n    hidden = hidden + line[0]\nprint(hidden)\n"
+   }
+  },
+  "kiber-fishing": {
+   "course": "kiber",
+   "number": 9,
+   "status": "готов",
+   "changed": false,
+   "change": null,
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "",
+    "css": "",
+    "js": "",
+    "py": "TRUSTED = \"codequest.ru\"\nurl = input(\"Ссылка: \")\ndomain = url.split(\"/\")[2]\nif domain == TRUSTED or domain.endswith(\".\" + TRUSTED):\n    print(\"Безопасно:\", domain)\nelse:\n    print(\"Осторожно, подделка:\", domain)\n"
+   }
+  },
+  "kiber-kvest": {
+   "course": "kiber",
+   "number": 10,
+   "status": "доработан: черновик готов",
+   "changed": true,
+   "change": "решение через decrypt из урока 4 (как в подсказке), без длинной строки-выражения; «Нашёл! Сдвиг:» → «Флаг найден! Сдвиг:» (находка 6) — правка редактора (editor-review/CQ-021-editor.md); решение Foxy (рабочее), ждёт утверждения Нейлы",
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "",
+    "css": "",
+    "js": "",
+    "py": "alphabet = \"абвгдеёжзийклмнопрстуфхцчшщъыьэюя\"\nsecret = \"ытжй спзлчклщлсщпи\"\n\n\ndef decrypt(text, shift):\n    result = \"\"\n    for letter in text:\n        if letter in alphabet:\n            index = alphabet.index(letter)\n            new_index = (index - shift) % 33\n            result = result + alphabet[new_index]\n        else:\n            result = result + letter\n    return result\n\n\nfor shift in range(1, 33):\n    text = decrypt(secret, shift)\n    if \"флаг\" in text:\n        print(\"Флаг найден! Сдвиг:\", shift)\n        print(text)\n"
+   }
+  },
+  "razogrev-js": {
+   "course": "igry",
+   "number": 1,
+   "status": "готов",
+   "changed": false,
+   "change": null,
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "<h1>Разогрев</h1>\n<p>Нажатий: <span id=\"counter\">0</span></p>\n<button id=\"plus\">+1</button>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  text-align: center;\n  padding: 24px;\n}\n\nbutton {\n  font-size: 18px;\n  padding: 10px 18px;\n  margin: 4px;\n  border: none;\n  border-radius: 12px;\n  background-color: #ffb84d;\n}\n",
+    "js": "let count = 0;\nconst counter = document.querySelector(\"#counter\");\nconst plus = document.querySelector(\"#plus\");\n\nplus.addEventListener(\"click\", function () {\n  count = count + 1;\n  counter.textContent = count;\n});\n"
+   }
+  },
+  "kliker": {
+   "course": "igry",
+   "number": 2,
+   "status": "готов",
+   "changed": false,
+   "change": null,
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "<!-- Курс 3: игры! Первая — кликер. -->\n<h1>Кликер</h1>\n<p>Очки: <span id=\"score\">0</span></p>\n<button id=\"click-button\">Жми!</button>\n<p id=\"message\"></p>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  text-align: center;\n  padding: 24px;\n}\n\nbutton {\n  font-size: 18px;\n  padding: 10px 18px;\n  margin: 4px;\n  border: none;\n  border-radius: 12px;\n  background-color: #ffb84d;\n}\n",
+    "js": "let score = 0;\nconst scoreText = document.querySelector(\"#score\");\nconst message = document.querySelector(\"#message\");\nconst clickButton = document.querySelector(\"#click-button\");\n\nclickButton.addEventListener(\"click\", function () {\n  score = score + 1;\n  scoreText.textContent = score;\n  if (score >= 10) {\n    message.textContent = \"Победа!\";\n  }\n});\n"
+   }
+  },
+  "kliker-uluchsheniya": {
+   "course": "igry",
+   "number": 3,
+   "status": "готов",
+   "changed": false,
+   "change": null,
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "<!-- Курс 3: игры! Первая — кликер. -->\n<h1>Кликер</h1>\n<p>Очки: <span id=\"score\">0</span></p>\n<button id=\"click-button\">Жми!</button>\n<button id=\"upgrade-button\">Улучшение: ×2 за 10 очков</button>\n<p id=\"message\"></p>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  text-align: center;\n  padding: 24px;\n}\n\nbutton {\n  font-size: 18px;\n  padding: 10px 18px;\n  margin: 4px;\n  border: none;\n  border-radius: 12px;\n  background-color: #ffb84d;\n}\n",
+    "js": "let score = 0;\nconst scoreText = document.querySelector(\"#score\");\nconst message = document.querySelector(\"#message\");\nconst clickButton = document.querySelector(\"#click-button\");\n\nclickButton.addEventListener(\"click\", function () {\n  score = score + perClick;\n  scoreText.textContent = score;\n  if (score >= 10) {\n    message.textContent = \"Победа!\";\n  }\n});\n\n// Урок 3: улучшение\nlet perClick = 1;\nconst upgradeButton = document.querySelector(\"#upgrade-button\");\n\nupgradeButton.addEventListener(\"click\", function () {\n  if (score >= 10) {\n    score = score - 10;\n    perClick = perClick * 2;\n    scoreText.textContent = score;\n  }\n});\n"
+   }
+  },
+  "kliker-tajmer": {
+   "course": "igry",
+   "number": 4,
+   "status": "доработан: черновик готов",
+   "changed": true,
+   "change": "итог \"Время вышло!\" без склейки строки с числом",
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "<!-- Курс 3: игры! Первая — кликер. -->\n<h1>Кликер</h1>\n<p>Очки: <span id=\"score\">0</span></p>\n<button id=\"click-button\">Жми!</button>\n<button id=\"upgrade-button\">Улучшение: ×2 за 10 очков</button>\n<p>Время: <span id=\"time\">5</span></p>\n<button id=\"start-button\">Старт</button>\n<p id=\"message\"></p>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  text-align: center;\n  padding: 24px;\n}\n\nbutton {\n  font-size: 18px;\n  padding: 10px 18px;\n  margin: 4px;\n  border: none;\n  border-radius: 12px;\n  background-color: #ffb84d;\n}\n",
+    "js": "let score = 0;\nconst scoreText = document.querySelector(\"#score\");\nconst message = document.querySelector(\"#message\");\nconst clickButton = document.querySelector(\"#click-button\");\n\nclickButton.addEventListener(\"click\", function () {\n  score = score + perClick;\n  scoreText.textContent = score;\n  if (score >= 10) {\n    message.textContent = \"Победа!\";\n  }\n});\n\n// Урок 3: улучшение\nlet perClick = 1;\nconst upgradeButton = document.querySelector(\"#upgrade-button\");\n\nupgradeButton.addEventListener(\"click\", function () {\n  if (score >= 10) {\n    score = score - 10;\n    perClick = perClick * 2;\n    scoreText.textContent = score;\n  }\n});\n\n// Урок 4: игра на время\nlet timeLeft = 5;\nconst timeText = document.querySelector(\"#time\");\nconst startButton = document.querySelector(\"#start-button\");\n\nstartButton.addEventListener(\"click\", function () {\n  const timer = setInterval(function () {\n    timeLeft = timeLeft - 1;\n    timeText.textContent = timeLeft;\n    if (timeLeft <= 0) {\n      clearInterval(timer);\n      clickButton.disabled = true;\n      message.textContent = \"Время вышло!\";\n    }\n  }, 1000);\n});\n"
+   }
+  },
+  "ugadaj-vvod": {
+   "course": "igry",
+   "number": 5,
+   "status": "готов",
+   "changed": false,
+   "change": null,
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "<h1>Угадай число</h1>\n<p>Я загадал число от 1 до 10.</p>\n<input id=\"guess\" type=\"number\" placeholder=\"Твоё число\">\n<button id=\"check-button\">Проверить</button>\n<p id=\"hint\"></p>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  text-align: center;\n  padding: 24px;\n}\n\nbutton {\n  font-size: 18px;\n  padding: 10px 18px;\n  margin: 4px;\n  border: none;\n  border-radius: 12px;\n  background-color: #ffb84d;\n}\n\ninput {\n  font-size: 18px;\n  padding: 10px;\n  width: 140px;\n  border-radius: 12px;\n  border: 2px solid #8f7cf5;\n}\n",
+    "js": "const guessInput = document.querySelector(\"#guess\");\nconst checkButton = document.querySelector(\"#check-button\");\nconst hint = document.querySelector(\"#hint\");\n\ncheckButton.addEventListener(\"click\", function () {\n  const guess = Number(guessInput.value);\n  hint.textContent = \"Ты ввёл: \" + guess;\n});\n"
+   }
+  },
+  "ugadaj-podskazki": {
+   "course": "igry",
+   "number": 6,
+   "status": "готов",
+   "changed": false,
+   "change": null,
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "<h1>Угадай число</h1>\n<p>Я загадал число от 1 до 10.</p>\n<input id=\"guess\" type=\"number\" placeholder=\"Твоё число\">\n<button id=\"check-button\">Проверить</button>\n<p id=\"hint\"></p>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  text-align: center;\n  padding: 24px;\n}\n\nbutton {\n  font-size: 18px;\n  padding: 10px 18px;\n  margin: 4px;\n  border: none;\n  border-radius: 12px;\n  background-color: #ffb84d;\n}\n\ninput {\n  font-size: 18px;\n  padding: 10px;\n  width: 140px;\n  border-radius: 12px;\n  border: 2px solid #8f7cf5;\n}\n",
+    "js": "const guessInput = document.querySelector(\"#guess\");\nconst checkButton = document.querySelector(\"#check-button\");\nconst hint = document.querySelector(\"#hint\");\n\ncheckButton.addEventListener(\"click\", function () {\n  const guess = Number(guessInput.value);\n  if (guess < secret) {\n    hint.textContent = \"Больше!\";\n  } else if (guess > secret) {\n    hint.textContent = \"Меньше!\";\n  } else {\n    hint.textContent = \"Угадал!\";\n  }\n});\n\n// Урок 6: загаданное число\nconst secret = 7;\n"
+   }
+  },
+  "ugadaj-popytki": {
+   "course": "igry",
+   "number": 7,
+   "status": "доработан: черновик готов",
+   "changed": true,
+   "change": "убрано guessInput.value = \"\"",
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "<h1>Угадай число</h1>\n<p>Я загадал число от 1 до 10.</p>\n<input id=\"guess\" type=\"number\" placeholder=\"Твоё число\">\n<button id=\"check-button\">Проверить</button>\n<p>Попыток: <span id=\"tries\">0</span></p>\n<button id=\"new-game\">Новая игра</button>\n<p id=\"hint\"></p>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  text-align: center;\n  padding: 24px;\n}\n\nbutton {\n  font-size: 18px;\n  padding: 10px 18px;\n  margin: 4px;\n  border: none;\n  border-radius: 12px;\n  background-color: #ffb84d;\n}\n\ninput {\n  font-size: 18px;\n  padding: 10px;\n  width: 140px;\n  border-radius: 12px;\n  border: 2px solid #8f7cf5;\n}\n",
+    "js": "const guessInput = document.querySelector(\"#guess\");\nconst checkButton = document.querySelector(\"#check-button\");\nconst hint = document.querySelector(\"#hint\");\n\ncheckButton.addEventListener(\"click\", function () {\n  const guess = Number(guessInput.value);\n  tries = tries + 1;\n  triesText.textContent = tries;\n  if (guess < secret) {\n    hint.textContent = \"Больше!\";\n  } else if (guess > secret) {\n    hint.textContent = \"Меньше!\";\n  } else {\n    hint.textContent = \"Угадал!\";\n  }\n});\n\n// Урок 6: загаданное число\nlet secret = 7;\n\n// Урок 7: попытки и новая игра\nlet tries = 0;\nconst triesText = document.querySelector(\"#tries\");\nconst newGameButton = document.querySelector(\"#new-game\");\n\nnewGameButton.addEventListener(\"click\", function () {\n  secret = Math.floor(Math.random() * 10) + 1;\n  tries = 0;\n  triesText.textContent = tries;\n  hint.textContent = \"\";\n});\n"
+   }
+  },
+  "viktorina": {
+   "course": "igry",
+   "number": 8,
+   "status": "готов",
+   "changed": false,
+   "change": null,
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "<h1>Викторина</h1>\n<p id=\"question\"></p>\n<button id=\"a0\"></button>\n<button id=\"a1\"></button>\n<button id=\"a2\"></button>\n<p>Очки: <span id=\"score\">0</span></p>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  text-align: center;\n  padding: 24px;\n}\n\nbutton {\n  font-size: 18px;\n  padding: 10px 18px;\n  margin: 4px;\n  border: none;\n  border-radius: 12px;\n  background-color: #ffb84d;\n}\n",
+    "js": "const questions = [\n  { text: \"Сколько ног у паука?\", answers: [\"6\", \"8\", \"10\"], correct: 1 },\n  { text: \"Какая планета самая большая?\", answers: [\"Юпитер\", \"Марс\", \"Земля\"], correct: 0 },\n  { text: \"Сколько будет 7 × 6?\", answers: [\"36\", \"48\", \"42\"], correct: 2 },\n];\nlet current = 0;\nlet score = 0;\nconst questionText = document.querySelector(\"#question\");\nconst scoreText = document.querySelector(\"#score\");\nconst buttons = [document.querySelector(\"#a0\"), document.querySelector(\"#a1\"), document.querySelector(\"#a2\")];\n\nfunction showQuestion() {\n  const q = questions[current];\n  questionText.textContent = q.text;\n  buttons[0].textContent = q.answers[0];\n  buttons[1].textContent = q.answers[1];\n  buttons[2].textContent = q.answers[2];\n}\n\nshowQuestion();\n"
+   }
+  },
+  "viktorina-otvety": {
+   "course": "igry",
+   "number": 9,
+   "status": "готов",
+   "changed": false,
+   "change": null,
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "<h1>Викторина</h1>\n<p id=\"question\"></p>\n<button id=\"a0\"></button>\n<button id=\"a1\"></button>\n<button id=\"a2\"></button>\n<p>Очки: <span id=\"score\">0</span></p>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  text-align: center;\n  padding: 24px;\n}\n\nbutton {\n  font-size: 18px;\n  padding: 10px 18px;\n  margin: 4px;\n  border: none;\n  border-radius: 12px;\n  background-color: #ffb84d;\n}\n",
+    "js": "const questions = [\n  { text: \"Сколько ног у паука?\", answers: [\"6\", \"8\", \"10\"], correct: 1 },\n  { text: \"Какая планета самая большая?\", answers: [\"Юпитер\", \"Марс\", \"Земля\"], correct: 0 },\n  { text: \"Сколько будет 7 × 6?\", answers: [\"36\", \"48\", \"42\"], correct: 2 },\n];\nlet current = 0;\nlet score = 0;\nconst questionText = document.querySelector(\"#question\");\nconst scoreText = document.querySelector(\"#score\");\nconst buttons = [document.querySelector(\"#a0\"), document.querySelector(\"#a1\"), document.querySelector(\"#a2\")];\n\nfunction showQuestion() {\n  const q = questions[current];\n  questionText.textContent = q.text;\n  buttons[0].textContent = q.answers[0];\n  buttons[1].textContent = q.answers[1];\n  buttons[2].textContent = q.answers[2];\n}\n\nshowQuestion();\n\n// Урок 9: ответы, очки и конец игры\nfunction answer(index) {\n  if (index === questions[current].correct) {\n    score = score + 1;\n    scoreText.textContent = score;\n  }\n  current = current + 1;\n  if (current < questions.length) {\n    showQuestion();\n  } else {\n    questionText.textContent = \"Конец! Очки: \" + score + \" из \" + questions.length;\n  }\n}\n\nbuttons[0].addEventListener(\"click\", function () { answer(0); });\nbuttons[1].addEventListener(\"click\", function () { answer(1); });\nbuttons[2].addEventListener(\"click\", function () { answer(2); });\n"
+   }
+  },
+  "knb": {
+   "course": "igry",
+   "number": 10,
+   "status": "готов",
+   "changed": false,
+   "change": null,
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "<h1>Камень, ножницы, бумага</h1>\n<button id=\"rock\">Камень</button>\n<button id=\"scissors\">Ножницы</button>\n<button id=\"paper\">Бумага</button>\n<p id=\"computer\"></p>\n<p id=\"result\"></p>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  text-align: center;\n  padding: 24px;\n}\n\nbutton {\n  font-size: 18px;\n  padding: 10px 18px;\n  margin: 4px;\n  border: none;\n  border-radius: 12px;\n  background-color: #ffb84d;\n}\n",
+    "js": "const choices = [\"камень\", \"ножницы\", \"бумага\"];\nconst computerText = document.querySelector(\"#computer\");\nconst resultText = document.querySelector(\"#result\");\n\nfunction play(player) {\n  const computer = choices[Math.floor(Math.random() * 3)];\n  computerText.textContent = \"Компьютер: \" + computer;\n  if (player === computer) {\n    resultText.textContent = \"Ничья!\";\n  } else if (\n    (player === \"камень\" && computer === \"ножницы\") ||\n    (player === \"ножницы\" && computer === \"бумага\") ||\n    (player === \"бумага\" && computer === \"камень\")\n  ) {\n    resultText.textContent = \"Победа!\";\n  } else {\n    resultText.textContent = \"Поражение!\";\n  }\n}\n\ndocument.querySelector(\"#rock\").addEventListener(\"click\", function () { play(\"камень\"); });\ndocument.querySelector(\"#scissors\").addEventListener(\"click\", function () { play(\"ножницы\"); });\ndocument.querySelector(\"#paper\").addEventListener(\"click\", function () { play(\"бумага\"); });\n"
+   }
+  },
+  "begun": {
+   "course": "igry",
+   "number": 11,
+   "status": "готов",
+   "changed": false,
+   "change": null,
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "<h1>Бегун</h1>\n<p>Жми стрелки ← и → на клавиатуре или кнопки.</p>\n<div id=\"track\"><div id=\"runner\">🏃</div></div>\n<button id=\"left\">←</button>\n<button id=\"right\">→</button>\n<p>Шагов: <span id=\"steps\">0</span></p>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  text-align: center;\n  padding: 24px;\n}\n\nbutton {\n  font-size: 18px;\n  padding: 10px 18px;\n  margin: 4px;\n  border: none;\n  border-radius: 12px;\n  background-color: #ffb84d;\n}\n\n#track {\n  position: relative;\n  height: 64px;\n  max-width: 400px;\n  margin: 16px auto;\n  background-color: #e7f5ff;\n  border-radius: 12px;\n}\n\n#runner {\n  position: absolute;\n  left: 0;\n  top: 8px;\n  font-size: 40px;\n}\n",
+    "js": "let x = 0;\nlet steps = 0;\nconst runner = document.querySelector(\"#runner\");\nconst stepsText = document.querySelector(\"#steps\");\n\nfunction move(dx) {\n  x = x + dx;\n  steps = steps + 1;\n  runner.style.left = x + \"px\";\n  stepsText.textContent = steps;\n}\n\ndocument.addEventListener(\"keydown\", function (event) {\n  if (event.key === \"ArrowRight\") {\n    move(20);\n  } else if (event.key === \"ArrowLeft\") {\n    move(-20);\n  }\n});\n\ndocument.querySelector(\"#left\").addEventListener(\"click\", function () { move(-20); });\ndocument.querySelector(\"#right\").addEventListener(\"click\", function () { move(20); });\n"
+   }
+  },
+  "pochini-igru": {
+   "course": "igry",
+   "number": 12,
+   "status": "готов",
+   "changed": false,
+   "change": null,
+   "decision": null,
+   "flag": "исключение из М15: серый цвет неактивной кнопки ставит браузер, он показывает ребёнку, что кнопка не работает; эталон не меняется — решение Foxy (рабочее), ждёт утверждения Нейлы",
+   "lessonTextChange": null,
+   "reference": {
+    "html": "<h1>Кликер на время</h1>\n<p>Очки: <span id=\"score\">0</span> · Время: <span id=\"time\">3</span></p>\n<button id=\"click-button\">Жми!</button>\n<button id=\"start-button\">Старт</button>\n<p id=\"message\"></p>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  text-align: center;\n  padding: 24px;\n}\n\nbutton {\n  font-size: 18px;\n  padding: 10px 18px;\n  margin: 4px;\n  border: none;\n  border-radius: 12px;\n  background-color: #ffb84d;\n}\n",
+    "js": "let score = 0;\nlet timeLeft = 3;\nconst scoreText = document.querySelector(\"#score\");\nconst timeText = document.querySelector(\"#time\");\nconst message = document.querySelector(\"#message\");\nconst clickButton = document.querySelector(\"#click-button\");\nconst startButton = document.querySelector(\"#start-button\");\n\nclickButton.addEventListener(\"click\", function () {\n  score = score + 1;\n  scoreText.textContent = score;\n  if (score === 10) {\n    message.textContent = \"Победа!\";\n  }\n});\n\nstartButton.addEventListener(\"click\", function () {\n  const timer = setInterval(function () {\n    timeLeft = timeLeft - 1;\n    timeText.textContent = timeLeft;\n    if (timeLeft === 0) {\n      clearInterval(timer);\n      clickButton.disabled = true;\n    }\n  }, 100);\n});\n"
+   }
+  },
+  "svoya-igra": {
+   "course": "igry",
+   "number": 13,
+   "status": "доработан: черновик готов",
+   "changed": true,
+   "change": "убрано background: none; «Ты поймал 10 звёзд!» → «Поймано 10 звёзд — победа!» (находка 5) — правка редактора (editor-review/CQ-021-editor.md); решение Foxy (рабочее), ждёт утверждения Нейлы",
+   "decision": "вопрос 1: Свободные финалы (sayt-s-nulya, svoya-igra, pro-final): «Разбор» показывается как пример — решение Foxy (рабочее), ждёт утверждения Нейлы",
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "<h1>Поймай звезду</h1>\n<p>Очки: <span id=\"score\">0</span></p>\n<div id=\"field\"><button id=\"star\">⭐</button></div>\n<p id=\"message\"></p>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  text-align: center;\n  padding: 16px;\n}\n\n#field {\n  position: relative;\n  height: 240px;\n  max-width: 360px;\n  margin: 0 auto;\n  background-color: #11122b;\n  border-radius: 16px;\n}\n\n#star {\n  position: absolute;\n  left: 20px;\n  top: 20px;\n  font-size: 32px;\n  border: none;\n}\n",
+    "js": "let score = 0;\nconst star = document.querySelector(\"#star\");\nconst scoreText = document.querySelector(\"#score\");\nconst message = document.querySelector(\"#message\");\n\nstar.addEventListener(\"click\", function () {\n  score = score + 1;\n  scoreText.textContent = score;\n  star.style.left = Math.floor(Math.random() * 300) + \"px\";\n  star.style.top = Math.floor(Math.random() * 190) + \"px\";\n  if (score >= 10) {\n    message.textContent = \"Поймано 10 звёзд — победа!\";\n  }\n});\n"
+   }
+  },
+  "pro-grid": {
+   "course": "pro-verstka",
+   "number": 1,
+   "status": "готов",
+   "changed": false,
+   "change": null,
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "<h1>Мои достижения</h1>\n<div class=\"gallery\">\n  <div class=\"item\">🏅 Бег</div>\n  <div class=\"item\">🎨 Рисунок</div>\n  <div class=\"item\">♟️ Шахматы</div>\n  <div class=\"item\">🏊 Плавание</div>\n  <div class=\"item\">📚 Чтение</div>\n  <div class=\"item\">💻 Код</div>\n</div>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  margin: 16px;\n}\n\n.gallery {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 12px;\n}\n\n.item {\n  background-color: #e7f5ff;\n  padding: 20px;\n  border-radius: 12px;\n  text-align: center;\n}\n",
+    "js": ""
+   }
+  },
+  "pro-grid-oblasti": {
+   "course": "pro-verstka",
+   "number": 2,
+   "status": "готов",
+   "changed": false,
+   "change": null,
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "<div class=\"page\">\n  <header>Шапка: Мой блог</header>\n  <aside>Меню: О себе · Статьи</aside>\n  <main>Здесь статьи блога.</main>\n  <footer>Подвал</footer>\n</div>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  margin: 16px;\n}\n\n.page {\n  gap: 8px;\n  display: grid;\n  grid-template-columns: 160px 1fr;\n  grid-template-areas:\n    \"header header\"\n    \"menu content\"\n    \"footer footer\";\n}\n\nheader, aside, main, footer {\n  background-color: #e7f5ff;\n  padding: 16px;\n  border-radius: 10px;\n}\n\nheader {\n  grid-area: header;\n}\n\naside {\n  grid-area: menu;\n}\n\nmain {\n  grid-area: content;\n}\n\nfooter {\n  grid-area: footer;\n}\n",
+    "js": ""
+   }
+  },
+  "pro-poziciya": {
+   "course": "pro-verstka",
+   "number": 3,
+   "status": "доработан: черновик готов",
+   "changed": true,
+   "change": "значок: белый на #fa5252 → #cf4444: 3.28 → 4.60 — М15, контраст (QA Н4), решение Foxy 19:27/19:29; решение Foxy (рабочее), ждёт утверждения Нейлы",
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": {
+    "field": "starter.css",
+    "was": "  background-color: #fa5252;",
+    "text": "  background-color: #cf4444;",
+    "where": "стартовый CSS, правило .badge",
+    "status": "М15 (контраст), решение Foxy 19:27/19:29; решение Foxy (рабочее), ждёт утверждения Нейлы"
+   },
+   "reference": {
+    "html": "<div class=\"card\">\n  <span class=\"badge\">Новинка!</span>\n  <h2>Конструктор «Ракета»</h2>\n  <p>200 деталей и инструкция.</p>\n</div>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  margin: 16px;\n}\n\n.card {\n  max-width: 260px;\n  margin: 24px;\n  background-color: #e7f5ff;\n  padding: 16px;\n  border-radius: 12px;\n  position: relative;\n}\n\n.badge {\n  background-color: #cf4444;\n  color: white;\n  padding: 4px 10px;\n  border-radius: 99px;\n  font-size: 13px;\n  position: absolute;\n  top: -10px;\n  right: -10px;\n}\n",
+    "js": ""
+   }
+  },
+  "pro-sticky": {
+   "course": "pro-verstka",
+   "number": 4,
+   "status": "доработан: черновик готов",
+   "changed": true,
+   "change": "убрано z-index: 1",
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "<header>\n  <b>Энциклопедия динозавров</b>\n  <nav><a href=\"#t-rex\">Тираннозавр</a> · <a href=\"#triceratops\">Трицератопс</a></nav>\n</header>\n<section id=\"t-rex\"><h2>Тираннозавр</h2><p>Самый известный хищник. Длина — до 12 метров.</p><p>Жил около 66 миллионов лет назад.</p></section>\n<section id=\"triceratops\"><h2>Трицератопс</h2><p>Травоядный, с тремя рогами.</p><p>Весил как два слона.</p></section>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  margin: 0;\n}\n\nheader {\n  background-color: #2f5be8;\n  color: white;\n  padding: 12px 16px;\n  position: sticky;\n  top: 0;\n}\n\nheader a {\n  color: white;\n}\n\nsection {\n  padding: 16px;\n  min-height: 400px;\n}\n",
+    "js": ""
+   }
+  },
+  "pro-peremennye": {
+   "course": "pro-verstka",
+   "number": 5,
+   "status": "доработан: черновик готов",
+   "changed": true,
+   "change": "--accent #8f7cf5 → #7666ca: h1 на белом и белый на кнопке 3.30 → 4.64; проверка 3 — правило CQ-037 / М19 (А): новый вид colorFromVar, нужен код движка — М15, решение Foxy 19:36; решение Foxy (рабочее), ждёт утверждения Нейлы; зависит от правки проверки, без неё выкладывать нельзя; термин css-var «Переменные CSS» (карточка урока и шпаргалка): --accent #8f7cf5 → #7666ca — требование «одним пакетом», решение Foxy (рабочее), ждёт утверждения Нейлы",
+   "decision": null,
+   "flag": "нужен код движка, до него урок не выкладывать: проверка 3 — новый вид colorFromVar (CQ-037 / М19, вариант А)",
+   "lessonTextChange": [
+    {
+     "field": "explanation[0]",
+     "was": "На этой странице один и тот же цвет #8f7cf5 написан в трёх местах. Захочешь сменить цвет — придётся искать его везде. Профессионалы выносят такие значения в переменные CSS.",
+     "text": "На этой странице один и тот же цвет #7666ca написан в трёх местах. Захочешь сменить цвет — придётся искать его везде. Профессионалы выносят такие значения в переменные CSS.",
+     "status": "М15, решение Foxy (рабочее), ждёт утверждения Нейлы"
+    },
+    {
+     "field": "explanation[1]",
+     "was": "Переменную объявляют в :root (это вся страница): --accent: #8f7cf5; — имя начинается с двух дефисов. Используют через var(): color: var(--accent);. Теперь цвет меняется в одном месте.",
+     "text": "Переменную объявляют в :root (это вся страница): --accent: #7666ca; — имя начинается с двух дефисов. Используют через var(): color: var(--accent);. Теперь цвет меняется в одном месте.",
+     "status": "М15, решение Foxy (рабочее), ждёт утверждения Нейлы"
+    },
+    {
+     "field": "steps[0]",
+     "was": "Напиши в начале CSS: :root { --accent: #8f7cf5; }",
+     "text": "Напиши в начале CSS: :root { --accent: #7666ca; }",
+     "status": "М15, решение Foxy (рабочее), ждёт утверждения Нейлы"
+    },
+    {
+     "field": "steps[1]",
+     "was": "Замени все три #8f7cf5 на var(--accent).",
+     "text": "Замени все три #7666ca на var(--accent).",
+     "status": "М15, решение Foxy (рабочее), ждёт утверждения Нейлы"
+    },
+    {
+     "field": "steps[2]",
+     "was": "Попробуй поменять цвет в :root — перекрасится всё сразу.",
+     "text": "Попробуй поменять цвет у --accent в :root, например на #c74d38. Перекрасится всё сразу. Тёмный цвет хорошо видно.",
+     "status": "шаг 3: тексты — реестр продакта pm-cards.md, дополнения 19:50 (message, fix) и 19:52 (шаг 3) — решение Foxy (рабочее), ждёт утверждения Нейлы (20:00)"
+    },
+    {
+     "field": "hints[0]",
+     "was": "Сначала объяви: :root { --accent: #8f7cf5; }",
+     "text": "Сначала объяви: :root { --accent: #7666ca; }",
+     "status": "М15, решение Foxy (рабочее), ждёт утверждения Нейлы"
+    },
+    {
+     "field": "hints[1]",
+     "was": "Потом в трёх местах вместо #8f7cf5 — var(--accent).",
+     "text": "Потом в трёх местах вместо #7666ca — var(--accent).",
+     "status": "М15, решение Foxy (рабочее), ждёт утверждения Нейлы"
+    },
+    {
+     "field": "starter.css",
+     "was": "body {\n  font-family: Verdana, sans-serif;\n  margin: 16px;\n}\n\nh1 {\n  color: #8f7cf5;\n}\n\np {\n  border-left: 4px solid #8f7cf5;\n  padding-left: 8px;\n}\n\nbutton {\n  background-color: #8f7cf5;\n  color: white;\n  border: none;\n  padding: 10px 18px;\n  border-radius: 10px;\n}\n",
+     "text": "body {\n  font-family: Verdana, sans-serif;\n  margin: 16px;\n}\n\nh1 {\n  color: #7666ca;\n}\n\np {\n  border-left: 4px solid #7666ca;\n  padding-left: 8px;\n}\n\nbutton {\n  background-color: #7666ca;\n  color: white;\n  border: none;\n  padding: 10px 18px;\n  border-radius: 10px;\n}\n",
+     "status": "М15, решение Foxy (рабочее), ждёт утверждения Нейлы"
+    },
+    {
+     "field": "checks[0]",
+     "was": {
+      "kind": "source",
+      "file": "css",
+      "pattern": "--[\\w-]+\\s*:",
+      "message": "Объявлена переменная CSS",
+      "fix": "Напиши :root { --accent: #8f7cf5; }"
+     },
+     "text": {
+      "kind": "source",
+      "file": "css",
+      "pattern": "--[\\w-]+\\s*:",
+      "message": "Объявлена переменная CSS",
+      "fix": "Напиши :root { --accent: #7666ca; }"
+     },
+     "status": "М15, решение Foxy (рабочее), ждёт утверждения Нейлы; только текст fix",
+     "checkChange": false
+    },
+    {
+     "field": "checks[1]",
+     "was": {
+      "kind": "source",
+      "file": "css",
+      "pattern": "var\\(\\s*--",
+      "minMatches": 3,
+      "message": "Переменная используется в трёх местах",
+      "fix": "Замени три #8f7cf5 на var(--accent)."
+     },
+     "text": {
+      "kind": "source",
+      "file": "css",
+      "pattern": "var\\(\\s*--",
+      "minMatches": 3,
+      "message": "Переменная используется в трёх местах",
+      "fix": "Замени три #7666ca на var(--accent)."
+     },
+     "status": "М15, решение Foxy (рабочее), ждёт утверждения Нейлы; только текст fix",
+     "checkChange": false
+    },
+    {
+     "field": "checks[2]",
+     "was": {
+      "kind": "styleIs",
+      "selector": "h1",
+      "property": "color",
+      "values": [
+       "rgb(143, 124, 245)"
+      ],
+      "message": "Цвет заголовка сохранился",
+      "fix": "Проверь значение переменной: --accent: #8f7cf5;"
+     },
+     "text": {
+      "kind": "colorFromVar",
+      "selector": "h1",
+      "property": "color",
+      "variable": "--accent",
+      "scope": ":root",
+      "valueMustBeColor": true,
+      "sourceMustUseVar": true,
+      "allowInherited": false,
+      "allowFallback": false,
+      "message": "Заголовок берёт цвет из --accent",
+      "fix": "Проверь, что в :root есть --accent с тёмным цветом, который хорошо видно на фоне. Потом в CSS у h1 напиши color: var(--accent);",
+      "minContrast": 3,
+      "minContrastCompare": "unrounded",
+      "uncomputableBackground": "skip"
+     },
+     "status": "CQ-037 / М19, вариант А — решение Foxy (рабочее), ждёт утверждения Нейлы; нужен код движка, до него урок не выкладывать; новый вид проверки colorFromVar; условие 4 (порог 3.0, неокруглённое; градиент/картинка — не применять) и дыра Н1 (h1 — только тег) — решение Foxy 17:55 (рабочее), ждёт утверждения Нейлы; QA подтвердила 18:12; вариант порога 4.5 отклонён; fix — предложение методиста, нужна вычитка редактора и реестр продакта; message — реестр продакта pm-cards.md, 19:50",
+     "checkChange": true,
+     "ruleText": "Проверка 3 засчитывается, только если выполнены условия 1–3 и условие 4 (если его можно посчитать): 1) --accent объявлена в :root, и её значение — настоящий цвет CSS (вычисленное значение у корня не пустое и CSS.supports('color', значение)); 2) в исходном CSS (без комментариев) есть правило, в котором h1 — последний (ключевой) элемент хотя бы одного селектора в группе, и это именно тег (селектор типа) в последней части селектора (например «h1, p», «h1, h2», «.card h1», «h1.title»; записи вроде «h1 span» и «h1 + p» не засчитываются; класс .h1, id #h1 и атрибут [h1] не засчитываются), и в этом правиле есть color: var(--accent) — пробелы и отсутствие «;» в конце не влияют; селекторы сравниваются без учёта регистра (H1 засчитывается); «!important» и «! important» разбор не ломают. Уточнение «h1 — тег, а не класс, id или атрибут» (дыра Н1) — решение Foxy 17:55 (рабочее), ждёт утверждения Нейлы; QA подтвердила 18:12; 3) вычисленный цвет h1 равен вычисленному значению --accent (если ниже другое правило h1 с прямым цветом и итог не равен --accent — ✗). Цвет через body (наследование) не засчитывается — его отсекает условие 2. 4) контраст цвета h1 с фактическим фоном в предпросмотре не ниже 3.0; с порогом сравнивается неокруглённое число. Если фон — градиент или картинка и контраст не посчитать, условие 4 не применяется: результат задают условия 1–3, ✗ за это не ставится. Условие 4 с порогом 3.0 — решение Foxy 17:55 (рабочее), ждёт утверждения Нейлы; QA подтвердила 18:12. Вариант с порогом 4.5 отклонён: он отклонял верный код (эталон на фоне lavender — 3.77, старый эталон #8f7cf5 — 3.30). Известные ограничения: * { --accent: … } вместо :root засчитывается (условие 1 смотрит вычисленное значение у корня); var(--accent, red) не засчитывается (запасное значение в уроке не изучается).",
+     "fixNote": "было: «…с любым цветом…» → стало: «…с тёмным цветом, который хорошо видно на фоне…»; нужна вычитка редактора и реестр продакта; решение Foxy 17:55 (рабочее), ждёт утверждения Нейлы; QA подтвердила 18:12"
+    },
+    {
+     "field": "terms[css-var].what",
+     "where": "карточка термина «Переменные CSS» (id css-var) в уроке pro-peremennye и в шпаргалке; источник сборки 1c02d47 — чанк 1gc8m--2byito.js, массив glossary",
+     "was": "Повторяющееся значение выносят в переменную: --accent: #8f7cf5; в :root, а используют через var(--accent). Меняешь в одном месте — меняется везде.",
+     "text": "Повторяющееся значение выносят в переменную: --accent: #7666ca; в :root, а используют через var(--accent). Меняешь в одном месте — меняется везде.",
+     "status": "требование «одним пакетом», решение Foxy (рабочее), ждёт утверждения Нейлы"
+    },
+    {
+     "field": "terms[css-var].example",
+     "where": "карточка термина «Переменные CSS» (id css-var) в уроке pro-peremennye и в шпаргалке; источник сборки 1c02d47 — чанк 1gc8m--2byito.js, массив glossary",
+     "was": ":root {\n  --accent: #8f7cf5;\n}\nh1 {\n  color: var(--accent);\n}",
+     "text": ":root {\n  --accent: #7666ca;\n}\nh1 {\n  color: var(--accent);\n}",
+     "status": "требование «одним пакетом», решение Foxy (рабочее), ждёт утверждения Нейлы"
+    }
+   ],
+   "reference": {
+    "html": "<h1>Клуб любителей космоса</h1>\n<p>Встречаемся по пятницам.</p>\n<button>Записаться</button>\n",
+    "css": ":root {\n  --accent: #7666ca;\n}\n\nbody {\n  font-family: Verdana, sans-serif;\n  margin: 16px;\n}\n\nh1 {\n  color: var(--accent);\n}\n\np {\n  border-left: 4px solid var(--accent);\n  padding-left: 8px;\n}\n\nbutton {\n  background-color: var(--accent);\n  color: white;\n  border: none;\n  padding: 10px 18px;\n  border-radius: 10px;\n}\n",
+    "js": ""
+   }
+  },
+  "pro-plavnost": {
+   "course": "pro-verstka",
+   "number": 6,
+   "status": "готов",
+   "changed": false,
+   "change": null,
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "<button class=\"btn\">Начать игру</button>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  margin: 16px;\n}\n\n.btn {\n  background-color: #3ef2c6;\n  border: none;\n  padding: 14px 24px;\n  font-size: 18px;\n  border-radius: 14px;\n  transition: background-color 0.3s, transform 0.3s;\n}\n\n.btn:hover {\n  background-color: #ffb84d;\n  transform: scale(1.1);\n}\n",
+    "js": ""
+   }
+  },
+  "pro-animaciya": {
+   "course": "pro-verstka",
+   "number": 7,
+   "status": "готов",
+   "changed": false,
+   "change": null,
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "<h1>Ночное небо</h1>\n<div class=\"star\">⭐</div>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  margin: 16px;\n  background-color: #11122b;\n  color: white;\n}\n\n@keyframes float {\n  from {\n    transform: translateY(0);\n  }\n  to {\n    transform: translateY(-12px);\n  }\n}\n\n.star {\n  font-size: 64px;\n  display: inline-block;\n  animation: float 1s infinite alternate;\n}\n",
+    "js": ""
+   }
+  },
+  "pro-forma": {
+   "course": "pro-verstka",
+   "number": 8,
+   "status": "доработан: черновик готов",
+   "changed": true,
+   "change": "CQ-027, вариант Б (выбран Foxy 18:48, решение Foxy (рабочее), ждёт утверждения Нейлы): «Почта родителя» → «Почта героя (придумай)», «Возраст» → «Уровень героя»; id и типы (email, number) и селекторы проверок те же; в шаге 3 выдуманный пример drakon@example.com. Вариант А отклонён",
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": {
+    "variant": "B",
+    "status": "вариант Б выбран Foxy 18:48 — решение Foxy (рабочее), ждёт утверждения Нейлы",
+    "source": "etalony-draft/pro-forma/variants.json (B) + CQ-027-pro-forma.md",
+    "fields": {
+     "steps": [
+      "Дай полям id: name, email, age.",
+      "Перед каждым полем — подпись: <label for=\"name\">Имя героя</label> и так далее.",
+      "Поменяй типы: у почты героя type=\"email\", у уровня type=\"number\". Почту придумай, например drakon@example.com."
+     ],
+     "explanation": [
+      "У каждого поля формы должна быть подпись <label>. Её связывают с полем: for у подписи равен id у поля — <label for=\"email\"> и <input id=\"email\">. Тогда нажатие на подпись ставит курсор в поле, а программы для незрячих читают, что это за поле.",
+      "Тип поля подсказывает смартфону клавиатуру: type=\"email\" — клавиатура с @, type=\"number\" — с цифрами. Кнопке в студии даём type=\"button\" — её нажатие обработает JavaScript."
+     ],
+     "hints": [
+      "Подписи — теги <label>, а связь — for = id.",
+      "<label for=\"email\">Почта героя (придумай)</label> <input id=\"email\" type=\"email\"> — и так же для name (type=\"text\") и age (type=\"number\")."
+     ],
+     "practice": [
+      {
+       "kind": "choice",
+       "question": "Как связать подпись с полем <input id=\"age\">?",
+       "options": [
+        "<label for=\"age\">",
+        "<label id=\"age\">",
+        "<label name=\"age\">"
+       ],
+       "correct": 0,
+       "explain": "for у подписи = id у поля."
+      },
+      {
+       "kind": "choice",
+       "question": "Какой тип поля для уровня героя?",
+       "options": [
+        "type=\"number\"",
+        "type=\"text\"",
+        "type=\"email\""
+       ],
+       "correct": 0,
+       "explain": "number — только числа и цифровая клавиатура на смартфоне."
+      }
+     ],
+     "quiz": [
+      {
+       "question": "Что произойдёт при нажатии на связанную подпись?",
+       "options": [
+        "Курсор встанет в её поле",
+        "Форма отправится",
+        "Ничего"
+       ],
+       "correct": 0,
+       "explain": "Это удобно, особенно на смартфоне: в подпись проще попасть пальцем."
+      },
+      {
+       "question": "Какое поле для почты героя?",
+       "options": [
+        "type=\"email\"",
+        "type=\"mail\"",
+        "type=\"text\""
+       ],
+       "correct": 0,
+       "explain": "type=\"email\" — клавиатура с @, а браузер может проверить, есть ли в адресе @."
+      }
+     ],
+     "starter": {
+      "html": "<h1>Запись в клуб</h1>\n<div class=\"form\">\n  Имя героя\n  <input type=\"text\">\n  Почта героя (придумай)\n  <input type=\"text\">\n  Уровень героя\n  <input type=\"text\">\n  <button type=\"button\">Записаться</button>\n</div>\n",
+      "css": "body {\n  font-family: Verdana, sans-serif;\n  margin: 16px;\n}\n\n.form {\n  display: grid;\n  gap: 8px;\n  max-width: 280px;\n}\n\ninput {\n  padding: 8px;\n  font-size: 16px;\n}\n",
+      "js": ""
+     },
+     "checks": [
+      {
+       "kind": "exists",
+       "selector": "label[for=\"name\"]",
+       "message": "Подпись для имени",
+       "fix": "<label for=\"name\">Имя героя</label>"
+      },
+      {
+       "kind": "exists",
+       "selector": "input#name",
+       "message": "Поле имени с id=\"name\"",
+       "fix": "<input id=\"name\" type=\"text\">"
+      },
+      {
+       "kind": "exists",
+       "selector": "label[for=\"email\"]",
+       "message": "Подпись для почты героя",
+       "fix": "<label for=\"email\">Почта героя (придумай)</label>"
+      },
+      {
+       "kind": "exists",
+       "selector": "input#email[type=\"email\"]",
+       "message": "Поле почты героя с type=\"email\"",
+       "fix": "<input id=\"email\" type=\"email\">"
+      },
+      {
+       "kind": "exists",
+       "selector": "label[for=\"age\"]",
+       "message": "Подпись для уровня героя",
+       "fix": "<label for=\"age\">Уровень героя</label>"
+      },
+      {
+       "kind": "exists",
+       "selector": "input#age[type=\"number\"]",
+       "message": "Поле уровня с type=\"number\"",
+       "fix": "<input id=\"age\" type=\"number\">"
+      }
+     ]
+    }
+   },
+   "reference": {
+    "html": "<h1>Запись в клуб</h1>\n<div class=\"form\">\n  <label for=\"name\">Имя героя</label>\n  <input id=\"name\" type=\"text\">\n  <label for=\"email\">Почта героя (придумай)</label>\n  <input id=\"email\" type=\"email\">\n  <label for=\"age\">Уровень героя</label>\n  <input id=\"age\" type=\"number\">\n  <button type=\"button\">Записаться</button>\n</div>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  margin: 16px;\n}\n\n.form {\n  display: grid;\n  gap: 8px;\n  max-width: 280px;\n}\n\ninput {\n  padding: 8px;\n  font-size: 16px;\n}\n",
+    "js": ""
+   }
+  },
+  "pro-forma-proverka": {
+   "course": "pro-verstka",
+   "number": 9,
+   "status": "готов",
+   "changed": false,
+   "change": null,
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "<h1>Запись в клуб</h1>\n<label for=\"name\">Имя героя</label>\n<input id=\"name\" type=\"text\">\n<p id=\"error\"></p>\n<button id=\"send\" type=\"button\">Записаться</button>\n<p id=\"result\"></p>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  margin: 16px;\n}\n\n#error {\n  color: #c92a2a;\n}\n",
+    "js": "const nameInput = document.querySelector(\"#name\");\nconst error = document.querySelector(\"#error\");\nconst result = document.querySelector(\"#result\");\n\ndocument.querySelector(\"#send\").addEventListener(\"click\", function () {\n  const name = nameInput.value.trim();\n  if (name === \"\") {\n    error.textContent = \"Напиши имя героя\";\n    result.textContent = \"\";\n  } else {\n    error.textContent = \"\";\n    result.textContent = \"Спасибо, \" + name + \"!\";\n  }\n});\n"
+   }
+  },
+  "pro-tablica": {
+   "course": "pro-verstka",
+   "number": 10,
+   "status": "готов",
+   "changed": false,
+   "change": null,
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "<h1>Расписание кружков</h1>\n<table>\n  <thead>\n    <tr>\n      <th>День</th>\n      <th>Кружок</th>\n      <th>Время</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td>Вторник</td>\n      <td>Рисование</td>\n      <td>16:00</td>\n    </tr>\n    <tr>\n      <td>Четверг</td>\n      <td>Шахматы</td>\n      <td>17:00</td>\n    </tr>\n    <tr>\n      <td>Суббота</td>\n      <td>Робототехника</td>\n      <td>11:00</td>\n    </tr>\n  </tbody>\n</table>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  margin: 16px;\n}\n\ntable {\n  border-collapse: collapse;\n}\n\nth, td {\n  border: 1px solid #adb5bd;\n  padding: 8px 12px;\n}\n\nth {\n  background-color: #e7f5ff;\n}\n",
+    "js": ""
+   }
+  },
+  "pro-dostupnost": {
+   "course": "pro-verstka",
+   "number": 11,
+   "status": "готов",
+   "changed": false,
+   "change": null,
+   "decision": null,
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "<h1>Магазин игрушек</h1>\n<label for=\"search\">Поиск</label>\n<input id=\"search\" type=\"text\">\n<p class=\"hint\">Найди игрушку по названию</p>\n<img src=\"kartinki/raketa.svg\" alt=\"Игрушечная ракета\">\n<img src=\"kartinki/myach.svg\" alt=\"Футбольный мяч\">\n<button class=\"buy\" type=\"button\">Купить</button>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  margin: 16px;\n}\n\n.hint {\n  color: #495057;\n}\n\n.buy {\n  background-color: #2f5be8;\n  color: white;\n  padding: 10px 18px;\n  border: none;\n  border-radius: 10px;\n  font-size: 16px;\n  display: inline-block;\n}\n",
+    "js": ""
+   }
+  },
+  "pro-final": {
+   "course": "pro-verstka",
+   "number": 12,
+   "status": "доработан: черновик готов",
+   "changed": true,
+   "change": "auto-fit/minmax → repeat(3, 1fr) + @media (max-width: 600px) { .features { grid-template-columns: 1fr; } }; padding: 24px; «Опубликуем вместе.» → «Покажешь родителям.» (В29, уточнение Foxy 18:37); поле «Почта родителя» (label for=\"email\" + input#email) удалено целиком; «Имя» → <label for=\"hero\">Имя героя</label><input id=\"hero\" type=\"text\"> (CQ-027); кнопка «Записаться» type=\"button\" без изменений — уточнение Foxy 18:37, решение Foxy (рабочее), ждёт утверждения Нейлы",
+   "decision": "вопрос 1: Свободные финалы (sayt-s-nulya, svoya-igra, pro-final): «Разбор» показывается как пример — решение Foxy (рабочее), ждёт утверждения Нейлы",
+   "flag": null,
+   "lessonTextChange": null,
+   "reference": {
+    "html": "<header>\n  <h1>Летний лагерь юных программистов</h1>\n  <p>Две недели игр, кода и новых друзей.</p>\n  <img src=\"kartinki/raketa.svg\" alt=\"Ракета — символ лагеря\">\n</header>\n\n<main>\n  <section class=\"features\">\n    <div class=\"feature\">\n      <h2>Игры на JavaScript</h2>\n      <p>Своя игра к концу смены.</p>\n    </div>\n    <div class=\"feature\">\n      <h2>Роботы на Python</h2>\n      <p>Управляй роботом кодом.</p>\n    </div>\n    <div class=\"feature\">\n      <h2>Свой сайт</h2>\n      <p>Покажешь родителям.</p>\n    </div>\n  </section>\n\n  <section class=\"signup\">\n    <h2>Запись</h2>\n    <label for=\"hero\">Имя героя</label>\n    <input id=\"hero\" type=\"text\">\n    <button class=\"btn\" type=\"button\">Записаться</button>\n  </section>\n</main>\n",
+    "css": ":root {\n  --accent: #2f5be8;\n  --soft: #e7f5ff;\n}\n\nbody {\n  font-family: Verdana, sans-serif;\n  margin: 0;\n}\n\nheader {\n  background-color: var(--accent);\n  color: white;\n  text-align: center;\n  padding: 24px;\n}\n\nimg {\n  max-width: 100%;\n}\n\nmain {\n  padding: 16px;\n}\n\n.features {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 12px;\n}\n\n.feature {\n  background-color: var(--soft);\n  padding: 12px;\n  border-radius: 12px;\n}\n\n.signup {\n  display: grid;\n  gap: 8px;\n  max-width: 320px;\n  margin-top: 16px;\n}\n\n.btn {\n  background-color: var(--accent);\n  color: white;\n  border: none;\n  padding: 12px;\n  border-radius: 12px;\n  transition: transform 0.3s;\n}\n\n.btn:hover {\n  transform: scale(1.05);\n}\n\n@media (max-width: 600px) {\n  .features {\n    grid-template-columns: 1fr;\n  }\n}\n",
+    "js": ""
+   }
+  }
+ }
+}

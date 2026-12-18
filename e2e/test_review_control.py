@@ -20,16 +20,50 @@ with sync_playwright() as p:
     report("новичку: приглашение на входную проверку", "Входная проверка" in body)
     report("на карте шаги маршрута и «Рекомендуем дальше»", "ШАГ 1" in body.upper() and "Рекомендуем дальше" in body)
 
-    # «Разбор решения»: 3 неудачные проверки + все подсказки
+    # «Разбор решения»: пять неудач именно после правки кода, и все подсказки.
+    # Повтор стартового кода без правок не считается.
     pg.goto(BASE + "/learn/zagolovok"); pg.wait_for_selector(".cm-content"); pg.wait_for_timeout(600)
-    for _ in range(3): check(pg)
+    for _ in range(5): check(pg)
     lesson = pg.locator('section[aria-label="Урок"]')
-    report("после трёх неудач без подсказок разбора ещё нет", "Разбор решения" not in lesson.inner_text())
+    report("пять проверок без правок разбор не открывают", "Разбор решения" not in lesson.inner_text())
     hint_btn = lesson.get_by_role("button", name=re.compile(r"подсказка \(осталось"))
     while hint_btn.count():
         hint_btn.first.click(); pg.wait_for_timeout(100)
-    pg.wait_for_timeout(300)
-    report("после подсказок появился «Разбор решения»", "Разбор решения" in lesson.inner_text())
+    report("подсказки без неудач с правкой разбор не открывают", "Разбор решения" not in lesson.inner_text())
+    for i in range(5):
+        # Короче трёх символов — проверка не проходит, и каждая правка отличается от прошлой.
+        set_code(pg, "HTML", f"<h1>{'А' * ((i % 2) + 1)}</h1>\n<!--{i}-->\n")
+        check(pg)
+    report("после пяти неудач с правкой появился «Разбор решения»", "Разбор решения" in lesson.inner_text())
+    # Зона нажатия: не меньше 44×44. У разбора кнопки закрытия нет.
+    def tap_box(scope, name):
+        return scope.get_by_role("button", name=name, exact=True).bounding_box()
+    for width, height in ((1280, 800), (390, 844), (320, 568)):
+        pg.set_viewport_size({"width": width, "height": height})
+        pg.wait_for_timeout(200)
+        if width < 1024:
+            pg.get_by_role("navigation", name="Разделы студии").get_by_role("button", name="Задание").click()
+        box = tap_box(lesson, "Открыть разбор")
+        report(
+            f"{width}: «Открыть разбор» не меньше 44×44",
+            box is not None and box["width"] >= 44 and box["height"] >= 44,
+        )
+        review = lesson.locator("[aria-labelledby='review-title']")
+        report(f"{width}: у разбора нет кнопки закрытия", review.get_by_role("button", name=re.compile("акры")).count() == 0)
+    pg.set_viewport_size({"width": 390, "height": 844})
+    pg.get_by_role("button", name="Шпаргалка").click()
+    glossary = pg.get_by_role("dialog", name="Шпаргалка")
+    glossary.wait_for()
+    close = tap_box(glossary, "Закрыть")
+    report("шпаргалка: «Закрыть» не меньше 44×44", close is not None and close["width"] >= 44 and close["height"] >= 44)
+    pg.keyboard.press("Escape")
+    pg.set_viewport_size({"width": 1280, "height": 900})
+    pg.get_by_role("button", name="Картинки", exact=True).click()
+    images = pg.get_by_role("dialog", name="Картинки")
+    images.wait_for()
+    images_close = tap_box(images, "Закрыть")
+    report("картинки: «Закрыть» не меньше 44×44", images_close is not None and images_close["width"] >= 44 and images_close["height"] >= 44)
+    pg.keyboard.press("Escape")
     lesson.get_by_role("button", name="Открыть разбор").click(); pg.wait_for_timeout(200)
     report("разбор показывает недостающие строки и «почему так»", "Нет у тебя:" in lesson.inner_text() and "Почему так" in lesson.inner_text())
 
