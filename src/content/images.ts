@@ -1,3 +1,5 @@
+import { paperWorkshopPngBase64 } from "./paperWorkshopPngData";
+
 /**
  * Библиотека картинок для детских сайтов.
  *
@@ -5,9 +7,13 @@
  * случайно загрузить что-то неподходящее для ребёнка или «следящий» пиксель.
  * Ребёнок пишет короткий адрес <img src="kartinki/kot.svg">, а студия при сборке
  * предпросмотра и при скачивании сайта подставляет картинку из этого набора.
- * Все картинки нарисованы для студии кодом (SVG), только латиница внутри — для base64.
+ * SVG нарисованы для студии кодом, только латиница внутри — для base64.
+ * PNG «Бумажной мастерской» лежат в public/library/paper-workshop/ и так же
+ * встраиваются как data: — короткий путь kartinki/имя.png.
  */
+
 export type LibraryImage = { name: string; title: string; svg: string };
+export type PaperWorkshopImage = { name: keyof typeof paperWorkshopPngBase64; title: string };
 
 const wrap = (body: string) =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">${body}</svg>`;
@@ -123,20 +129,41 @@ export const images: LibraryImage[] = [
 
 const byName = new Map(images.map((i) => [i.name, i]));
 
+export const paperWorkshopImages: PaperWorkshopImage[] = [
+  { name: "squishy-cat", title: "Мягкий кот" },
+  { name: "notebook", title: "Блокнот" },
+  { name: "stickers", title: "Стикеры" },
+  { name: "star-logo", title: "Звезда-логотип" },
+];
+
+const pngByName = new Map(paperWorkshopImages.map((i) => [i.name, i]));
+
 export function imageDataUri(img: LibraryImage): string {
   return `data:image/svg+xml;base64,${btoa(img.svg)}`;
+}
+
+export function pngImageDataUri(name: PaperWorkshopImage["name"]): string {
+  return `data:image/png;base64,${paperWorkshopPngBase64[name]}`;
 }
 
 /** Адрес, который пишет ребёнок. */
 export const imagePath = (name: string) => `kartinki/${name}.svg`;
 
+/** Короткий путь PNG из «Бумажной мастерской», как у остальных картинок студии. */
+export const pngImagePath = (name: string) => `kartinki/${name}.png`;
+
 /**
- * Подставляет картинки из библиотеки вместо адресов kartinki/имя.svg (в HTML и CSS).
- * Неизвестные имена не трогаем — картинка не покажется, а студия подскажет в проверке.
+ * Подставляет картинки из библиотеки вместо коротких адресов (в HTML и CSS):
+ * kartinki/имя.svg и kartinki/имя.png. Неизвестные имена не трогаем —
+ * картинка не покажется, а студия подскажет в проверке.
  */
 export function resolveLibraryImages(text: string): string {
-  return text.replace(/(?:\.\/)?kartinki\/([a-z0-9-]+)\.svg/g, (whole, name: string) => {
+  const withSvg = text.replace(/(?:\.\/)?kartinki\/([a-z0-9-]+)\.svg/g, (whole, name: string) => {
     const img = byName.get(name);
     return img ? imageDataUri(img) : whole;
+  });
+  return withSvg.replace(/(?:\.\/)?kartinki\/([a-z0-9-]+)\.png/g, (whole, name: string) => {
+    const img = pngByName.get(name as PaperWorkshopImage["name"]);
+    return img ? pngImageDataUri(img.name) : whole;
   });
 }

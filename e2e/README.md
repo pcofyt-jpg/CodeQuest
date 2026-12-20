@@ -14,6 +14,7 @@ python e2e/test_practice_extras.py  # разминки, подсказка о р
 python e2e/test_python.py           # Python: робот, вечный цикл, ввод, ошибки, закрытая сеть
 python e2e/test_mobile.py           # телефон: задание над кодом, «Проверить» на вкладке кода, строка символов
 python e2e/test_images.py           # библиотека картинок: панель, копирование кода, предпросмотр, скачивание
+python e2e/test_paper_workshop.py   # PNG «Бумажной мастерской» в предпросмотре, внешние URL закрыты
 python e2e/test_mentor_ui.py        # ИИ-наставник против имитации функции (нужна сборка с NEXT_PUBLIC_AI_MENTOR_URL)
 ```
 
