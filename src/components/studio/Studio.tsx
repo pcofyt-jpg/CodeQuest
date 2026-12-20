@@ -248,7 +248,7 @@ function Workspace({ lesson, index, completedSlugs, starter, checkpoint, initial
   return (
     <GlossaryProvider value={glossaryApi}>
     <div
-      className={`flex flex-col bg-paper ${typing ? "fixed inset-x-0 top-0 lg:static lg:h-dvh" : "h-dvh"}`}
+      className={`flex flex-col bg-paper ${typing ? "fixed inset-x-0 top-0 pt-[env(safe-area-inset-top)] lg:static lg:h-dvh lg:pt-0" : "h-dvh"}`}
       style={typing ? { top: keyboard.offsetTop, height: keyboard.height } : undefined}
     >
       <div className={typing ? "hidden lg:block" : undefined}>
