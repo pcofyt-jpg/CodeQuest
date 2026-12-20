@@ -22,7 +22,7 @@ export function StudioHeader({ currentIndex, completed, onOpenGlossary }: Props)
   const nextOpen = next ? isLessonOpen(currentIndex + 1, completed) : false;
 
   return (
-    <header className="flex w-full min-w-0 max-w-[100dvw] items-center gap-2 overflow-x-clip border-b border-line bg-surface px-2 py-2 sm:gap-3 sm:px-4">
+    <header className="flex w-full min-w-0 max-w-[100dvw] items-center gap-2 overflow-x-clip border-b border-line bg-surface px-2 pt-[calc(0.5rem+env(safe-area-inset-top))] pb-2 sm:gap-3 sm:px-4">
       <Link
         href="/"
         className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-2xl text-ink hover:bg-paper"

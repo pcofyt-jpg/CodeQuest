@@ -16,7 +16,7 @@ type Props = {
 export function LessonTopBar({ courseId, step, total, coding, showSkip, onSkip, onOpenGlossary }: Props) {
   const pct = total ? Math.round((step / total) * 100) : 0;
   return (
-    <header className="flex w-full min-w-0 items-center gap-2 border-b border-line bg-surface px-2 py-2">
+    <header className="flex w-full min-w-0 items-center gap-2 border-b border-line bg-surface px-2 pt-[calc(0.5rem+env(safe-area-inset-top))] pb-2">
       <Link
         href={`/obuchenie/#${courseId}`}
         aria-label="Закрыть и вернуться к карте"

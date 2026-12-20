@@ -10,6 +10,19 @@ export const metadata: Metadata = {
   title: "CodeQuest — учимся делать сайты",
   description: "Учебная студия: дети 9–12 лет создают сайты и мини-игры на HTML, CSS и JavaScript.",
   robots: { index: false, follow: false },
+  applicationName: "CodeQuest",
+  appleWebApp: {
+    capable: true,
+    title: "CodeQuest",
+    statusBarStyle: "default",
+  },
+  icons: {
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+    icon: [
+      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+  },
 };
 
 export const viewport: Viewport = {
@@ -28,6 +41,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Работает и без заголовков сервера (GitHub Pages). См. src/lib/security.ts */}
         <meta httpEquiv="Content-Security-Policy" content={APP_CSP} />
         <meta name="referrer" content="no-referrer" />
+        {/* iOS Safari по-прежнему смотрит на этот тег, чтобы открыть ярлык без адресной строки. */}
+        <meta name="apple-mobile-web-app-capable" content="yes" />
       </head>
       <body className="antialiased">
         <AppChrome>{children}</AppChrome>

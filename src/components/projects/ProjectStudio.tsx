@@ -82,7 +82,7 @@ function ProjectWorkspace({ project }: { project: Project }) {
   return (
     <GlossaryProvider value={glossaryApi}>
       <div className="flex h-dvh flex-col bg-paper">
-        <header className="flex items-center gap-3 border-b border-line bg-surface px-3 py-2 sm:px-4">
+        <header className="flex items-center gap-3 border-b border-line bg-surface px-3 pt-[calc(0.5rem+env(safe-area-inset-top))] pb-2 sm:px-4">
           <Link
             href="/proekty/"
             className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-2xl text-ink hover:bg-paper"
