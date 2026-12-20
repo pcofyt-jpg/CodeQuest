@@ -37,9 +37,9 @@ describe("библиотека картинок", () => {
 });
 
 describe("бумажная мастерская", () => {
-  it("семь PNG совпадают с файлами в public/library/paper-workshop", () => {
-    expect(paperWorkshopImages).toHaveLength(7);
-    expect(new Set(paperWorkshopImages.map((i) => i.name)).size).toBe(7);
+  it("десять PNG совпадают с файлами в public/library/paper-workshop", () => {
+    expect(paperWorkshopImages).toHaveLength(10);
+    expect(new Set(paperWorkshopImages.map((i) => i.name)).size).toBe(10);
     for (const img of paperWorkshopImages) {
       const file = readFileSync(`public/library/paper-workshop/${img.name}.png`);
       expect(file.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])), img.name).toBe(true);
@@ -53,21 +53,22 @@ describe("бумажная мастерская", () => {
 
   it("подставляет PNG вместо kartinki/имя.png, неизвестные и внешние адреса не трогает", () => {
     const html =
-      '<img src="kartinki/squishy-cat.png"> <img src="./kartinki/notebook.png"> <img src="kartinki/origami-cat.png"> <img src="kartinki/net-takoj.png"> <img src="https://example.com/x.png">';
+      '<img src="kartinki/squishy-cat.png"> <img src="./kartinki/notebook.png"> <img src="kartinki/origami-cat.png"> <img src="kartinki/num-1.png"> <img src="kartinki/net-takoj.png"> <img src="https://example.com/x.png">';
     const out = resolveLibraryImages(html);
-    expect(out.match(/data:image\/png;base64,/g)).toHaveLength(3);
+    expect(out.match(/data:image\/png;base64,/g)).toHaveLength(4);
     expect(out).toContain("kartinki/net-takoj.png");
     expect(out).toContain("https://example.com/x.png");
     expect(out).toContain(pngImageDataUri("squishy-cat"));
     expect(out).toContain(pngImageDataUri("notebook"));
     expect(out).toContain(pngImageDataUri("origami-cat"));
+    expect(out).toContain(pngImageDataUri("num-1"));
   });
 
-  it("все 7 PNG встраиваются в предпросмотр и скачанный сайт, CSP по-прежнему без сети", () => {
+  it("все 10 PNG встраиваются в предпросмотр и скачанный сайт, CSP по-прежнему без сети", () => {
     const html = paperWorkshopImages.map((img) => `<img src="${pngImagePath(img.name)}" alt="${img.title}">`).join("\n");
     const files = { html, css: `body { background: url("kartinki/stickers.png"); }`, js: "" };
     const built = buildPreviewDocument(files, { token: "t" });
-    expect(built.html.match(/data:image\/png;base64,/g)?.length).toBeGreaterThanOrEqual(8);
+    expect(built.html.match(/data:image\/png;base64,/g)?.length).toBeGreaterThanOrEqual(11);
     expect(built.html).not.toContain("kartinki/squishy-cat.png");
     expect(built.html).toContain(PREVIEW_CSP);
     expect(PREVIEW_CSP).toContain("img-src data: blob:");
