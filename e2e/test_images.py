@@ -20,7 +20,7 @@ with sync_playwright() as p:
     pg.get_by_role("button", name="Картинки", exact=True).click()
     drawer = pg.get_by_role("dialog", name="Картинки")
     report("панель открылась, в ней 12 картинок", drawer.is_visible() and drawer.locator("ul").nth(0).locator("li").count() == 12)
-    report("есть группа «Бумажная мастерская» с 4 PNG", drawer.get_by_role("heading", name="Бумажная мастерская").is_visible() and drawer.locator("ul").nth(1).locator("li").count() == 4)
+    report("есть группа «Бумажная мастерская» с 7 PNG", drawer.get_by_role("heading", name="Бумажная мастерская").is_visible() and drawer.locator("ul").nth(1).locator("li").count() == 7)
     drawer.get_by_role("button", name="Скопировать код картинки «Ракета»").click(); pg.wait_for_timeout(200)
     code = pg.evaluate("navigator.clipboard.readText()")
     report("скопирован короткий код картинки", code == '<img src="kartinki/raketa.svg" alt="Ракета">')

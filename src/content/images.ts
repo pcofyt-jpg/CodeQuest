@@ -134,6 +134,9 @@ export const paperWorkshopImages: PaperWorkshopImage[] = [
   { name: "notebook", title: "Блокнот" },
   { name: "stickers", title: "Стикеры" },
   { name: "star-logo", title: "Звезда-логотип" },
+  { name: "origami-cat", title: "Бумажный котик" },
+  { name: "envelope", title: "Конвертик" },
+  { name: "paper-plane", title: "Самолётик" },
 ];
 
 const pngByName = new Map(paperWorkshopImages.map((i) => [i.name, i]));
