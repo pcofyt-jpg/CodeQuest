@@ -19,8 +19,8 @@ with sync_playwright() as p:
     pg = ctx.new_page()
     pg.goto(BASE + "/"); pg.evaluate("localStorage.clear()"); pg.reload(); pg.wait_for_timeout(600)
     body = pg.inner_text("body")
-    report("маршрут начинается со «Старта»", "СТАРТ: С АЗОВ" in body.upper() and "Начать первый урок" in body)
-    pg.get_by_role("link", name="Начать первый урок").click(); pg.wait_for_url("**/learn/kak-ustroen-sajt**")
+    report("маршрут начинается со «Старта»", "СТАРТ" in body.upper() and "Начать первый урок" in body)
+    pg.get_by_role("link", name="Начать →").click(); pg.wait_for_url("**/learn/kak-ustroen-sajt**")
     report("урок по схеме Понять → Попробуй → Сделай → Проверь себя", "1. Понять" in pg.inner_text("body") and "2. Попробуй" in pg.inner_text("body"))
 
     # --- «напечатай» с подсказкой о раскладке (урок «Клавиатура»)
@@ -57,7 +57,7 @@ with sync_playwright() as p:
 
     # --- сертификат: курс 1 пройден → сначала контрольная миссия, потом сертификат
     unlock_until(pg, 11, C1)
-    pg.goto(BASE + "/"); pg.wait_for_timeout(500)
+    pg.goto(BASE + "/obuchenie/"); pg.wait_for_timeout(500)
     report("у пройденного курса — «Контрольная миссия»", pg.get_by_role("link", name="Контрольная миссия").count() == 1)
     # уроки решены самостоятельно (есть результаты) и контрольная пройдена
     pg.evaluate("""(slugs) => {
@@ -66,7 +66,7 @@ with sync_playwright() as p:
         localStorage.setItem('codequest:progress:v2', JSON.stringify(p));
         localStorage.setItem('codequest:control:v1', JSON.stringify({ 'pervyj-sajt': { correct: 7, total: 8, date: '2026-11-01' } }));
     }""", C1)
-    pg.reload(); pg.wait_for_timeout(500)
+    pg.goto(BASE + "/obuchenie/"); pg.wait_for_timeout(500)
     report("после контрольной — ссылка на сертификат", pg.get_by_role("link", name="Получить сертификат курса").count() == 1)
     pg.goto(BASE + "/sertifikat/?kurs=pervyj-sajt"); pg.wait_for_timeout(500)
     pg.get_by_label("Имя на сертификате (по желанию)").fill("Миша")

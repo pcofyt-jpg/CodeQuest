@@ -5,7 +5,7 @@ with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(viewport={"width":1440,"height":900})
     errs=[]; pg.on("pageerror", lambda e: errs.append(str(e)))
     pg.goto(BASE + "/"); pg.wait_for_timeout(800)
-    pg.get_by_role("link", name="Начать первый урок").click()
+    pg.get_by_role("link", name="Начать →").click()
     pg.wait_for_url("**/learn/kak-ustroen-sajt**"); pg.wait_for_selector(".cm-content")
     # стартовый код не должен проходить проверку
     check(pg)

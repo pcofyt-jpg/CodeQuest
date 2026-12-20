@@ -49,7 +49,7 @@ export function DailyWarmup({ completed }: { completed: string[] }) {
           <button
             type="button"
             onClick={() => setRound((r) => r + 1)}
-            className="rounded-xl border border-line-strong px-4 py-2 font-semibold hover:border-route"
+            className="inline-flex min-h-11 items-center rounded-xl border border-line-strong px-4 py-2 font-semibold hover:border-route"
           >
             Ещё одна разминка
           </button>
