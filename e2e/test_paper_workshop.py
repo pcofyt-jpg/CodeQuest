@@ -46,7 +46,7 @@ with sync_playwright() as p:
     pg.on("response", lambda r: loaded.append(r.status) if "example.com" in r.url else None)
     pg.goto(BASE + "/"); pg.evaluate("localStorage.clear()")
     pg.goto(BASE + "/proekty/"); pg.wait_for_selector('section[aria-label="Список проектов"]:not(.opacity-0)')
-    pg.get_by_role("button", name="Новый проект").click(); pg.wait_for_selector(".cm-content")
+    pg.get_by_role("button", name="Новый проект").click(); wait_editor(pg)
     pg.get_by_role("button", name="Картинки", exact=True).click()
     drawer = pg.get_by_role("dialog", name="Картинки")
     report("группа «Бумажная мастерская» открылась", drawer.get_by_role("heading", name="Бумажная мастерская").is_visible())

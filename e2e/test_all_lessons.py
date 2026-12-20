@@ -39,7 +39,7 @@ with sync_playwright() as p:
     pg.goto(BASE + "/"); pg.evaluate("localStorage.clear()")
     for i, slug in enumerate(SLUGS):
         print(f"== {i+1}. {slug}")
-        pg.goto(BASE + "/learn/" + slug); pg.wait_for_selector(".cm-content"); pg.wait_for_timeout(700)
+        pg.goto(BASE + "/learn/" + slug); wait_editor(pg); pg.wait_for_timeout(700)
         # продолжение проекта: в стартовом HTML есть заголовок из прошлого урока проекта
         if slug in CONTINUES:
             report("продолжает сайт из прошлого урока курса", CONTINUES[slug] in editor_text(pg, "HTML"))
@@ -66,7 +66,7 @@ with sync_playwright() as p:
             report("показан тест «Проверь себя»", "Проверь себя" in body)
 
     # тест после урока: ошибка → объяснение, верный ответ → итог
-    pg.goto(BASE + "/learn/kartochka"); pg.wait_for_selector(".cm-content"); pg.wait_for_timeout(500)
+    pg.goto(BASE + "/learn/kartochka"); wait_editor(pg); pg.wait_for_timeout(500)
     quiz = pg.locator('section[aria-labelledby="quiz-title"]')
     quiz.get_by_role("button", name="Скругляет углы").click()
     report("неверный ответ объясняется", "Не совсем" in quiz.inner_text())
@@ -83,7 +83,7 @@ with sync_playwright() as p:
     report("шпаргалка закрывается по Esc", pg.get_by_role("dialog").count() == 0)
 
     # контрольная точка: сломанный код заменяется рабочей версией прошлого урока
-    pg.goto(BASE + "/learn/knopka"); pg.wait_for_selector(".cm-content")
+    pg.goto(BASE + "/learn/knopka"); wait_editor(pg)
     set_code(pg, "HTML", "<h1>сломано"); pg.wait_for_timeout(600)
     pg.get_by_role("button", name="Взять рабочую версию прошлого урока").click()
     pg.get_by_role("button", name="Заменить", exact=True).click(); pg.wait_for_timeout(600)

@@ -57,7 +57,7 @@ def click_check(pg, n):
 def run(pg, label):
     unlock(pg, ["zagolovok", "opisanie", "cveta", "kartochka", "naiti-element", "knopka", "dizajn"])
     pg.goto(BASE + "/learn/oshibka")
-    pg.wait_for_selector(".cm-content", state="attached", timeout=20000)
+    wait_editor(pg, timeout=20000)
     pg.wait_for_timeout(400)
     before = sidebar(pg)
     report(f"{label} до проверки одна тренировка", before["badges"] == 1 and before["practice"] == 1 and before["dup"] == [], str(before))
@@ -81,7 +81,7 @@ def run(pg, label):
     report(f"{label} верный код: секции не размножились", passed["badges"] == 1 and passed["practice"] == 1 and passed["dup"] == [], str(passed))
 
     pg.goto(BASE + "/learn/kak-ustroen-sajt")
-    pg.wait_for_selector(".cm-content", state="attached")
+    wait_editor(pg)
     click_check(pg, 12)
     lesson1 = sidebar(pg)
     report(f"{label} урок 1: одна «Попробуй» и одно «Сделай»", lesson1["practice"] == 1 and lesson1["tasks"] == 1 and lesson1["badges"] == 0 and lesson1["dup"] == [], str(lesson1))

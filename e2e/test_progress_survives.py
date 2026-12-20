@@ -39,7 +39,7 @@ def report(name, cond, detail=""):
 
 def pass_lesson(pg, slug):
     pg.goto(MAIN + "/learn/" + slug)
-    pg.wait_for_selector(".cm-content", timeout=20000)
+    wait_editor(pg, timeout=20000)
     files = REF[slug]
     if files.get("py"):
         set_code(pg, "Python", files["py"])

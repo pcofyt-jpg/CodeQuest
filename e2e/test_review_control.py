@@ -23,7 +23,7 @@ with sync_playwright() as p:
 
     # «Разбор решения»: пять неудач именно после правки кода, и все подсказки.
     # Повтор стартового кода без правок не считается.
-    pg.goto(BASE + "/learn/zagolovok"); pg.wait_for_selector(".cm-content"); pg.wait_for_timeout(600)
+    pg.goto(BASE + "/learn/zagolovok"); wait_editor(pg); pg.wait_for_timeout(600)
     for _ in range(5): check(pg)
     lesson = pg.locator('section[aria-label="Урок"]')
     report("пять проверок без правок разбор не открывают", "Разбор решения" not in lesson.inner_text())

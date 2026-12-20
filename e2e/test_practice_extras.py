@@ -21,11 +21,12 @@ with sync_playwright() as p:
     body = pg.inner_text("body")
     report("маршрут начинается со «Старта»", "СТАРТ" in body.upper() and "Начать первый урок" in body)
     pg.get_by_role("link", name="Начать →").click(); pg.wait_for_url("**/learn/kak-ustroen-sajt**")
+    wait_editor(pg)
     report("урок по схеме Понять → Попробуй → Сделай → Проверь себя", "1. Понять" in pg.inner_text("body") and "2. Попробуй" in pg.inner_text("body"))
 
     # --- «напечатай» с подсказкой о раскладке (урок «Клавиатура»)
     unlock_until(pg, 1, START)
-    pg.goto(BASE + "/learn/klaviatura"); pg.wait_for_selector(".cm-content")
+    pg.goto(BASE + "/learn/klaviatura"); wait_editor(pg)
     practice = pg.locator('section[aria-labelledby="practice-title"]')
     practice.get_by_label("Напечатай здесь:").fill("Бр1Ю")
     report("русская раскладка: показана подсказка переключить", "включена русская раскладка" in practice.inner_text())
@@ -36,7 +37,7 @@ with sync_playwright() as p:
 
     # --- «собери код» и «вставь пропущенное» (урок «Теги»)
     unlock_until(pg, 2, START)
-    pg.goto(BASE + "/learn/tegi"); pg.wait_for_selector(".cm-content")
+    pg.goto(BASE + "/learn/tegi"); wait_editor(pg)
     practice = pg.locator('section[aria-labelledby="practice-title"]')
     pool = practice.locator('[aria-label="Строчки"]')
     pool.get_by_role("button", name="</div>").click()
@@ -77,7 +78,7 @@ with sync_playwright() as p:
 
     # --- шаблон «Открытка»
     pg.goto(BASE + "/proekty/"); pg.wait_for_selector('section[aria-label="Список проектов"]:not(.opacity-0)')
-    pg.get_by_role("button", name="Начать «Открытка»").click(); pg.wait_for_selector(".cm-content"); pg.wait_for_timeout(1200)
+    pg.get_by_role("button", name="Начать «Открытка»").click(); wait_editor(pg); pg.wait_for_timeout(1200)
     frame = pg.frame_locator('iframe[title^="Результат"]')
     frame.locator("#gift-button").click(); pg.wait_for_timeout(200)
     report("шаблон открытки работает", "подарок" in frame.locator("#gift").inner_text())

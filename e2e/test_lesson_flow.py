@@ -6,7 +6,7 @@ with sync_playwright() as p:
     errs=[]; pg.on("pageerror", lambda e: errs.append(str(e)))
     pg.goto(BASE + "/"); pg.wait_for_timeout(800)
     pg.get_by_role("link", name="Начать →").click()
-    pg.wait_for_url("**/learn/kak-ustroen-sajt**"); pg.wait_for_selector(".cm-content")
+    pg.wait_for_url("**/learn/kak-ustroen-sajt**"); wait_editor(pg)
     # стартовый код не должен проходить проверку
     check(pg)
     ok_all = "Почти получилось" in pg.inner_text("body")
@@ -20,13 +20,13 @@ with sync_playwright() as p:
     ok_all = ok_all and passed
     print("passed:", "Все проверки пройдены" in body, "| learned shown:", "Чему ты научился" in body)
     pg.get_by_role("link", name="Следующий урок: Клавиатура программиста").last.click()
-    pg.wait_for_url("**/learn/klaviatura**"); pg.wait_for_selector(".cm-content")
+    pg.wait_for_url("**/learn/klaviatura**"); wait_editor(pg)
     lesson2 = "Клавиатура программиста" in pg.inner_text("body")
     ok_all = ok_all and lesson2
     print("lesson2 open:", lesson2)
     # черновик сохраняется после перезагрузки
     set_code(pg, "HTML", "<h1>Космос</h1>\n<p>Черновик сохраняется сам</p>")
-    pg.wait_for_timeout(1200); pg.reload(); pg.wait_for_selector(".cm-content")
+    pg.wait_for_timeout(1200); pg.reload(); wait_editor(pg)
     draft = "Черновик сохраняется сам" in pg.locator(".cm-content").inner_text()
     ok_all = ok_all and draft
     print("draft restored:", draft)

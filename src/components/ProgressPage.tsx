@@ -8,7 +8,9 @@ import { lessons } from "@/content/lessons/catalog";
 import { currentLessonIndex } from "@/lib/lessons/access";
 import { cardTitle, courseStat, lessonWord, readyCourses } from "@/lib/courses/progressView";
 import { progressStore } from "@/lib/progress/store";
+import { motivationStore } from "@/lib/motivation/store";
 import { useHydrated, useProgress } from "@/lib/progress/useProgress";
+import { useMotivation } from "@/lib/motivation/useMotivation";
 
 /** Прогресс только из localStorage этого браузера — без аккаунтов и сервера. */
 export function ProgressPage() {
@@ -16,6 +18,7 @@ export function ProgressPage() {
   const hydrated = useHydrated();
   const [confirmReset, setConfirmReset] = useState(false);
   const { completed } = progress;
+  const motivation = useMotivation();
   const doneCount = completed.filter((s) => lessons.some((l) => l.slug === s)).length;
   const current = lessons[currentLessonIndex(completed)]!;
   const currentCourse = courses.find((c) => c.id === current.course)!;
@@ -36,6 +39,9 @@ export function ProgressPage() {
         </p>
         <p className="course-title mt-3 text-[15px] font-medium">
           Сейчас: {cardTitle(currentCourse)} · урок {current.number}
+        </p>
+        <p className="mt-2 text-[15px] font-semibold">
+          {hydrated ? motivation.xp : 0} XP · {hydrated ? motivation.streakCount : 0} дн. подряд
         </p>
         <Link
           href={`/learn/${current.slug}`}
@@ -67,7 +73,7 @@ export function ProgressPage() {
 
       <footer className="text-sm leading-relaxed text-muted">
         {hydrated && <BackupControls />}
-        {hydrated && doneCount + Object.keys(progress.drafts).length > 0 && (
+        {hydrated && (doneCount + Object.keys(progress.drafts).length > 0 || motivationStore.hasStoredData()) && (
           <div className="mt-3">
             {confirmReset ? (
               <span className="flex flex-wrap items-center gap-2">
@@ -77,6 +83,7 @@ export function ProgressPage() {
                   className="inline-flex min-h-11 items-center font-semibold text-coral"
                   onClick={() => {
                     progressStore.resetAll();
+                    motivationStore.resetAll();
                     setConfirmReset(false);
                   }}
                 >

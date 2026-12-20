@@ -16,7 +16,7 @@ with sync_playwright() as p:
     pg = ctx.new_page()
     pg.goto(BASE + "/"); pg.evaluate("localStorage.clear()")
     pg.goto(BASE + "/proekty/"); pg.wait_for_selector('section[aria-label="Список проектов"]:not(.opacity-0)')
-    pg.get_by_role("button", name="Новый проект").click(); pg.wait_for_selector(".cm-content")
+    pg.get_by_role("button", name="Новый проект").click(); wait_editor(pg)
     pg.get_by_role("button", name="Картинки", exact=True).click()
     drawer = pg.get_by_role("dialog", name="Картинки")
     report("панель открылась, в ней 12 картинок", drawer.is_visible() and drawer.locator("ul").nth(0).locator("li").count() == 12)

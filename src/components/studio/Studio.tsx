@@ -15,11 +15,18 @@ import { useHydrated, useProgress } from "@/lib/progress/useProgress";
 import { lessonCheckpoint, lessonStarter } from "@/lib/lessons/projectFlow";
 import { isProjectReviewLesson } from "@/lib/lessons/solutionReview";
 import { GlossaryDrawer, GlossaryProvider } from "@/components/glossary/Glossary";
+import { WarmupFlow } from "@/components/warmup/WarmupFlow";
+import { getWarmup } from "@/content/warmup/catalog";
+import { motivationStore } from "@/lib/motivation/store";
+import { lessonReviewId } from "@/lib/motivation/ids";
+import { editorGuidingHint } from "@/lib/motivation/hints";
 import { CodeEditor } from "./CodeEditor";
 import { ResultPanel } from "./ResultPanel";
 import { usePreviewSession } from "./usePreviewSession";
 import { LessonPanel } from "./LessonPanel";
 import { StudioHeader } from "./StudioHeader";
+import { LessonTopBar } from "./LessonTopBar";
+import { FeedbackSheet } from "./FeedbackSheet";
 import { useCheckRunner } from "./useCheckRunner";
 import { useScreenKeyboard } from "./useScreenKeyboard";
 import { TaskStrip } from "./TaskStrip";
@@ -70,9 +77,11 @@ export function Studio({ slug }: { slug: string }) {
 
   const results = Object.fromEntries(Object.entries(progress.results).map(([k, v]) => [k, v.files]));
   const starter = lessonStarter(lessons, index, results);
+  const completedLesson = progress.completed.includes(slug);
+  const warmupReady = completedLesson || motivationStore.warmupDone(slug);
 
   return (
-    <Workspace
+    <LessonGate
       key={slug}
       lesson={lesson}
       index={index}
@@ -81,6 +90,7 @@ export function Studio({ slug }: { slug: string }) {
       checkpoint={lessonCheckpoint(lessons, index)}
       initialFiles={progress.drafts[slug]?.files ?? starter}
       quizScore={progress.quiz[slug]}
+      startInEditor={warmupReady}
     />
   );
 }
@@ -95,6 +105,20 @@ type WorkspaceProps = {
   initialFiles: ProjectFiles;
   quizScore: QuizScore | undefined;
 };
+
+function LessonGate(props: WorkspaceProps & { startInEditor: boolean }) {
+  const [inEditor, setInEditor] = useState(props.startInEditor);
+  if (!inEditor) {
+    return (
+      <WarmupFlow
+        lesson={props.lesson}
+        onDone={() => setInEditor(true)}
+        onSkip={() => setInEditor(true)}
+      />
+    );
+  }
+  return <Workspace {...props} />;
+}
 
 function Workspace({ lesson, index, completedSlugs, starter, checkpoint, initialFiles, quizScore }: WorkspaceProps) {
   // Стартовый код фиксируем при открытии урока: он не должен меняться,
@@ -129,6 +153,10 @@ function Workspace({ lesson, index, completedSlugs, starter, checkpoint, initial
   const keyboard = useScreenKeyboard();
   const [editorFocused, setEditorFocused] = useState(false);
   const typing = keyboard.open && mobileView === "code";
+  const [guideDismissed, setGuideDismissed] = useState(false);
+  const [completeDismissed, setCompleteDismissed] = useState(false);
+  const warmupCount = getWarmup(lesson.slug)?.steps.length ?? 2;
+  const stepTotal = warmupCount + 1;
 
   // Сохраняем черновик в этом браузере.
   useEffect(() => {
@@ -149,17 +177,24 @@ function Workspace({ lesson, index, completedSlugs, starter, checkpoint, initial
   // Засчитываем урок, когда все проверки пройдены; неудачи считаем для «Разбора решения».
   useEffect(() => {
     if (runner.outcome.status === "done" && runner.outcome.passed) {
+      const already = completedSlugs.includes(lesson.slug);
       progressStore.markCompleted(lesson.slug, runner.outcome.files);
       attemptsStore.noteCheck(lesson.slug, runner.outcome.files, true);
+      motivationStore.markLessonPassed(lesson.slug, already);
+      motivationStore.clearReview(lessonReviewId(lesson.slug));
     } else if (runner.outcome.status === "done") {
       attemptsStore.noteCheck(lesson.slug, runner.outcome.files, false);
+      if (attemptsStore.get(lesson.slug) >= 3) motivationStore.markReview(lessonReviewId(lesson.slug));
     }
-  }, [runner.outcome, lesson.slug]);
+  }, [runner.outcome, lesson.slug, completedSlugs]);
   const failedAttempts = useSyncExternalStore(
     attemptsStore.subscribe,
     () => attemptsStore.get(lesson.slug),
     () => 0,
   );
+  const editorFails = failedAttempts;
+  const guideOpen = runner.outcome.status === "done" && !runner.outcome.passed && !guideDismissed;
+  const showComplete = runner.outcome.status === "done" && runner.outcome.passed && !completeDismissed;
   const reviewAfterRestart = useSyncExternalStore(
     attemptsStore.subscribe,
     () => attemptsStore.allowsReviewDespiteComplete(lesson.slug),
@@ -192,6 +227,8 @@ function Workspace({ lesson, index, completedSlugs, starter, checkpoint, initial
   const handleCheckpoint = checkpoint ? () => replaceCode(checkpoint) : null;
 
   const handleCheck = () => {
+    setGuideDismissed(false);
+    setCompleteDismissed(false);
     if (isPython) void pyChecks.start(files, lesson.checks);
     else webChecks.start(files, lesson.checks, lesson.checkWidth);
     setMobileView("lesson");
@@ -215,14 +252,27 @@ function Workspace({ lesson, index, completedSlugs, starter, checkpoint, initial
       style={typing ? { top: keyboard.offsetTop, height: keyboard.height } : undefined}
     >
       <div className={typing ? "hidden lg:block" : undefined}>
-        <StudioHeader
-          currentIndex={index}
-          completed={completedSlugs}
+        <LessonTopBar
+          courseId={lesson.course}
+          step={stepTotal}
+          total={stepTotal}
+          coding
+          showSkip={false}
           onOpenGlossary={() => {
             setGlossaryTerm(null);
             setGlossaryOpen(true);
           }}
         />
+        <div className="hidden lg:block">
+          <StudioHeader
+            currentIndex={index}
+            completed={completedSlugs}
+            onOpenGlossary={() => {
+              setGlossaryTerm(null);
+              setGlossaryOpen(true);
+            }}
+          />
+        </div>
       </div>
 
       <main
@@ -373,6 +423,72 @@ function Workspace({ lesson, index, completedSlugs, starter, checkpoint, initial
       </nav>
 
       {runner.frame}
+
+      {guideOpen && runner.outcome.status === "done" && !runner.outcome.passed && (
+        <FeedbackSheet
+          open
+          ok={false}
+          title="Не совсем так"
+          text={
+            editorGuidingHint(
+              editorFails,
+              runner.outcome.results.filter((r) => !r.ok).map((r) => r.message),
+              runner.outcome.results.find((r) => !r.ok)?.fix,
+            ).text
+          }
+          analogous={
+            editorGuidingHint(
+              editorFails,
+              runner.outcome.results.filter((r) => !r.ok).map((r) => r.message),
+              runner.outcome.results.find((r) => !r.ok)?.fix,
+            ).analogous
+          }
+          actionLabel="Ещё раз"
+          aboveStudioNav
+          passThrough
+          onAction={() => setGuideDismissed(true)}
+        />
+      )}
+
+      {showComplete && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="complete-title"
+          className="pointer-events-none fixed inset-x-0 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-40 border-t border-[#b7e0c8] bg-[#e7f6ee] px-4 pt-4 pb-4 lg:inset-x-auto lg:right-4 lg:bottom-4 lg:w-[min(380px,calc(100vw-2rem))] lg:rounded-3xl lg:border"
+        >
+          <div className="flex items-start justify-between gap-2">
+            <h2 id="complete-title" className="text-[18px] font-extrabold">
+              Урок пройден · +XP
+            </h2>
+            <button
+              type="button"
+              onClick={() => setCompleteDismissed(true)}
+              className="pointer-events-auto flex h-11 w-11 items-center justify-center rounded-xl text-xl"
+              aria-label="Закрыть"
+            >
+              ×
+            </button>
+          </div>
+          <p className="mt-2 text-[16px]">Можно идти дальше или вернуться к карте раздела.</p>
+          <div className="mt-4 flex flex-col gap-2">
+            {lessons[index + 1] && (
+              <Link
+                href={`/learn/${lessons[index + 1]!.slug}`}
+                className="btn-primary pointer-events-auto flex min-h-[52px] items-center justify-center rounded-2xl text-[16px] font-extrabold text-white"
+              >
+                Следующий урок
+              </Link>
+            )}
+            <Link
+              href={`/obuchenie/#${lesson.course}`}
+              className="pointer-events-auto flex min-h-[52px] items-center justify-center rounded-2xl border border-line bg-surface text-[16px] font-bold"
+            >
+              К карте раздела
+            </Link>
+          </div>
+        </div>
+      )}
 
       <ImagesDrawer open={imagesOpen} onClose={() => setImagesOpen(false)} />
 

@@ -17,7 +17,7 @@ with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(viewport={"width":1440,"height":900})
     reqs=[]; pg.on("request", lambda r: reqs.append(r.url) if "example.com" in r.url else None)
     unlock_until(pg, 10, SLUGS)
-    pg.goto(BASE + "/learn/moj-proekt"); pg.wait_for_selector(".cm-content")
+    pg.goto(BASE + "/learn/moj-proekt"); wait_editor(pg)
     set_code(pg, "JavaScript", ATTACK); pg.wait_for_timeout(2000)
     cons = pg.locator('section[aria-label="Консоль"]').inner_text()
     print("CONSOLE:\n", cons)
