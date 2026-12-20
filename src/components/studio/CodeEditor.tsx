@@ -264,7 +264,7 @@ export function CodeEditor({
         if ((e.target as HTMLElement).closest(".cm-editor")) onFocusChange?.(false);
       }}
     >
-      <div role="tablist" aria-label="Файлы проекта" className="flex gap-1 border-b border-line px-2 pt-2">
+      <div role="tablist" aria-label="Файлы проекта" className="flex min-w-0 gap-0.5 overflow-x-auto border-b border-line px-1.5 pt-2 sm:gap-1 sm:px-2">
         {fileTabs.map((file) => (
           <button
             key={file}
@@ -272,7 +272,7 @@ export function CodeEditor({
             type="button"
             aria-selected={active === file}
             onClick={() => onActiveChange(file)}
-            className={`rounded-t-lg px-4 py-2 text-sm font-semibold transition-colors ${
+            className={`shrink-0 rounded-t-lg px-2.5 py-2 text-sm font-semibold transition-colors sm:px-4 ${
               active === file
                 ? "border border-b-0 border-line bg-surface text-ink"
                 : "text-muted hover:text-ink"
@@ -281,7 +281,7 @@ export function CodeEditor({
             {labels[file]}
           </button>
         ))}
-        {toolbar && <div className="ml-auto flex items-center pb-1">{toolbar}</div>}
+        {toolbar && <div className="ml-auto flex shrink-0 items-center pb-1">{toolbar}</div>}
       </div>
       <div ref={hostRef} className="min-h-0 flex-1 overflow-hidden" />
       {showSymbols && (

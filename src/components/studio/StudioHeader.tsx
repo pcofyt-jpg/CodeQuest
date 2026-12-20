@@ -32,7 +32,7 @@ export function StudioHeader({ currentIndex, completed, onOpenGlossary }: Props)
       </Link>
       <Link
         href="/"
-        className="flex min-h-11 shrink-0 items-center rounded-lg max-[380px]:[&_.logo-wordmark]:hidden"
+        className="flex min-h-11 shrink-0 items-center rounded-lg max-[340px]:[&_.logo-wordmark]:hidden"
         aria-label="CodeQuest — к маршруту"
       >
         <Logo />
@@ -123,7 +123,7 @@ export function StudioHeader({ currentIndex, completed, onOpenGlossary }: Props)
         ) : (
           <span
             aria-label={next ? "Следующий урок откроется после проверки" : undefined}
-            className="flex h-11 w-11 items-center justify-center text-xl text-line"
+            className="flex h-11 w-11 items-center justify-center text-xl text-line max-[360px]:hidden"
           >
             {next ? "›" : ""}
           </span>

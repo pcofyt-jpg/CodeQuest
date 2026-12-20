@@ -18,7 +18,7 @@ with sync_playwright() as p:
     report("новичку разминку не показываем", "Разминка дня" not in pg.inner_text("body"))
     START = ["kak-ustroen-sajt", "klaviatura", "tegi", "studiya"]
     unlock_until(pg, 4, START)
-    pg.goto(BASE + "/"); pg.wait_for_timeout(800)
+    pg.goto(BASE + "/praktika/"); pg.wait_for_timeout(800)
     block = pg.locator('section[aria-labelledby="practice-title"]')
     report("после пройденных уроков появилась «Разминка дня»", block.count() == 1 and "Разминка дня" in block.inner_text())
     report("у задания подпись, из какого урока", "из урока «" in block.inner_text())

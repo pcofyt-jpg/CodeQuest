@@ -5,7 +5,7 @@ import { BottomNav } from "./BottomNav";
 import { SiteHeader } from "./SiteHeader";
 
 function isStudioPath(pathname: string): boolean {
-  return pathname.startsWith("/learn") || pathname.startsWith("/proekt");
+  return pathname.startsWith("/learn") || pathname === "/proekt" || pathname.startsWith("/proekt/");
 }
 
 /** Светлая оболочка внешних страниц. В студии урока и проекта её нет. */

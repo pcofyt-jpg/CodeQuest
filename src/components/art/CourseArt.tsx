@@ -23,7 +23,7 @@ export function CourseArt({ courseId, className = "" }: { courseId: string; clas
     <img
       src={artSrc(file)}
       alt=""
-      className={`h-[68px] w-[68px] object-contain max-[340px]:h-[60px] max-[340px]:w-[60px] sm:h-[84px] sm:w-[84px] ${className}`}
+      className={`h-[64px] w-[64px] object-contain max-[360px]:h-[52px] max-[360px]:w-[52px] sm:h-[84px] sm:w-[84px] ${className}`}
     />
   );
 }

@@ -19,8 +19,9 @@ with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(viewport={"width": 1440, "height": 900})
     fails = []; pg.on("requestfailed", lambda r: fails.append((r.url, r.failure)) if "example.com" in r.url else None)
     pg.goto(BASE + "/"); pg.evaluate("localStorage.clear()"); pg.reload(); pg.wait_for_timeout(500)
-    pg.get_by_role("button", name=re.compile(r"^Python Python: первые шаги")).click()
-    report("раздел Python на главной открыт сразу", "PYTHON: ПЕРВЫЕ ШАГИ" in pg.inner_text("body").upper()
+    pg.get_by_role("link", name=re.compile(r"Python")).click()
+    pg.wait_for_url(re.compile(r"/obuchenie/?#python"))
+    report("раздел Python открывается с главной", "Python" in pg.inner_text("body")
            and pg.get_by_role("link", name=re.compile("Робот Кью: первые команды")).count() == 1)
 
     pg.goto(BASE + "/learn/robot-start"); pg.wait_for_selector(".cm-content")

@@ -62,16 +62,16 @@ export function HomePage() {
               <li key={course.id}>
                 <Link
                   href={`/obuchenie/#${course.id}`}
-                  className="relative flex min-h-[112px] flex-col justify-end overflow-hidden rounded-[22px] border px-3 pt-3 pb-3 shadow-[0_8px_18px_rgba(92,64,48,0.06)] max-[340px]:min-h-[104px]"
+                  className="relative flex min-h-[118px] flex-col justify-end overflow-hidden rounded-[22px] border px-2.5 pt-[58px] pb-2.5 shadow-[0_8px_18px_rgba(92,64,48,0.06)] max-[360px]:min-h-[112px] max-[360px]:pt-[54px]"
                   style={{ background: tone.bg, borderColor: tone.border }}
                 >
-                  <span className="absolute top-1.5 right-1.5">
+                  <span className="absolute top-1 right-1">
                     <CourseArt courseId={course.id} />
                   </span>
-                  <span className="course-title relative z-10 max-w-[62%] text-[15px] leading-tight font-extrabold text-ink sm:text-[16px]">
+                  <span className="course-title relative z-10 text-[14px] leading-tight font-extrabold text-ink max-[360px]:text-[13px] sm:text-[16px]">
                     {cardTitle(course)}
                   </span>
-                  <span className="relative z-10 mt-1 text-[13px] font-semibold text-ink">
+                  <span className="relative z-10 mt-1 text-[12px] font-semibold text-ink sm:text-[13px]">
                     {hydrated && s.done > 0 ? `${s.done} из ${s.total}` : countLabel} ›
                   </span>
                 </Link>
@@ -81,15 +81,15 @@ export function HomePage() {
           <li>
             <Link
               href="/proekty/"
-              className="relative flex min-h-[112px] flex-col justify-end overflow-hidden rounded-[22px] border border-[#f0d9b4] bg-[#fff1dc] px-3 pt-3 pb-3 shadow-[0_8px_18px_rgba(92,64,48,0.06)] max-[340px]:min-h-[104px]"
+              className="relative flex min-h-[118px] flex-col justify-end overflow-hidden rounded-[22px] border border-[#f0d9b4] bg-[#fff1dc] px-2.5 pt-[58px] pb-2.5 shadow-[0_8px_18px_rgba(92,64,48,0.06)] max-[360px]:min-h-[112px] max-[360px]:pt-[54px]"
             >
-              <span className="absolute top-1.5 right-1.5">
+              <span className="absolute top-1 right-1">
                 <CourseArt courseId="proekty" />
               </span>
-              <span className="course-title relative z-10 max-w-[62%] text-[15px] leading-tight font-extrabold text-ink sm:text-[16px]">
+              <span className="course-title relative z-10 text-[14px] leading-tight font-extrabold text-ink max-[360px]:text-[13px] sm:text-[16px]">
                 Проекты
               </span>
-              <span className="relative z-10 mt-1 text-[13px] font-semibold text-ink">
+              <span className="relative z-10 mt-1 text-[12px] font-semibold text-ink sm:text-[13px]">
                 {templateCount} {templateWord(templateCount)} ›
               </span>
             </Link>
