@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from "next";
+import "@fontsource-variable/nunito";
 import "@fontsource-variable/rubik";
-import "@fontsource-variable/unbounded";
 import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
 import { APP_CSP } from "@/lib/security";
+import { AppChrome } from "@/components/shell/AppChrome";
 
 export const metadata: Metadata = {
   title: "CodeQuest — учимся делать сайты",
@@ -17,7 +18,7 @@ export const viewport: Viewport = {
   viewportFit: "cover",
   // Android: клавиатура уменьшает экран страницы, а не закрывает собой редактор.
   interactiveWidget: "resizes-content",
-  themeColor: "#11122b",
+  themeColor: "#FFF8EE",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -28,7 +29,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <meta httpEquiv="Content-Security-Policy" content={APP_CSP} />
         <meta name="referrer" content="no-referrer" />
       </head>
-      <body className="antialiased">{children}</body>
+      <body className="antialiased">
+        <AppChrome>{children}</AppChrome>
+      </body>
     </html>
   );
 }

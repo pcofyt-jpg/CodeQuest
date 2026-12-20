@@ -25,7 +25,14 @@ export function StudioHeader({ currentIndex, completed, onOpenGlossary }: Props)
     <header className="flex w-full min-w-0 max-w-[100dvw] items-center gap-2 overflow-x-clip border-b border-line bg-surface px-2 py-2 sm:gap-3 sm:px-4">
       <Link
         href="/"
-        className="shrink-0 rounded-lg max-[380px]:[&_.font-display]:hidden"
+        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-2xl text-ink hover:bg-paper"
+        aria-label="Назад — к маршруту"
+      >
+        ←
+      </Link>
+      <Link
+        href="/"
+        className="flex min-h-11 shrink-0 items-center rounded-lg max-[340px]:[&_.logo-wordmark]:hidden"
         aria-label="CodeQuest — к маршруту"
       >
         <Logo />
@@ -86,7 +93,7 @@ export function StudioHeader({ currentIndex, completed, onOpenGlossary }: Props)
           <button
             type="button"
             onClick={onOpenGlossary}
-            className="mr-1 shrink-0 rounded-xl border border-line px-2 py-2 text-sm font-semibold text-ink hover:bg-paper sm:px-3"
+            className="mr-1 inline-flex min-h-11 shrink-0 items-center rounded-xl border border-line px-2 py-2 text-sm font-semibold text-ink hover:bg-paper sm:px-3"
           >
             Шпаргалка
           </button>
@@ -98,25 +105,25 @@ export function StudioHeader({ currentIndex, completed, onOpenGlossary }: Props)
           <Link
             href={`/learn/${prev.slug}`}
             aria-label={`Предыдущий урок: ${prev.title}`}
-            className="flex h-10 w-10 items-center justify-center rounded-xl text-xl text-ink hover:bg-paper"
+            className="flex h-11 w-11 items-center justify-center rounded-xl text-xl text-ink hover:bg-paper"
           >
             ‹
           </Link>
         ) : (
-          <span aria-hidden="true" className="h-10 w-10" />
+          <span aria-hidden="true" className="h-11 w-11" />
         )}
         {next && nextOpen ? (
           <Link
             href={`/learn/${next.slug}`}
             aria-label={`Следующий урок: ${next.title}`}
-            className="flex h-10 w-10 items-center justify-center rounded-xl text-xl text-ink hover:bg-paper"
+            className="flex h-11 w-11 items-center justify-center rounded-xl text-xl text-ink hover:bg-paper"
           >
             ›
           </Link>
         ) : (
           <span
             aria-label={next ? "Следующий урок откроется после проверки" : undefined}
-            className="flex h-10 w-10 items-center justify-center text-xl text-line"
+            className="flex h-11 w-11 items-center justify-center text-xl text-line max-[360px]:hidden"
           >
             {next ? "›" : ""}
           </span>

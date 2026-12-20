@@ -83,7 +83,14 @@ function ProjectWorkspace({ project }: { project: Project }) {
     <GlossaryProvider value={glossaryApi}>
       <div className="flex h-dvh flex-col bg-paper">
         <header className="flex items-center gap-3 border-b border-line bg-surface px-3 py-2 sm:px-4">
-          <Link href="/" className="shrink-0 rounded-lg" aria-label="CodeQuest — к маршруту">
+          <Link
+            href="/proekty/"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-2xl text-ink hover:bg-paper"
+            aria-label="Назад — к проектам"
+          >
+            ←
+          </Link>
+          <Link href="/" className="flex min-h-11 shrink-0 items-center rounded-lg" aria-label="CodeQuest — к маршруту">
             <Logo />
           </Link>
           <p className="min-w-0 flex-1 truncate font-semibold" title={project.name}>

@@ -29,18 +29,18 @@ export function RobotWorld({ level, state, step }: { level: RobotLevel; state: R
         height={h}
         role="img"
         aria-label={`Поле робота: ${state?.atGoal && finished ? "робот дошёл до флажка" : "робот в пути"}`}
-        className="h-auto max-w-full rounded-xl bg-deep"
+        className="h-auto max-w-full rounded-xl bg-[#fff6e6]"
       >
         {Array.from({ length: level.height }, (_, y) =>
           Array.from({ length: level.width }, (_, x) => (
-            <rect key={`${x}-${y}`} x={x * CELL} y={y * CELL} width={CELL} height={CELL} fill="none" stroke="#2c2f63" />
+            <rect key={`${x}-${y}`} x={x * CELL} y={y * CELL} width={CELL} height={CELL} fill="none" stroke="#e8d8c0" />
           )),
         )}
         {level.walls.map(([x, y]) => (
-          <rect key={`w${x}-${y}`} x={x * CELL + 2} y={y * CELL + 2} width={CELL - 4} height={CELL - 4} rx={6} fill="#3a3e7a" />
+          <rect key={`w${x}-${y}`} x={x * CELL + 2} y={y * CELL + 2} width={CELL - 4} height={CELL - 4} rx={6} fill="#ead7be" />
         ))}
         {shown.slice(0, -1).map(([x, y], i) => (
-          <circle key={`p${i}`} cx={x * CELL + CELL / 2} cy={y * CELL + CELL / 2} r={4} fill="#3ef2c6" />
+          <circle key={`p${i}`} cx={x * CELL + CELL / 2} cy={y * CELL + CELL / 2} r={4} fill="#eb7b1a" />
         ))}
         {level.gems
           .filter(([x, y]) => !visited.has(`${x},${y}`))
@@ -48,22 +48,22 @@ export function RobotWorld({ level, state, step }: { level: RobotLevel; state: R
             <path
               key={`g${x}-${y}`}
               d={`M${x * CELL + 22} ${y * CELL + 10} l10 10 l-10 14 l-10 -14 z`}
-              fill="#c7a4ff"
-              stroke="#8f7cf5"
+              fill="#d9c8f0"
+              stroke="#5b4b9a"
               strokeWidth={2}
             />
           ))}
         <g transform={`translate(${level.goal[0] * CELL + 14} ${level.goal[1] * CELL + 8})`}>
-          <path d="M2 2 L2 30" stroke="#a9add6" strokeWidth={3} />
-          <path d="M3 3 L20 9 L3 15 Z" fill="#fa5252" />
+          <path d="M2 2 L2 30" stroke="#5c4738" strokeWidth={3} />
+          <path d="M3 3 L20 9 L3 15 Z" fill="#b42318" />
         </g>
         <g transform={`translate(${pos[0] * CELL + CELL / 2} ${pos[1] * CELL + CELL / 2})`}>
-          <rect x={-15} y={-14} width={30} height={26} rx={8} fill={crashed ? "#ff7a8a" : "#3ef2c6"} />
-          <circle cx={-6} cy={-3} r={3.5} fill="#11122b" />
-          <circle cx={6} cy={-3} r={3.5} fill="#11122b" />
-          <path d="M-6 6 Q0 10 6 6" stroke="#11122b" strokeWidth={2} fill="none" />
-          <path d="M0 -14 L0 -20" stroke="#3ef2c6" strokeWidth={2} />
-          <circle cx={0} cy={-21} r={2.5} fill="#ffc53d" />
+          <rect x={-15} y={-14} width={30} height={26} rx={8} fill={crashed ? "#f0c8c2" : "#f28c28"} />
+          <circle cx={-6} cy={-3} r={3.5} fill="#2e1e14" />
+          <circle cx={6} cy={-3} r={3.5} fill="#2e1e14" />
+          <path d="M-6 6 Q0 10 6 6" stroke="#2e1e14" strokeWidth={2} fill="none" />
+          <path d="M0 -14 L0 -20" stroke="#eb7b1a" strokeWidth={2} />
+          <circle cx={0} cy={-21} r={2.5} fill="#8a3e08" />
         </g>
       </svg>
     </figure>

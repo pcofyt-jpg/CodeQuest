@@ -73,7 +73,7 @@ def dump_storage(pg):
 
 def map_state(pg):
     pg.wait_for_function(
-        "() => document.body.innerText.includes('Продолжить миссию')",
+        "() => document.body.innerText.includes('Продолжить урок') || document.body.innerText.includes('Продолжить миссию')",
         timeout=15000,
     )
     return pg.evaluate("""() => {

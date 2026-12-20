@@ -16,9 +16,10 @@ def report(name, cond):
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(viewport={"width": 1280, "height": 900})
     pg.goto(BASE + "/"); pg.evaluate("localStorage.clear()"); pg.reload(); pg.wait_for_timeout(600)
+    pg.goto(BASE + "/obuchenie/"); pg.wait_for_timeout(600)
     body = pg.inner_text("body")
     report("новичку: приглашение на входную проверку", "Входная проверка" in body)
-    report("на карте шаги маршрута и «Рекомендуем дальше»", "ШАГ 1" in body.upper() and "Рекомендуем дальше" in body)
+    report("на карте шаги маршрута", "ШАГ 1" in body.upper() and "Старт" in body)
 
     # «Разбор решения»: пять неудач именно после правки кода, и все подсказки.
     # Повтор стартового кода без правок не считается.
@@ -83,7 +84,9 @@ with sync_playwright() as p:
     report("проверка пройдена: 10 из 10", "10 из 10" in pg.inner_text("body") and "засчитаны" in pg.inner_text("body"))
     pg.goto(BASE + "/"); pg.wait_for_timeout(700)
     body = pg.inner_text("body")
-    report("после проверки — следующий шаг: практикум «Пары тегов»", "Пары тегов" in body)
+    report("после проверки главная предлагает продолжить урок", "Продолжить урок" in body and "Структура кода" in body)
+    pg.goto(BASE + "/obuchenie/#struktura"); pg.wait_for_timeout(700)
+    report("после проверки — следующий шаг: практикум «Пары тегов»", "Пары тегов" in pg.inner_text("body"))
     pg.goto(BASE + "/sertifikat/?kurs=pervyj-sajt"); pg.wait_for_timeout(500)
     report("за засчитанный проверкой курс сертификата нет", "по входной проверке" in pg.inner_text("body"))
     print("ALL OK:", ok_all)

@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { Logo } from "@/components/Logo";
 import { lessons } from "@/content/lessons/catalog";
 import { useHydrated, useProgress } from "@/lib/progress/useProgress";
 import { MAX_PROJECTS, projectsStore } from "@/lib/projects/store";
@@ -41,17 +40,8 @@ export function ProjectsPage() {
   };
 
   return (
-    <div className="mx-auto max-w-2xl px-5 pt-6 pb-[calc(2rem+env(safe-area-inset-bottom))] sm:px-8">
-      <header className="flex items-center justify-between">
-        <Link href="/" aria-label="CodeQuest — к маршруту" className="rounded-lg">
-          <Logo size="lg" />
-        </Link>
-        <Link href="/" className="text-sm font-semibold text-route underline-offset-4 hover:underline">
-          К маршруту
-        </Link>
-      </header>
-
-      <h1 className="mt-10 text-[2rem] leading-tight font-extrabold tracking-tight">Мои проекты</h1>
+    <div className="mx-auto max-w-2xl px-5 pt-3 sm:px-8">
+      <h1 className="text-[2rem] leading-tight font-extrabold tracking-tight">Мои проекты</h1>
       <p className="mt-3 text-[17px] leading-relaxed">
         Здесь можно делать что угодно — без заданий и проверок. Придумай сайт или игру и попробуй собрать сам.
         Если забыл, как что-то пишется, загляни в шпаргалку.
@@ -61,7 +51,7 @@ export function ProjectsPage() {
         <button
           type="button"
           onClick={() => create("Новый проект", BLANK)}
-          className="rounded-xl bg-route px-5 py-3 font-semibold text-on-accent"
+          className="inline-flex min-h-11 items-center rounded-xl bg-route px-5 py-3 font-semibold text-on-accent"
         >
           Новый проект
         </button>
@@ -69,7 +59,7 @@ export function ProjectsPage() {
           <button
             type="button"
             onClick={() => create("Мой сайт", latestSite[1].files)}
-            className="rounded-xl border border-line bg-surface px-5 py-3 font-semibold text-ink hover:border-route"
+            className="inline-flex min-h-11 items-center rounded-xl border border-line bg-surface px-5 py-3 font-semibold text-ink hover:border-route"
           >
             Продолжить мой сайт из уроков
           </button>
@@ -88,7 +78,7 @@ export function ProjectsPage() {
               <button
                 type="button"
                 onClick={() => create(t.title, t.files)}
-                className="mt-3 rounded-lg border border-route px-3 py-1.5 text-sm font-semibold text-route hover:bg-route-soft"
+                className="mt-3 inline-flex min-h-11 items-center rounded-lg border border-route px-3 py-1.5 text-sm font-semibold text-route hover:bg-route-soft"
               >
                 Начать «{t.title}»
               </button>

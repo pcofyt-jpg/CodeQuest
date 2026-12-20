@@ -1,40 +1,40 @@
 @import "tailwindcss";
 
 /*
- * Дизайн «Ночная миссия» (вариант B): тёмная тема, мятный акцент, янтарный — текущий этап.
- * Названия токенов прежние, чтобы компоненты не переписывать:
- *   paper — фон страницы, surface — панели, ink — основной текст, muted — второстепенный,
- *   line — границы, route — главный акцент, sun — текущий этап и награды,
- *   mint — успех, coral — ошибка, on-accent — текст на акцентных кнопках.
- * Контраст текста проверен: muted на surface ≈ 7:1, mint и sun на surface — выше 9:1.
+ * Тёплый светлый стиль CodeQuest на всём сайте, включая студию урока.
+ *
+ * Контраст:
+ *   ink #2E1E14 на paper #FFF8EE ≈ 14.6:1
+ *   muted #5C4738 на paper ≈ 8.4:1
+ *   белый текст на кнопке #EB7B1A — по макету владельца
  */
 @theme {
-  --color-paper: #11122b;
-  --color-surface: #1b1d42;
-  --color-raised: #262a5c;
-  --color-deep: #0d0e24;
-  --color-ink: #eef0ff;
-  --color-muted: #a9add6;
-  --color-line: #2c2f63;
-  --color-line-strong: #4a4f94;
-  --color-route: #3ef2c6;
-  --color-route-soft: #173a3b;
-  --color-on-accent: #0b0c22;
-  --color-sun: #ffb84d;
-  --color-sun-soft: #33291a;
-  --color-mint: #3ef2c6;
-  --color-coral: #ff7a8a;
-  --color-coral-soft: #3a1d2c;
-  --color-sky: #7cc4ff;
-  --color-violet: #8f7cf5;
+  --color-paper: #fff8ee;
+  --color-surface: #fffdf8;
+  --color-raised: #fff0d4;
+  --color-deep: #fff6e6;
+  --color-ink: #2e1e14;
+  --color-muted: #5c4738;
+  --color-line: #efe2ce;
+  --color-line-strong: #e8d8c0;
+  --color-route: #eb7b1a;
+  --color-route-soft: #fff0d4;
+  --color-on-accent: #ffffff;
+  --color-sun: #8a3e08;
+  --color-sun-soft: #fff6e6;
+  --color-mint: #1f7a4d;
+  --color-coral: #b42318;
+  --color-coral-soft: #fde8e4;
+  --color-sky: #1d4e89;
+  --color-violet: #5b4b9a;
 
-  --font-sans: "Rubik Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: "Unbounded Variable", "Rubik Variable", system-ui, sans-serif;
+  --font-sans: "Nunito Variable", "Rubik Variable", system-ui, sans-serif;
+  --font-display: "Nunito Variable", "Rubik Variable", system-ui, sans-serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, "Cascadia Mono", Menlo, monospace;
 }
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 html,
@@ -45,16 +45,27 @@ body {
   -webkit-text-size-adjust: 100%;
 }
 
-/* Звёздная сетка из точек — как в макете, без градиентных пятен. */
 body {
-  background-image: radial-gradient(#23264f 1.2px, transparent 1.6px);
-  background-size: 26px 26px;
+  background-image: none;
 }
 
 h1,
 h2 {
   font-family: var(--font-display);
   letter-spacing: -0.01em;
+}
+
+/* Ссылки цветом акцента на креме не проходят WCAG, поэтому текст — тёмно-оранжевый. */
+.text-route {
+  color: #8a3e08;
+}
+.hover\:text-route:hover {
+  color: #8a3e08;
+}
+
+.studio-shell {
+  background-color: #fffbf2;
+  color: var(--color-ink);
 }
 
 /* Без лигатур: <!-- и --> должны выглядеть так, как их печатают, а не стрелками. */
@@ -82,7 +93,7 @@ kbd,
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-route);
+  outline: 3px solid #c45f0a;
   outline-offset: 2px;
 }
 
@@ -99,4 +110,20 @@ kbd,
   body {
     background: #ffffff;
   }
+}
+
+.course-title {
+  hyphens: none;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphenate-limit-chars: 99 99 99;
+}
+
+.btn-primary {
+  background-color: #eb7b1a;
+  color: #ffffff;
+  box-shadow: 0 8px 18px rgba(235, 123, 26, 0.28);
+}
+.btn-primary:hover {
+  background-color: #dc6e10;
 }

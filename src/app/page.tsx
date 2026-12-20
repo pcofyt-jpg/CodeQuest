@@ -1,5 +1,5 @@
-import { RouteMap } from "@/components/RouteMap";
+import { HomePage } from "@/components/HomePage";
 
-export default function HomePage() {
-  return <RouteMap />;
+export default function Page() {
+  return <HomePage />;
 }

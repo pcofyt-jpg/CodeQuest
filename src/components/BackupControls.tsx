@@ -39,10 +39,10 @@ export function BackupControls() {
       </h2>
       <p className="mt-1">Сохрани прогресс и проекты в файл, а на другом устройстве загрузи его.</p>
       <div className="mt-2 flex flex-wrap gap-3 font-semibold">
-        <button type="button" onClick={save} className="text-route underline-offset-4 hover:underline">
+        <button type="button" onClick={save} className="inline-flex min-h-11 items-center text-route underline-offset-4 hover:underline">
           Сохранить в файл
         </button>
-        <button type="button" onClick={() => inputRef.current?.click()} className="text-route underline-offset-4 hover:underline">
+        <button type="button" onClick={() => inputRef.current?.click()} className="inline-flex min-h-11 items-center text-route underline-offset-4 hover:underline">
           Загрузить из файла
         </button>
         <input

@@ -8,14 +8,14 @@
 const u = (px: number) => `${(px / 11.23).toFixed(3)}cqw`;
 
 const C = {
-  bg: "#15123a",
-  panel: "#1b1d4a",
-  cyan: "#38e8ff",
-  mint: "#3ef2c6",
-  lime: "#9dff5c",
-  sun: "#ffd43b",
-  ink: "#eef0ff",
-  muted: "#a9add6",
+  bg: "#fff8ee",
+  panel: "#fffdf8",
+  cyan: "#1d4e89",
+  mint: "#1f7a4d",
+  lime: "#1f7a4d",
+  sun: "#8a3e08",
+  ink: "#2e1e14",
+  muted: "#5c4738",
 };
 
 /** Значок навыка по ключевым словам: навыки курсов написаны обычным текстом. */
@@ -52,7 +52,7 @@ const ICONS: [RegExp, string][] = [
   [/сообщени|счита/i, "💬"],
 ];
 const iconFor = (skill: string) => ICONS.find(([re]) => re.test(skill))?.[1] ?? "⭐";
-const RING = [C.cyan, "#5aa8ff", C.lime, C.mint, C.cyan, "#c7a4ff"];
+const RING = [C.cyan, "#8a3e08", C.lime, C.mint, "#eb7b1a", "#5b4b9a"];
 
 const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
@@ -73,7 +73,7 @@ export function QuestCertificate({ name, courseTitle, lessons, skills, date, con
       className="quest-cert relative w-full overflow-hidden [container-type:inline-size]"
       style={{ aspectRatio: "297 / 210", background: C.bg, color: C.ink, borderRadius: u(18) }}
     >
-      <div className="absolute inset-0" style={{ background: `radial-gradient(ellipse at 50% 30%, #2a1f6e 0%, ${C.bg} 65%)` }} />
+      <div className="absolute inset-0" style={{ background: `radial-gradient(ellipse at 50% 30%, #fff0d4 0%, ${C.bg} 65%)` }} />
       <Pixels />
 
       {/* Неоновая рамка-окно */}
@@ -84,7 +84,7 @@ export function QuestCertificate({ name, courseTitle, lessons, skills, date, con
           bottom: u(44),
           border: `${u(3)} solid ${C.cyan}`,
           borderRadius: u(30),
-          boxShadow: `0 0 ${u(14)} ${C.cyan}, inset 0 0 ${u(14)} rgba(56,232,255,.35)`,
+          boxShadow: `0 0 ${u(10)} rgba(29,78,137,.18)`,
         }}
       />
       <WindowBar />
@@ -106,11 +106,11 @@ export function QuestCertificate({ name, courseTitle, lessons, skills, date, con
             marginTop: u(10),
             fontSize: u(92),
             letterSpacing: "-0.02em",
-            background: `linear-gradient(180deg, ${C.lime} 0%, ${C.mint} 55%, ${C.cyan} 100%)`,
+            background: `linear-gradient(180deg, #eb7b1a 0%, #c45f0a 55%, #8a3e08 100%)`,
             WebkitBackgroundClip: "text",
             backgroundClip: "text",
             color: "transparent",
-            filter: `drop-shadow(0 ${u(2)} 0 #e9fff8) drop-shadow(0 ${u(5)} 0 #0b5d6e) drop-shadow(0 0 ${u(16)} rgba(62,242,198,.55))`,
+            filter: `drop-shadow(0 ${u(2)} 0 #fff6e6)`,
           }}
         >
           LEVEL UP!
@@ -124,7 +124,7 @@ export function QuestCertificate({ name, courseTitle, lessons, skills, date, con
       <div className="absolute flex flex-col items-center" style={{ left: u(60), width: u(745), top: u(262) }}>
         <h1
           className="font-display w-full truncate text-center font-extrabold leading-tight"
-          style={{ fontSize: u(name.length > 22 ? 36 : 46), color: "#e4fbff", textShadow: `0 0 ${u(14)} rgba(56,232,255,.45)` }}
+          style={{ fontSize: u(name.length > 22 ? 36 : 46), color: C.ink }}
         >
           {name}
         </h1>
@@ -136,8 +136,7 @@ export function QuestCertificate({ name, courseTitle, lessons, skills, date, con
             fontSize: u(17),
             border: `${u(2.5)} solid ${C.cyan}`,
             borderRadius: u(999),
-            boxShadow: `0 0 ${u(10)} rgba(56,232,255,.6)`,
-            background: "rgba(13,14,36,.55)",
+            background: C.panel,
           }}
         >
           Курс: <span style={{ color: C.sun }}>«{courseTitle}»</span> · Уровней пройдено:{" "}
@@ -149,9 +148,9 @@ export function QuestCertificate({ name, courseTitle, lessons, skills, date, con
           style={{
             marginTop: u(24),
             padding: `${u(22)} ${u(14)} ${u(14)}`,
-            border: `${u(2)} solid #3a3f86`,
+            border: `${u(2)} solid #efe2ce`,
             borderRadius: u(20),
-            background: "rgba(27,29,74,.55)",
+            background: C.panel,
           }}
         >
           <h2
@@ -171,8 +170,8 @@ export function QuestCertificate({ name, courseTitle, lessons, skills, date, con
                     height: u(many ? 78 : 86),
                     fontSize: u(many ? 36 : 40),
                     border: `${u(4)} solid ${RING[i % RING.length]}`,
-                    boxShadow: `0 0 ${u(12)} ${RING[i % RING.length]}, inset 0 0 ${u(10)} rgba(255,255,255,.15)`,
-                    background: "radial-gradient(circle at 35% 30%, #2f3480, #15173c)",
+                    boxShadow: `0 0 ${u(8)} rgba(235,123,26,.18)`,
+                    background: "radial-gradient(circle at 35% 30%, #fff6e6, #fffdf8)",
                   }}
                 >
                   {iconFor(s)}
@@ -199,14 +198,14 @@ export function QuestCertificate({ name, courseTitle, lessons, skills, date, con
           style={{
             marginTop: u(6),
             height: u(150),
-            border: `${u(2)} solid #3a5fa8`,
+            border: `${u(2)} solid #efe2ce`,
             borderRadius: u(16),
-            background: "linear-gradient(180deg, #1f3a6e, #162550)",
+            background: "linear-gradient(180deg, #fff6e6, #fffdf8)",
           }}
         >
           <div className="absolute" style={{ left: u(12), top: u(14), width: u(46), height: u(5), background: C.lime, borderRadius: u(4) }} />
-          <div className="absolute" style={{ left: u(12), top: u(26), width: u(70), height: u(5), background: "#3a6fb0", borderRadius: u(4) }} />
-          <div className="absolute" style={{ left: u(12), top: u(38), width: u(34), height: u(5), background: "#3a6fb0", borderRadius: u(4) }} />
+          <div className="absolute" style={{ left: u(12), top: u(26), width: u(70), height: u(5), background: "#e8d8c0", borderRadius: u(4) }} />
+          <div className="absolute" style={{ left: u(12), top: u(38), width: u(34), height: u(5), background: "#e8d8c0", borderRadius: u(4) }} />
           <div className="absolute left-1/2 -translate-x-1/2" style={{ bottom: u(-8) }}>
             <QBot size={140} waving />
           </div>
@@ -219,7 +218,7 @@ export function QuestCertificate({ name, courseTitle, lessons, skills, date, con
             padding: u(3),
             border: `${u(2.5)} solid ${C.cyan}`,
             borderRadius: u(999),
-            boxShadow: `0 0 ${u(8)} rgba(56,232,255,.6)`,
+            boxShadow: "none",
           }}
         >
           <div className="h-full w-full" style={{ borderRadius: u(999), background: `linear-gradient(90deg, ${C.lime}, ${C.mint})` }} />
@@ -241,10 +240,10 @@ export function QuestCertificate({ name, courseTitle, lessons, skills, date, con
             marginTop: u(8),
             padding: `${u(9)} ${u(30)}`,
             fontSize: u(21),
-            color: "#08221f",
+            color: "#ffffff",
             borderRadius: u(14),
-            background: `linear-gradient(180deg, ${C.lime}, ${C.mint})`,
-            boxShadow: `0 ${u(4)} 0 #0b6b5c, 0 0 ${u(16)} rgba(62,242,198,.6)`,
+            background: "#eb7b1a",
+            boxShadow: `0 ${u(4)} 0 #dc6e10`,
           }}
         >
           Миссия выполнена!
@@ -259,12 +258,12 @@ export function QuestCertificate({ name, courseTitle, lessons, skills, date, con
 
 function Code({ lines, style }: { lines: string[]; style: React.CSSProperties }) {
   return (
-    <pre aria-hidden="true" className="absolute font-mono leading-snug" style={{ ...style, fontSize: u(15), color: "#9ee8ff" }}>
+    <pre aria-hidden="true" className="absolute font-mono leading-snug" style={{ ...style, fontSize: u(15), color: "#1d4e89" }}>
       {lines.map((l, i) => (
         <span key={i} className="block">
           {l.split(/(if|while|\(|\)|\{|\})/).map((part, j) =>
             part === "if" || part === "while" ? (
-              <span key={j} style={{ color: "#c7a4ff" }}>
+              <span key={j} style={{ color: "#5b4b9a" }}>
                 {part}
               </span>
             ) : /[(){}]/.test(part) ? (
@@ -295,7 +294,7 @@ function WindowBar() {
           border: `${u(2.5)} solid ${C.cyan}`,
           borderRadius: u(12),
           background: C.bg,
-          boxShadow: `0 0 ${u(8)} ${C.cyan}`,
+          boxShadow: "none",
         }}
       >
         <span style={{ fontSize: u(15) }}>⭐</span>
@@ -314,7 +313,7 @@ function WindowBar() {
           border: `${u(2.5)} solid ${C.cyan}`,
           borderRadius: u(12),
           background: C.bg,
-          boxShadow: `0 0 ${u(8)} ${C.cyan}`,
+          boxShadow: "none",
         }}
       >
         {["#3ddc6c", C.sun, "#ff5d6c"].map((c) => (
@@ -328,10 +327,10 @@ function WindowBar() {
 /** Пиксельные россыпи и звёздочки по фону. */
 function Pixels() {
   const dots: [number, number, number, string][] = [
-    [80, 330, 10, "#2c4f9e"], [100, 350, 10, "#2c4f9e"], [70, 372, 10, "#3a6fd0"], [120, 300, 8, "#3a6fd0"],
-    [150, 380, 8, "#2c4f9e"], [985, 225, 8, C.lime], [1000, 240, 8, C.lime], [1015, 210, 8, "#3ddc6c"],
-    [1040, 120, 8, C.lime], [1052, 132, 8, "#3ddc6c"], [520, 690, 9, "#2c4f9e"], [540, 705, 9, "#3a6fd0"],
-    [610, 700, 9, "#2c4f9e"],
+    [80, 330, 10, "#f0d9b4"], [100, 350, 10, "#f0d9b4"], [70, 372, 10, "#e8d8c0"], [120, 300, 8, "#e8d8c0"],
+    [150, 380, 8, "#f0d9b4"], [985, 225, 8, C.lime], [1000, 240, 8, C.lime], [1015, 210, 8, "#1f7a4d"],
+    [1040, 120, 8, C.lime], [1052, 132, 8, "#1f7a4d"], [520, 690, 9, "#f0d9b4"], [540, 705, 9, "#e8d8c0"],
+    [610, 700, 9, "#f0d9b4"],
   ];
   const stars: [number, number, number, string][] = [
     [110, 250, 22, C.sun], [250, 395, 20, C.sun], [890, 95, 22, C.sun], [930, 210, 18, C.lime],
@@ -357,14 +356,14 @@ function QBot({ size, waving = false }: { size: number; waving?: boolean }) {
     <svg aria-hidden="true" viewBox="0 0 100 100" style={{ width: u(size), height: u(size), overflow: "visible" }}>
       {waving && (
         <>
-          <rect x="22" y="70" width="56" height="34" rx="14" fill="#2ccfa9" />
-          <rect x="38" y="78" width="24" height="14" rx="4" fill="#173a3b" />
+          <rect x="22" y="70" width="56" height="34" rx="14" fill="#f28c28" />
+          <rect x="38" y="78" width="24" height="14" rx="4" fill="#fff6e6" />
           <circle cx="44" cy="85" r="2.5" fill={C.lime} />
           <circle cx="56" cy="85" r="2.5" fill={C.cyan} />
         </>
       )}
       <rect x="14" y="20" width="72" height="56" rx="20" fill={C.mint} />
-      <rect x="22" y="29" width="56" height="38" rx="14" fill="#0d0e24" />
+      <rect x="22" y="29" width="56" height="38" rx="14" fill="#fff0d4" />
       <ellipse cx="38" cy="45" rx="6" ry="8" fill={C.cyan} />
       <ellipse cx="62" cy="45" rx="6" ry="8" fill={C.cyan} />
       <path d="M41 58 Q50 64 59 58" stroke={C.cyan} strokeWidth="3.5" strokeLinecap="round" fill="none" />
@@ -372,8 +371,8 @@ function QBot({ size, waving = false }: { size: number; waving?: boolean }) {
       <circle cx="50" cy="7" r="6" fill={C.sun} />
       {waving && (
         <>
-          <path d="M26 84 Q2 80 -2 56" stroke="#2ccfa9" strokeWidth="9" strokeLinecap="round" fill="none" />
-          <circle cx="-3" cy="50" r="7.5" fill="#e9fff8" />
+          <path d="M26 84 Q2 80 -2 56" stroke="#f28c28" strokeWidth="9" strokeLinecap="round" fill="none" />
+          <circle cx="-3" cy="50" r="7.5" fill="#fff6e6" />
         </>
       )}
     </svg>

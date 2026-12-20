@@ -330,7 +330,7 @@ function Workspace({ lesson, index, completedSlugs, starter, checkpoint, initial
 
       <nav
         aria-label="Разделы студии"
-        className={`fixed inset-x-0 bottom-0 items-center gap-1 border-t border-line bg-surface pr-2 pb-[env(safe-area-inset-bottom)] lg:hidden ${
+        className={`fixed inset-x-0 bottom-0 items-center gap-1 border-t border-line bg-surface px-1 pb-[env(safe-area-inset-bottom)] lg:hidden ${
           typing ? "hidden" : "flex"
         }`}
       >
@@ -346,12 +346,12 @@ function Workspace({ lesson, index, completedSlugs, starter, checkpoint, initial
             type="button"
             aria-pressed={mobileView === view}
             onClick={() => setMobileView(view)}
-            className={`flex h-16 min-w-0 flex-1 items-center justify-center text-[15px] font-semibold ${
+            className={`flex h-16 min-w-0 flex-1 items-center justify-center text-[13px] font-semibold sm:text-[15px] ${
               mobileView === view ? "text-route" : "text-muted"
             }`}
           >
             <span
-              className={`rounded-full px-3 py-1.5 ${mobileView === view ? "bg-route-soft" : ""}`}
+              className={`rounded-full px-2 py-1.5 sm:px-3 ${mobileView === view ? "bg-route-soft" : ""}`}
             >
               {label}
               {view === "result" && session.entries.some((e) => e.level === "error") && (
@@ -365,7 +365,7 @@ function Workspace({ lesson, index, completedSlugs, starter, checkpoint, initial
             type="button"
             onClick={handleCheck}
             disabled={runner.outcome.status === "running"}
-            className="h-11 shrink-0 rounded-xl bg-route px-4 text-[15px] font-semibold text-on-accent disabled:opacity-60"
+            className="btn-primary mr-1 h-11 shrink-0 rounded-xl px-3 text-[13px] font-extrabold text-white disabled:opacity-60 sm:px-4 sm:text-[15px]"
           >
             {runner.outcome.status === "running" ? "Проверяю…" : "Проверить"}
           </button>
