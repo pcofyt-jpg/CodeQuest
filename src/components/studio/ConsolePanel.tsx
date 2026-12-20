@@ -16,11 +16,11 @@ export type ConsoleEntry = {
 };
 
 const levelStyle: Record<ConsoleEntry["level"], string> = {
-  log: "text-ink",
-  info: "text-ink",
-  alert: "text-ink",
-  warn: "bg-sun-soft text-ink",
-  error: "bg-coral-soft text-coral",
+  log: "text-[#f6efe6]",
+  info: "text-[#f6efe6]",
+  alert: "text-[#f6efe6]",
+  warn: "bg-[#3a312b] text-[#ffe7c2]",
+  error: "bg-[#3a2420] text-[#ffd2c8]",
 };
 
 type Props = {
@@ -32,14 +32,14 @@ type Props = {
 
 export function ConsolePanel({ entries, onJumpToLine, mentorRequest }: Props) {
   return (
-    <section aria-label="Консоль" className="flex max-h-[40%] min-h-[96px] flex-col border-t border-line">
-      <h2 className="px-4 pt-2 pb-1 text-sm font-semibold text-muted">Консоль</h2>
+    <section aria-label="Консоль" className="flex max-h-[40%] min-h-[96px] flex-col border-t border-[#3a312b] bg-[#1b1714] text-[#f6efe6]">
+      <h2 className="px-4 pt-2 pb-1 text-sm font-semibold text-[#d9cbbd]">Консоль</h2>
       <ol
         aria-live="polite"
-        className="min-h-0 flex-1 space-y-1 overflow-y-auto px-2 pb-2 font-mono text-[13px] leading-relaxed"
+        className="min-h-0 flex-1 space-y-1 overflow-y-auto px-2 pb-2 font-mono text-[16px] leading-relaxed"
       >
         {entries.length === 0 ? (
-          <li className="px-2 font-sans text-sm text-muted">
+          <li className="px-2 font-sans text-sm text-[#d9cbbd]">
             Здесь появятся сообщения из console.log и ошибки. Пока всё спокойно.
           </li>
         ) : (

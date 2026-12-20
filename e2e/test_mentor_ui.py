@@ -100,7 +100,7 @@ with sync_playwright() as p:
     b = p.chromium.launch()
     pg = b.new_context(viewport={"width": 1440, "height": 900}, has_touch=True).new_page()
     unlock_until(pg, 7, SLUGS)
-    pg.goto(BASE + "/learn/oshibka"); pg.wait_for_selector(".cm-content"); pg.wait_for_timeout(1200)
+    pg.goto(BASE + "/learn/oshibka"); wait_editor(pg); pg.wait_for_timeout(1200)
     console = pg.locator('section[aria-label="Консоль"]')
     console.get_by_role("button", name="Спросить наставника").first.click()
     parent = console.inner_text()
@@ -222,7 +222,7 @@ with sync_playwright() as p:
     report("подпись «ИИ может ошибаться» и остаток вопросов", "может ошибаться" in txt and "осталось: 7" in txt)
 
     # код запомнен: форма не появляется, но напоминание — каждый раз
-    pg.reload(); pg.wait_for_selector(".cm-content"); pg.wait_for_timeout(1200)
+    pg.reload(); wait_editor(pg); pg.wait_for_timeout(1200)
     console.get_by_role("button", name="Спросить наставника").first.click(); pg.wait_for_timeout(300)
     report("код запомнен — сначала напоминание", reminder_open(pg) and "Наставнику нужен код доступа" not in console.inner_text())
     pg.get_by_role("button", name="Отправить").click(); pg.wait_for_timeout(800)

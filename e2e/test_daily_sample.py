@@ -47,7 +47,7 @@ with sync_playwright() as p:
 
     # живой образец
     unlock_until(pg, ALL.index("o-vizitka"), ALL)
-    pg.goto(BASE + "/learn/o-vizitka"); pg.wait_for_selector(".cm-content"); pg.wait_for_timeout(800)
+    pg.goto(BASE + "/learn/o-vizitka"); wait_editor(pg); pg.wait_for_timeout(800)
     frame = pg.frame_locator('iframe[title="Образец страницы"]')
     report("в уроке виден живой образец", frame.locator(".vizitka h1").inner_text() == "Кью")
     report("у задачи блок «Почему так»", "Почему так:" in pg.locator('section[aria-label="Урок"]').inner_text())

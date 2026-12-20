@@ -76,42 +76,42 @@ const tagPairs = ViewPlugin.fromClass(
   { decorations: (v) => v.decorations },
 );
 
-/** Светлый тёплый редактор: кремовый фон и контрастная подсветка. */
+/** Тёмный контрастный редактор, шрифт не меньше 16px — без автозума iOS. */
 const theme = EditorView.theme(
   {
-    "&": { height: "100%", fontSize: "15px", backgroundColor: "#fffdf8", color: "#2e1e14" },
+    "&": { height: "100%", fontSize: "16px", backgroundColor: "#1b1714", color: "#f6efe6" },
     ".cm-scroller": { fontFamily: "var(--font-mono)", lineHeight: "1.65" },
-    ".cm-content": { padding: "12px 0", caretColor: "#c45f0a" },
-    ".cm-cursor, .cm-dropCursor": { borderLeftColor: "#c45f0a", borderLeftWidth: "2px" },
-    ".cm-gutters": { backgroundColor: "#fff6e6", color: "#5c4738", borderRight: "1px solid #e8d8c0" },
-    ".cm-activeLine": { backgroundColor: "rgba(235, 123, 26, 0.08)" },
-    ".cm-activeLineGutter": { backgroundColor: "rgba(235, 123, 26, 0.12)", color: "#2e1e14" },
-    "&.cm-focused .cm-selectionBackground, .cm-selectionBackground, ::selection": { backgroundColor: "rgba(235, 123, 26, 0.22)" },
-    ".cm-matchingBracket": { backgroundColor: "rgba(235, 123, 26, 0.18)", outline: "none" },
-    ".cm-tag-pair": { backgroundColor: "rgba(235, 123, 26, 0.16)", outline: "1px solid rgba(196, 95, 10, 0.55)", borderRadius: "3px" },
-    ".cm-tag-unpaired": { backgroundColor: "rgba(180, 35, 24, 0.12)", outline: "1px solid rgba(180, 35, 24, 0.55)", borderRadius: "3px" },
-    ".cm-tooltip": { backgroundColor: "#ffffff", border: "1px solid #e8d8c0", color: "#2e1e14" },
-    ".cm-tooltip-autocomplete ul li[aria-selected]": { backgroundColor: "#fff0d4", color: "#2e1e14" },
-    ".cm-panels": { backgroundColor: "#fffdf8", color: "#2e1e14" },
+    ".cm-content": { padding: "12px 0", caretColor: "#ffb84d" },
+    ".cm-cursor, .cm-dropCursor": { borderLeftColor: "#ffb84d", borderLeftWidth: "2px" },
+    ".cm-gutters": { backgroundColor: "#241e1a", color: "#d9cbbd", borderRight: "1px solid #3a312b" },
+    ".cm-activeLine": { backgroundColor: "rgba(255, 184, 77, 0.08)" },
+    ".cm-activeLineGutter": { backgroundColor: "rgba(255, 184, 77, 0.12)", color: "#f6efe6" },
+    "&.cm-focused .cm-selectionBackground, .cm-selectionBackground, ::selection": { backgroundColor: "rgba(255, 184, 77, 0.28)" },
+    ".cm-matchingBracket": { backgroundColor: "rgba(255, 184, 77, 0.2)", outline: "none" },
+    ".cm-tag-pair": { backgroundColor: "rgba(255, 184, 77, 0.16)", outline: "1px solid rgba(255, 184, 77, 0.55)", borderRadius: "3px" },
+    ".cm-tag-unpaired": { backgroundColor: "rgba(255, 140, 120, 0.16)", outline: "1px solid rgba(255, 140, 120, 0.55)", borderRadius: "3px" },
+    ".cm-tooltip": { backgroundColor: "#241e1a", border: "1px solid #3a312b", color: "#f6efe6" },
+    ".cm-tooltip-autocomplete ul li[aria-selected]": { backgroundColor: "#3a312b", color: "#f6efe6" },
+    ".cm-panels": { backgroundColor: "#1b1714", color: "#f6efe6" },
     "&.cm-focused": { outline: "none" },
   },
-  { dark: false },
+  { dark: true },
 );
 
-/** Подсветка кода на светлом фоне: синие теги, коричневые атрибуты, зелёные строки. */
+/** Подсветка на тёмном фоне: светлые теги и строки, контраст не ниже 4.5:1. */
 const highlight = syntaxHighlighting(
   HighlightStyle.define([
-    { tag: [t.tagName, t.angleBracket], color: "#1d4e89" },
-    { tag: t.attributeName, color: "#8a3e08" },
-    { tag: [t.string, t.attributeValue, t.special(t.string)], color: "#1f7a4d" },
-    { tag: [t.comment, t.lineComment, t.blockComment], color: "#5c4738", fontStyle: "italic" },
-    { tag: [t.keyword, t.controlKeyword, t.definitionKeyword, t.moduleKeyword], color: "#5b4b9a" },
-    { tag: [t.number, t.bool, t.null], color: "#8a3e08" },
-    { tag: [t.propertyName, t.className], color: "#1d4e89" },
-    { tag: [t.function(t.variableName), t.function(t.propertyName)], color: "#1d4e89" },
-    { tag: [t.operator, t.punctuation, t.bracket], color: "#5c4738" },
-    { tag: t.variableName, color: "#2e1e14" },
-    { tag: t.invalid, color: "#b42318" },
+    { tag: [t.tagName, t.angleBracket], color: "#8ec8ff" },
+    { tag: t.attributeName, color: "#ffcc80" },
+    { tag: [t.string, t.attributeValue, t.special(t.string)], color: "#9be7b8" },
+    { tag: [t.comment, t.lineComment, t.blockComment], color: "#cbbba8", fontStyle: "italic" },
+    { tag: [t.keyword, t.controlKeyword, t.definitionKeyword, t.moduleKeyword], color: "#d4c4ff" },
+    { tag: [t.number, t.bool, t.null], color: "#ffcc80" },
+    { tag: [t.propertyName, t.className], color: "#8ec8ff" },
+    { tag: [t.function(t.variableName), t.function(t.propertyName)], color: "#8ec8ff" },
+    { tag: [t.operator, t.punctuation, t.bracket], color: "#e8dccf" },
+    { tag: t.variableName, color: "#f6efe6" },
+    { tag: t.invalid, color: "#ffb4a8" },
   ]),
 );
 

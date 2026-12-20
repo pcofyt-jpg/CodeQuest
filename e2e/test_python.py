@@ -24,7 +24,7 @@ with sync_playwright() as p:
     report("раздел Python открывается с главной", "Python" in pg.inner_text("body")
            and pg.get_by_role("link", name=re.compile("Робот Кью: первые команды")).count() == 1)
 
-    pg.goto(BASE + "/learn/robot-start"); pg.wait_for_selector(".cm-content")
+    pg.goto(BASE + "/learn/robot-start"); wait_editor(pg)
     report("одна вкладка Python и реплика Кью", pg.get_by_role("tab", name="Python").count() == 1
            and pg.get_by_role("tab", name="HTML").count() == 0 and "Кью:" in pg.inner_text("body"))
     report("поле робота нарисовано", pg.get_by_role("img", name="Поле робота: робот в пути").count() == 1)
@@ -42,7 +42,7 @@ with sync_playwright() as p:
     report("робот врезался: объяснение и строка 3", "врезался в стену" in con and "строка 3" in con)
 
     # бесконечный цикл: страница отвечает, программа остановлена, потом снова работает
-    unlock_until(pg, 3, PY); pg.goto(BASE + "/learn/py-print"); pg.wait_for_selector(".cm-content")
+    unlock_until(pg, 3, PY); pg.goto(BASE + "/learn/py-print"); wait_editor(pg)
     set_code(pg, "Python", "while True:\n    pass\n")
     pg.get_by_role("button", name="▶ Запустить").click(); pg.wait_for_timeout(800)
     t = time.time(); pg.evaluate("1 + 1"); lag = time.time() - t
@@ -64,7 +64,7 @@ with sync_playwright() as p:
     report("код на Python не может обратиться к другому сайту", not leaked and "ок" in pg.locator('section[aria-label="Консоль"]').inner_text())
 
     # ввод
-    unlock_until(pg, 5, PY); pg.goto(BASE + "/learn/py-input"); pg.wait_for_selector(".cm-content")
+    unlock_until(pg, 5, PY); pg.goto(BASE + "/learn/py-input"); wait_editor(pg)
     report("поле ввода есть и заполнено примером", pg.get_by_label("Ввод для программы — по строке на каждый input()").input_value() == "кот\n7")
     run_btn(pg); pg.wait_for_timeout(300)
     out = pg.locator('section[aria-label="Консоль"]').inner_text()

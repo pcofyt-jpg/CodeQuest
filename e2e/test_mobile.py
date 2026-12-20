@@ -5,7 +5,7 @@
 """
 import sys
 from playwright.sync_api import sync_playwright
-from helpers import BASE
+from helpers import BASE, wait_editor
 
 SLUG = "kak-ustroen-sajt"
 results = []
@@ -23,7 +23,7 @@ with sync_playwright() as p:
     errors = []
     pg.on("pageerror", lambda e: errors.append(str(e)))
     pg.goto(BASE + "/"); pg.evaluate("localStorage.clear()")
-    pg.goto(BASE + "/learn/" + SLUG); pg.wait_for_selector(".cm-content", state="attached")
+    pg.goto(BASE + "/learn/" + SLUG); wait_editor(pg)
     nav = pg.get_by_role("navigation", name="Разделы студии")
 
     ok("на вкладке «Задание» в нижней панели нет второй кнопки «Проверить»",

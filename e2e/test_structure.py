@@ -14,7 +14,7 @@ def report(name, cond):
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(viewport={"width": 1440, "height": 900})
     unlock_until(pg, 11, C1)
-    pg.goto(BASE + "/learn/para-tegov"); pg.wait_for_selector(".cm-content"); pg.wait_for_timeout(1200)
+    pg.goto(BASE + "/learn/para-tegov"); wait_editor(pg); pg.wait_for_timeout(1200)
     con = pg.locator('section[aria-label="Консоль"]')
     t = con.inner_text()
     report("консоль: подсказка про пропущенную >", "Подсказка по HTML" in t and "нет закрывающей скобки" in t)
@@ -35,7 +35,7 @@ with sync_playwright() as p:
 
     # переход к строке CSS из подсказки
     unlock_until(pg, 14, C1 + ["para-tegov", "odin-main", "roditel-deti"])
-    pg.goto(BASE + "/learn/id-ili-class"); pg.wait_for_selector(".cm-content"); pg.wait_for_timeout(1200)
+    pg.goto(BASE + "/learn/id-ili-class"); wait_editor(pg); pg.wait_for_timeout(1200)
     con = pg.locator('section[aria-label="Консоль"]')
     report("id/class перепутаны: подсказка «Для id пиши #note»", "Для id пиши #note" in con.inner_text())
     con.get_by_role("button", name="строка 6").first.click(); pg.wait_for_timeout(300)

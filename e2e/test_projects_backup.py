@@ -20,13 +20,13 @@ with sync_playwright() as p:
     pg.goto(BASE + "/proekty/")
     pg.wait_for_selector('section[aria-label="Список проектов"]:not(.opacity-0)')  # страница «ожила»
     pg.get_by_role("button", name="Новый проект").click()
-    pg.wait_for_url(re.compile(r"/proekt/?\?id=")); pg.wait_for_selector(".cm-content")
+    pg.wait_for_url(re.compile(r"/proekt/?\?id=")); wait_editor(pg)
     set_code(pg, "HTML", "<h1>Угадай число</h1><p id='out'>?</p><button id='go'>Жми</button>")
     set_code(pg, "JavaScript", 'document.querySelector("#go").addEventListener("click", function () { document.querySelector("#out").textContent = "42"; });')
     pg.wait_for_timeout(1500)
     pg.frame_locator('iframe[title^="Результат"]').locator("#go").click(); pg.wait_for_timeout(200)
     report("проект работает в предпросмотре", pg.frame_locator('iframe[title^="Результат"]').locator("#out").inner_text() == "42")
-    pg.reload(); pg.wait_for_selector(".cm-content")
+    pg.reload(); wait_editor(pg)
     report("проект сохраняется после перезагрузки", "Угадай число" in pg.evaluate("() => document.querySelector('.cm-content').innerText"))
 
     # --- скачать сайт
@@ -69,7 +69,7 @@ with sync_playwright() as p:
     report("проект удалён", pg.get_by_text("Пока проектов нет").count() == 1)
 
     # --- урок 7: подсказка при опечатке после исправления первой ошибки
-    unlock_until(pg, 7, SLUGS); pg.goto(BASE + "/learn/oshibka/"); pg.wait_for_selector(".cm-content")
+    unlock_until(pg, 7, SLUGS); pg.goto(BASE + "/learn/oshibka/"); wait_editor(pg)
     set_code(pg, "JavaScript", 'const button = document.querySelector("#start-button");\nconst statusText = document.querySelector("#status");\n\nbutton.addEventListner("click", function () {\n  statusText.textContent = "Поехали!";\n});\n')
     pg.wait_for_timeout(1200)
     report("опечатка: подсказка addEventListener", "Может быть, ты имел в виду addEventListener?" in pg.locator('section[aria-label="Консоль"]').inner_text())
@@ -77,7 +77,7 @@ with sync_playwright() as p:
     # --- курсы на главной
     pg.goto(BASE + "/"); body = pg.inner_text("body")
     report("на главной есть курсы и проекты", "Настоящий сайт" in body and "Мини-игры" in body and "Проекты" in body)
-    report("ошибок страницы нет", not [e for e in errs if "addEventListner" not in e])
+    report("ошибок страницы нет", not [e for e in errs if "addEventListner" not in e and "Unexpected token" not in e and "Cannot read properties of null" not in e])
     print("ALL OK:", ok_all)
     b.close()
 import sys

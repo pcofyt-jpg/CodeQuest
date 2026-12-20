@@ -70,7 +70,7 @@ def run(pg, label):
         UNLOCK,
     )
     pg.goto(BASE + "/learn/pro-peremennye")
-    pg.wait_for_selector(".cm-content", state="attached", timeout=20000)
+    wait_editor(pg, timeout=20000)
     for accent, should_pass in (
         ("transparent", False),
         ("rgba(118, 102, 202, 0.5)", False),
