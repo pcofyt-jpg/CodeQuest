@@ -368,7 +368,7 @@ export function buildPreviewDocument(
   rawFiles: ProjectFiles,
   options: { token: string; checks?: DomCheck[]; loopLimitMs?: number },
 ): BuiltPreview {
-  // Картинки из библиотеки студии: kartinki/kot.svg → data:image/svg+xml;base64,…
+  // Картинки из библиотеки студии: kartinki/kot.svg и kartinki/имя.png → data:…
   // (переводов строк не добавляет, поэтому номера строк в ошибках не сдвигаются)
   const files: ProjectFiles = {
     html: resolveLibraryImages(rawFiles.html),

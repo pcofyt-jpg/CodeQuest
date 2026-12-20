@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { imageDataUri, imagePath, images } from "@/content/images";
+import { imageDataUri, imagePath, images, paperWorkshopImages, pngImageDataUri, pngImagePath } from "@/content/images";
 
 /** Библиотека картинок: выбрать картинку и скопировать её код. */
 export function ImagesDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -64,6 +64,28 @@ export function ImagesDrawer({ open, onClose }: { open: boolean; onClose: () => 
                   <img src={imageDataUri(img)} alt="" width={72} height={72} />
                   <p className="mt-1 font-semibold">{img.title}</p>
                   <code className="mt-1 text-center font-mono text-[11px] break-all text-muted">{imagePath(img.name)}</code>
+                  <button
+                    type="button"
+                    onClick={() => copy(img.name, code)}
+                    aria-label={`Скопировать код картинки «${img.title}»`}
+                    className="mt-2 w-full rounded-lg bg-route px-2 py-1.5 text-sm font-semibold text-on-accent"
+                  >
+                    {copied === img.name ? "Скопировано!" : "Скопировать код"}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+          <h3 className="mt-6 text-lg font-bold">Бумажная мастерская</h3>
+          <ul className="mt-3 grid grid-cols-2 gap-3">
+            {paperWorkshopImages.map((img) => {
+              const code = `<img src="${pngImagePath(img.name)}" alt="${img.title}">`;
+              return (
+                <li key={img.name} className="flex flex-col items-center rounded-xl border border-line bg-surface p-3">
+                  {/* eslint-disable-next-line @next/next/no-img-element -- встроенная PNG-картинка, оптимизация не нужна */}
+                  <img src={pngImageDataUri(img.name)} alt="" width={72} height={72} className="h-[72px] w-[72px] object-contain" />
+                  <p className="mt-1 font-semibold">{img.title}</p>
+                  <code className="mt-1 text-center font-mono text-[11px] break-all text-muted">{pngImagePath(img.name)}</code>
                   <button
                     type="button"
                     onClick={() => copy(img.name, code)}
