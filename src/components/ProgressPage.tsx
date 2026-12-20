@@ -39,7 +39,7 @@ export function ProgressPage() {
         </p>
         <Link
           href={`/learn/${current.slug}`}
-          className="mt-4 inline-flex min-h-11 items-center whitespace-nowrap rounded-full bg-route px-5 py-2.5 text-[16px] font-bold text-on-accent"
+            className="btn-primary mt-4 inline-flex min-h-11 items-center whitespace-nowrap rounded-full px-5 py-2.5 text-[16px] font-extrabold text-white"
         >
           {doneCount === 0 ? "Начать →" : "Открыть →"}
         </Link>

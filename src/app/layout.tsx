@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
+import "@fontsource-variable/nunito";
 import "@fontsource-variable/rubik";
-import "@fontsource-variable/unbounded";
 import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
 import { APP_CSP } from "@/lib/security";

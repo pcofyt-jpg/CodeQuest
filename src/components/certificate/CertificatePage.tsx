@@ -150,11 +150,11 @@ export function CertificatePage() {
         date={finishedAt ? new Date(finishedAt).toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" }) : ""}
         control={controlResult}
       />
-      {/* Печать: только сертификат, на весь альбомный лист A4, с тёмным фоном. */}
+      {/* Печать: только сертификат, на весь альбомный лист A4, со светлым фоном. */}
       <style>{`
         @page { size: A4 landscape; margin: 0; }
         @media print {
-          html, body { background: #15123a !important; }
+          html, body { background: #fff8ee !important; }
           .quest-cert { width: 297mm !important; border-radius: 0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
           .cert-page { max-width: none !important; padding: 0 !important; }
         }

@@ -22,6 +22,14 @@ export function lessonWord(n: number): string {
   return "уроков";
 }
 
+export function templateWord(n: number): string {
+  const m10 = n % 10;
+  const m100 = n % 100;
+  if (m10 === 1 && m100 !== 11) return "шаблон";
+  if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return "шаблона";
+  return "шаблонов";
+}
+
 /** Короткие подписи карточек: без длинных хвостов и без переносов через дефис. */
 export const COURSE_CARD_TITLE: Record<string, string> = {
   start: "Старт",
