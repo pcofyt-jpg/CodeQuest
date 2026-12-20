@@ -9,6 +9,9 @@ PNGS = [
     ("Блокнот", "kartinki/notebook.png", 393),
     ("Стикеры", "kartinki/stickers.png", 386),
     ("Звезда-логотип", "kartinki/star-logo.png", 249),
+    ("Бумажный котик", "kartinki/origami-cat.png", 177),
+    ("Конвертик", "kartinki/envelope.png", 164),
+    ("Самолётик", "kartinki/paper-plane.png", 174),
 ]
 
 ok_all = True
@@ -61,7 +64,7 @@ with sync_playwright() as p:
     pg.wait_for_timeout(1500)
     frame = pg.frame_locator('iframe[title^="Результат"]')
     imgs = frame.locator("img")
-    report("в предпросмотре 5 тегов img", imgs.count() == 5)
+    report("в предпросмотре 8 тегов img", imgs.count() == 8)
 
     for i, (title, path, width) in enumerate(PNGS):
         info = imgs.nth(i).evaluate(INSPECT)
@@ -69,14 +72,14 @@ with sync_playwright() as p:
         report(f"{path}: встроен как data:image/png", info["src"].startswith("data:image/png;base64,") or info["currentSrc"].startswith("data:image/png"))
         report(f"{path}: угол PNG прозрачный (alpha={info['cornerAlpha']})", info["cornerAlpha"] == 0)
 
-    ext = imgs.nth(4).evaluate(INSPECT)
+    ext = imgs.nth(7).evaluate(INSPECT)
     report("внешняя картинка не загрузилась", ext["w"] == 0)
     report("CSP закрыла запрос на example.com", "csp" in blocked and len(loaded) == 0)
 
     with pg.expect_download() as dl:
         pg.get_by_role("button", name="Скачать сайт").click()
     saved = open(dl.value.path(), encoding="utf-8").read()
-    report("в скачанный сайт PNG встроены", saved.count("data:image/png;base64,") >= 4 and "kartinki/squishy-cat.png" not in saved)
+    report("в скачанный сайт PNG встроены", saved.count("data:image/png;base64,") >= 7 and "kartinki/squishy-cat.png" not in saved and "kartinki/origami-cat.png" not in saved)
 
     print("ALL OK:", ok_all)
     b.close()
