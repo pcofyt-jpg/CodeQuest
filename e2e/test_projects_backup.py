@@ -49,6 +49,7 @@ with sync_playwright() as p:
     backup_path = dl.value.path()
     data = json.load(open(backup_path, encoding="utf-8"))
     report("в файле прогресс и проект", data.get("kind") == "codequest-backup" and len(data["projects"]) == 1)
+    report("в файле есть XP и серия дней", isinstance(data.get("motivation"), dict) and "xp" in data["motivation"] and "streakCount" in data["motivation"])
     pg.evaluate("localStorage.clear()"); pg.reload(); pg.wait_for_timeout(500)
     report("после очистки прогресса нет", re.search(r"0 из \d+", pg.inner_text("body")) is not None)
     pg.locator('input[type="file"]').set_input_files(backup_path)

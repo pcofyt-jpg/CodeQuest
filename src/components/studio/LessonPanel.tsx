@@ -299,7 +299,7 @@ export function LessonPanel({
             className="rounded-2xl border-2 border-sun bg-sun-soft px-5 py-4"
           >
             <h2 id="learned-title" className="text-lg font-bold text-ink">
-              Чему ты научился
+              Что ты теперь умеешь
             </h2>
             <ul className="mt-2 list-disc space-y-1 pl-5 text-[15px] leading-relaxed">
               {lesson.learned.map((l, i) => (
@@ -308,10 +308,18 @@ export function LessonPanel({
                 </li>
               ))}
             </ul>
-            {nextLesson ? (
-              <>
+          </section>
+        )}
+
+        {(justPassed || completed) && lesson.quiz.length > 0 && (
+          <QuizBlock key={`quiz-${lesson.slug}`} questions={lesson.quiz} previous={quizScore} onFinish={onQuizFinish} />
+        )}
+
+        {(justPassed || completed) && (
+          nextLesson ? (
+            <div>
               {lesson.track === "project" && nextLesson.track === "project" && (
-                <p className="mt-3 text-[15px]">Следующий урок продолжит твой сайт с того места, где ты остановился.</p>
+                <p className="text-[15px]">Следующий урок продолжит твой сайт с того же места.</p>
               )}
               <Link
                 href={`/learn/${nextLesson.slug}`}
@@ -319,16 +327,9 @@ export function LessonPanel({
               >
                 Следующий урок: {nextLesson.title}
               </Link>
-              </>
-            ) : (
-              <p className="mt-3 font-semibold">Ты прошёл весь маршрут. Это настоящий результат!</p>
-            )}
-          </section>
-        )}
-
-        {(justPassed || completed) && (
-          lesson.quiz.length > 0 && (
-            <QuizBlock key={`quiz-${lesson.slug}`} questions={lesson.quiz} previous={quizScore} onFinish={onQuizFinish} />
+            </div>
+          ) : (
+            <p className="font-semibold">Весь маршрут пройден. Это настоящий результат!</p>
           )
         )}
 

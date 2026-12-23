@@ -121,7 +121,7 @@ export function WarmupFlow({ lesson, onDone, onSkip }: Props) {
             onClick={onDone}
             className="btn-primary mt-4 flex min-h-[52px] w-full items-center justify-center rounded-2xl text-[16px] font-extrabold text-white"
           >
-            Теперь напиши код сама →
+            Теперь напиши код →
           </button>
         </div>
       )}

@@ -22,9 +22,10 @@ export function editorGuidingHint(
 ): { level: 1 | 2 | 3; text: string; analogous?: { title: string; code: string; note: string } } {
   const focus = failedMessages[0] ?? "проверка";
   if (failCount <= 1) {
+    const fix = typeof firstFix === "string" ? firstFix.trim() : "";
     return {
       level: 1,
-      text: `Пока не сходится: «${focus}». Подумай, какой кусочек страницы или программы эта проверка смотрит.`,
+      text: fix || `Пока не сходится: «${focus}». Посмотри в задании, что именно нужно сделать.`,
     };
   }
   if (failCount === 2) {
@@ -37,7 +38,7 @@ export function editorGuidingHint(
   }
   return {
     level: 3,
-    text: "Разбери похожий случай с другими словами — и допиши свой код сама.",
+    text: "Разбери похожий случай с другими словами — и допиши свой код.",
     analogous: {
       title: "Похожий случай",
       code: analogousSnippet(focus),

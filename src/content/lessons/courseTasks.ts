@@ -101,8 +101,9 @@ const z1: TaskSpec[] = [
     ),
     checks: [
       { kind: "count", selector: ".card", min: 2, max: 2, message: "Два блока с классом card", fix: "Добавь обоим <div> атрибут class=\"card\"." },
-      { kind: "styleNot", selector: ".card", property: "padding-top", values: ["0px"], message: "У карточек есть отступ внутри", fix: "В правило .card добавь padding: 16px;" },
-      { kind: "styleNot", selector: ".card", property: "border-top-left-radius", values: ["0px"], message: "У карточек скруглены углы", fix: "В правило .card добавь border-radius: 12px;" },
+      { kind: "styleIs", selector: ".card", property: "padding-top", values: ["16px"], message: "У карточек отступ внутри 16px", fix: "В правило .card добавь padding: 16px;" },
+      { kind: "styleIs", selector: ".card", property: "border-top-left-radius", values: ["12px"], message: "У карточек скруглены углы 12px", fix: "В правило .card добавь border-radius: 12px;" },
+      { kind: "styleIs", selector: ".card", property: "background-color", values: ["rgb(255, 255, 255)"], message: "У карточек белый фон", fix: "В правило .card добавь background-color: white;" },
       ok,
     ],
     hints: ["Класс пишут в открывающем теге: <div class=\"card\">.", ".card { background-color: white; padding: 16px; border-radius: 12px; }"],
@@ -237,7 +238,7 @@ const z2: TaskSpec[] = [
     ),
     focusFile: "css",
     checks: [
-      { kind: "styleNot", selector: ".box", property: "max-width", values: ["none"], message: "Ширина блока ограничена", fix: "В .box: max-width: 400px;" },
+      { kind: "styleIs", selector: ".box", property: "max-width", values: ["400px"], message: "Ширина блока не больше 400px", fix: "В .box: max-width: 400px;" },
       { kind: "source", file: "css", pattern: "margin(-left|-right)?\\s*:[^;]*\\bauto\\b", message: "Блок по центру (margin: 0 auto)", fix: "В .box: margin: 0 auto;" },
       { kind: "styleIs", selector: ".box", property: "text-align", values: ["center"], message: "Текст по центру", fix: "В .box: text-align: center;" },
     ],
@@ -256,8 +257,8 @@ const z2: TaskSpec[] = [
     ),
     focusFile: "css",
     checks: [
-      { kind: "styleNot", selector: ".card", property: "padding-top", values: ["0px"], message: "Отступ внутри карточек", fix: "В .card: padding: 12px;" },
-      { kind: "styleNot", selector: ".card", property: "margin-bottom", values: ["0px"], message: "Отступ между карточками", fix: "В .card: margin-bottom: 16px;" },
+      { kind: "styleIs", selector: ".card", property: "padding-top", values: ["12px"], message: "Отступ внутри карточек 12px", fix: "В .card: padding: 12px;" },
+      { kind: "styleIs", selector: ".card", property: "margin-bottom", values: ["16px"], message: "Отступ между карточками 16px", fix: "В .card: margin-bottom: 16px;" },
       { kind: "stacked", selector: ".card", direction: "vertical", message: "Карточки стоят друг под другом", fix: "Не ставь карточки в ряд — оставь их столбиком." },
     ],
     hints: ["padding — внутри, margin — снаружи.", ".card { padding: 12px; margin-bottom: 16px; }"],

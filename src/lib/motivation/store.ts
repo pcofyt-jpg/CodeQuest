@@ -13,7 +13,8 @@ import { isReviewId, isWarmupProgressId, lessonReviewId, warmupStepId } from "./
  *   reviewQueue     — только id `lesson:slug` / `warmup:slug:index`
  *
  * Запрещено: имя, ответы, код, счётчики ошибок, свободный ввод, PII.
- * Эти поля нельзя класть в URL, postMessage наружу, экспорт и запрос наставника.
+ * Эти поля нельзя класть в URL, postMessage наружу и запрос наставника.
+ * В файл резервной копии попадают только XP, серия дней и дата последней активности.
  * Чтение и запись всегда в try/catch: приватный режим iOS не должен ронять урок.
  */
 
@@ -229,6 +230,20 @@ export const motivationStore = {
     } catch {
       return false;
     }
+  },
+
+  /**
+   * Перенос XP и серии дней из файла копии.
+   * Разминки и очередь повтора на устройстве не трогаем.
+   */
+  applyBackupMotivation(next: { xp?: number; streakCount?: number; lastActiveDate?: string }) {
+    const cur = read();
+    write({
+      ...cur,
+      xp: next.xp === undefined ? cur.xp : asNonNegInt(next.xp, 1_000_000),
+      streakCount: next.streakCount === undefined ? cur.streakCount : asNonNegInt(next.streakCount, 10_000),
+      lastActiveDate: next.lastActiveDate === undefined ? cur.lastActiveDate : asDate(next.lastActiveDate),
+    });
   },
 
   resetAll() {

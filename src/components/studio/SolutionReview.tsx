@@ -46,7 +46,7 @@ export function SolutionReview({
       ) : (
         <div className="mt-2 flex min-w-0 flex-col gap-3">
           <p className="text-sm leading-relaxed">
-            Строки со знаком <b>+</b> — те, которых нет в твоём коде. Не копируй: перепиши их сам и подумай, что делает
+            Строки со знаком <b>+</b> — те, которых нет в твоём коде. Не копируй: перепиши их вручную и подумай, что делает
             каждая. Так решение запомнится.
           </p>
           {review.phrase && <p className="text-sm leading-relaxed">{review.phrase}</p>}

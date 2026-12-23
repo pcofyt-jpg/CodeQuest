@@ -470,12 +470,35 @@ function Workspace({ lesson, index, completedSlugs, starter, checkpoint, initial
               ×
             </button>
           </div>
-          <p className="mt-2 text-[16px]">Можно идти дальше или вернуться к карте раздела.</p>
+          <p className="mt-2 text-[16px]">
+            {lesson.quiz.length > 0 && !quizScore
+              ? "Сначала можно проверить себя, потом идти дальше или вернуться к карте раздела."
+              : "Можно идти дальше или вернуться к карте раздела."}
+          </p>
           <div className="mt-4 flex flex-col gap-2">
+            {lesson.quiz.length > 0 && !quizScore && (
+              <button
+                type="button"
+                onClick={() => {
+                  setCompleteDismissed(true);
+                  setMobileView("lesson");
+                  window.setTimeout(() => {
+                    document.getElementById("lesson-quiz")?.scrollIntoView({ behavior: "smooth", block: "start" });
+                  }, 50);
+                }}
+                className="btn-primary pointer-events-auto flex min-h-[52px] items-center justify-center rounded-2xl text-[16px] font-extrabold text-white"
+              >
+                Проверь себя
+              </button>
+            )}
             {lessons[index + 1] && (
               <Link
                 href={`/learn/${lessons[index + 1]!.slug}`}
-                className="btn-primary pointer-events-auto flex min-h-[52px] items-center justify-center rounded-2xl text-[16px] font-extrabold text-white"
+                className={`${
+                  lesson.quiz.length > 0 && !quizScore
+                    ? "border border-line bg-surface font-bold"
+                    : "btn-primary font-extrabold text-white"
+                } pointer-events-auto flex min-h-[52px] items-center justify-center rounded-2xl text-[16px]`}
               >
                 Следующий урок
               </Link>

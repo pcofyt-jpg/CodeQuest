@@ -56,7 +56,7 @@ export function ControlPage() {
         </p>
         {isPassed(best) && (
           <p className="mt-2 rounded-xl border border-mint px-3 py-2 text-[15px]">
-            Ты уже прошёл контрольную: {best!.correct} из {best!.total}. Можно пройти ещё раз для тренировки.
+            Контрольная уже пройдена: {best!.correct} из {best!.total}. Можно пройти ещё раз для тренировки.
           </p>
         )}
       </header>

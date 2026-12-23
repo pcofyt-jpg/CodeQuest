@@ -9,12 +9,29 @@ describe("резервная копия", () => {
   it("сохраняет и восстанавливает прогресс и проекты", () => {
     const progress = { ...EMPTY_PROGRESS, completed: ["zagolovok"], quiz: { zagolovok: { correct: 2, total: 2 } } };
     const projects = [{ id: "a1", name: "Игра", files, createdAt: 1, updatedAt: 2 }];
-    const parsed = parseBackup(makeBackup(progress, projects));
+    const parsed = parseBackup(makeBackup(progress, projects, { xp: 40, streakCount: 3, lastActiveDate: "2026-12-20" }));
     expect(parsed.ok).toBe(true);
     if (parsed.ok) {
       expect(parsed.progress.completed).toEqual(["zagolovok"]);
       expect(parsed.projects).toHaveLength(1);
       expect(parsed.projects[0]!.files.html).toBe(files.html);
+      expect(parsed.motivation).toEqual({ xp: 40, streakCount: 3, lastActiveDate: "2026-12-20" });
+    }
+  });
+
+  it("читает старый файл версии 1 без XP и серии дней", () => {
+    const parsed = parseBackup(
+      JSON.stringify({
+        kind: "codequest-backup",
+        version: 1,
+        progress: { version: 2, completed: ["zagolovok"], drafts: {}, results: {}, quiz: {} },
+        projects: [],
+      }),
+    );
+    expect(parsed.ok).toBe(true);
+    if (parsed.ok) {
+      expect(parsed.progress.completed).toEqual(["zagolovok"]);
+      expect(parsed.motivation).toBeNull();
     }
   });
 

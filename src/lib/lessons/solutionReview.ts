@@ -43,7 +43,7 @@ export const VARIANT_PHRASE =
 export const UNCHANGED_FILES_PREFIX = "Эти файлы не менялись: ";
 
 export const PLUS_HINT =
-  "Строки со знаком + — те, которых нет в твоём коде. Не копируй: перепиши их сам и подумай, что делает каждая. Так решение запомнится.";
+  "Строки со знаком + — те, которых нет в твоём коде. Не копируй: перепиши их вручную и подумай, что делает каждая. Так решение запомнится.";
 
 export function isProjectReviewLesson(slug: string): boolean {
   return (PROJECT_REVIEW_SLUGS as readonly string[]).includes(slug);

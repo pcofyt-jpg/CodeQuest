@@ -37,7 +37,7 @@ export function QuizBlock({ questions, previous, onFinish }: Props) {
   const score = firstTry.filter(Boolean).length;
 
   return (
-    <section aria-labelledby="quiz-title" className="rounded-2xl border border-line bg-paper px-5 py-4">
+    <section id="lesson-quiz" aria-labelledby="quiz-title" className="rounded-2xl border border-line bg-paper px-5 py-4">
       <h2 id="quiz-title" className="text-lg font-bold text-ink">
         Проверь себя
       </h2>
