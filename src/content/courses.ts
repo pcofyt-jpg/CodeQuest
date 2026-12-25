@@ -256,4 +256,79 @@ export const courses: Course[] = [
       "придумывать игры и истории"
     ]
   },
+  {
+    id: "python-2",
+    number: 16,
+    standalone: true,
+    title: "Python: списки, циклы и словари",
+    description: "Списки, словари, случайные числа и циклы. В конце — чат-бот и приключение.",
+    planet: "#9775fa",
+    status: "ready",
+    requires: "python",
+    skills: [
+      "хранить данные в списках и словарях",
+      "перебирать их циклом",
+      "принимать сложные решения",
+      "управлять циклом через break",
+      "делать чат-бота и приключение",
+    ],
+  },
 ];
+
+export type BigCourseId = "web" | "python";
+
+export type BigCourse = {
+  id: BigCourseId;
+  title: string;
+  shortTitle: string;
+  description: string;
+  artId: string;
+  tone: { bg: string; border: string };
+  chapterIds: string[];
+};
+
+/** Два больших сквозных курса: от первого урока до финала по порядку. */
+export const BIG_COURSES: BigCourse[] = [
+  {
+    id: "web",
+    title: "Сайты и игры (HTML/CSS/JS)",
+    shortTitle: "Сайты и игры",
+    description: "От первого тега до многостраничных сайтов, мини-игр и игр в движении.",
+    artId: "pervyj-sajt",
+    tone: { bg: "#e7f5ec", border: "#c9e6d2" },
+    chapterIds: [
+      "start",
+      "pervyj-sajt",
+      "struktura",
+      "zadachnik-1",
+      "nastoyashchij-sajt",
+      "zadachnik-2",
+      "obrazec",
+      "igry",
+      "pro-verstka",
+      "js-spiski",
+      "stranicy",
+      "igry-dvizhenie",
+    ],
+  },
+  {
+    id: "python",
+    title: "Python",
+    shortTitle: "Python",
+    description: "От первых команд и робота до списков, словарей, чат-бота и расследований кибердетектива.",
+    artId: "python",
+    tone: { bg: "#efe6fa", border: "#d9c8f0" },
+    chapterIds: ["python", "python-2", "kiber"],
+  },
+];
+
+export function bigCourseOfChapter(chapterId: string): BigCourse {
+  return BIG_COURSES.find((b) => b.chapterIds.includes(chapterId)) ?? BIG_COURSES[0]!;
+}
+
+export function bigCourseChapters(bigId: BigCourseId): Course[] {
+  const big = BIG_COURSES.find((b) => b.id === bigId) ?? BIG_COURSES[0]!;
+  return big.chapterIds
+    .map((id) => courses.find((c) => c.id === id))
+    .filter((c): c is Course => Boolean(c && c.status === "ready"));
+}

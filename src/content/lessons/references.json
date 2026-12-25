@@ -658,5 +658,65 @@
     "html": "<h1>Кью и пропавшая звезда</h1>\n<img id=\"picture\" src=\"kartinki/dom.svg\" alt=\"Дом у леса\">\n<p id=\"text\">Кью вышел из дома: с неба пропала звезда. Куда пойти?</p>\n<button id=\"a\">Построить ракету</button>\n<button id=\"b\">Спросить кота</button>\n<button id=\"again\">Сначала</button>\n",
     "css": "body {\n  font-family: Verdana, sans-serif;\n  padding: 24px;\n  line-height: 1.5;\n}\n\nbutton {\n  font-size: 18px;\n  padding: 10px 18px;\n  border: none;\n  border-radius: 12px;\n  background-color: #ffb84d;\n}\n\ninput {\n  font-size: 18px;\n  padding: 8px;\n}\n\nimg {\n  width: 140px;\n}\n",
     "js": "const picture = document.querySelector(\"#picture\");\nconst text = document.querySelector(\"#text\");\n\nconst scenes = {\n  start: { text: \"Кью вышел из дома: с неба пропала звезда. Куда пойти?\", src: \"kartinki/dom.svg\", alt: \"Дом у леса\" },\n  endA: { text: \"Кью взлетел и нашёл звезду за облаком!\", src: \"kartinki/raketa.svg\", alt: \"Ракета в небе\" },\n  endB: { text: \"Кот играл со звездой, как с мячиком. Теперь они друзья.\", src: \"kartinki/kot.svg\", alt: \"Довольный кот\" },\n};\n\nfunction show(name) {\n  const scene = scenes[name];\n  text.textContent = scene.text;\n  picture.setAttribute(\"src\", scene.src);\n  picture.setAttribute(\"alt\", scene.alt);\n}\n\ndocument.querySelector(\"#a\").addEventListener(\"click\", function () {\n  show(\"endA\");\n});\ndocument.querySelector(\"#b\").addEventListener(\"click\", function () {\n  show(\"endB\");\n});\ndocument.querySelector(\"#again\").addEventListener(\"click\", function () {\n  show(\"start\");\n});\n"
+  },
+  "py-sluchaj": {
+    "html": "",
+    "css": "",
+    "js": "",
+    "py": "import random\n\nsecret = random.randint(1, 10)\nguess = int(input(\"Твоя догадка: \"))\nwhile guess != secret:\n    print(\"Не угадал\")\n    guess = int(input(\"Ещё раз: \"))\nprint(\"Угадал!\")\n"
+  },
+  "py-spisok": {
+    "html": "",
+    "css": "",
+    "js": "",
+    "py": "shopping = [\"хлеб\", \"молоко\", \"яблоки\"]\nprint(\"Первое:\", shopping[0])\nprint(\"Всего:\", len(shopping))\n"
+  },
+  "py-append": {
+    "html": "",
+    "css": "",
+    "js": "",
+    "py": "bag = []\nfor i in range(3):\n    thing = input(\"Что положить? \")\n    bag.append(thing)\nif \"камень\" in bag:\n    bag.remove(\"камень\")\nprint(\"В рюкзаке:\", bag)\n"
+  },
+  "py-perebor": {
+    "html": "",
+    "css": "",
+    "js": "",
+    "py": "menu = [\"суп\", \"блины\", \"компот\"]\nprint(\"Меню:\")\nfor dish in menu:\n    print(\"-\", dish)\nprint(\"Приятного аппетита!\")\n"
+  },
+  "py-elif": {
+    "html": "",
+    "css": "",
+    "js": "",
+    "py": "t = int(input(\"Сколько градусов? \"))\nrain = input(\"Идёт дождь? \")\nif t < 0:\n    print(\"Надень шубу\")\nelif t < 15:\n    print(\"Надень куртку\")\n    if rain == \"да\":\n        print(\"Возьми зонт\")\nelse:\n    print(\"Хватит футболки\")\n"
+  },
+  "py-cikl-v-cikle": {
+    "html": "",
+    "css": "",
+    "js": "",
+    "py": "for row in range(3):\n    line = \"\"\n    for col in range(5):\n        line = line + \"*\"\n    print(line)\n\nfor a in range(1, 4):\n    for b in range(1, 4):\n        print(a, \"x\", b, \"=\", a * b)\n"
+  },
+  "py-break": {
+    "html": "",
+    "css": "",
+    "js": "",
+    "py": "while True:\n    word = input(\"Скажи: \")\n    if word == \"стоп\":\n        break\n    print(\"Эхо:\", word)\nprint(\"Пока!\")\n"
+  },
+  "py-slovar": {
+    "html": "",
+    "css": "",
+    "js": "",
+    "py": "words = {\"cat\": \"кот\", \"dog\": \"собака\", \"fox\": \"лиса\"}\n\nword = input(\"Слово по-английски: \")\nif word in words:\n    print(\"Перевод:\", words[word])\nelse:\n    print(\"Такого слова не знаю\")\n"
+  },
+  "py-chat-bot": {
+    "html": "",
+    "css": "",
+    "js": "",
+    "py": "answers = {\n    \"привет\": \"Привет! Я бот Кью\",\n    \"как дела\": \"Отлично, батарейка полная\",\n    \"что ты любишь\": \"Кристаллы и порядок\",\n    \"расскажи шутку\": \"Почему робот не спит? У него будильник внутри\",\n}\nwhile True:\n    q = input(\"Ты: \").lower()\n    if q == \"пока\":\n        break\n    if q in answers:\n        print(\"Бот:\", answers[q])\n    else:\n        print(\"Бот: Я ещё не умею отвечать на это\")\nprint(\"Бот: До встречи!\")\n"
+  },
+  "py-priklyuchenie": {
+    "html": "",
+    "css": "",
+    "js": "",
+    "py": "print(\"Ты в комнате. Команды: искать, открыть\")\nbag = []\nwhile True:\n    cmd = input(\"Что делать? \")\n    if cmd == \"искать\":\n        bag.append(\"ключ\")\n        print(\"Ты нашёл ключ\")\n    elif cmd == \"открыть\":\n        if \"ключ\" in bag:\n            print(\"Дверь открыта! Победа!\")\n            break\n        print(\"Дверь заперта\")\n    else:\n        print(\"Не понимаю\")\n"
   }
 }

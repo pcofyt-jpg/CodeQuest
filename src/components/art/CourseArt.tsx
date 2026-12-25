@@ -9,6 +9,8 @@ const ART_FILE: Record<string, string> = {
   "zadachnik-2": "zadachnik-2.webp",
   obrazec: "obrazec.webp",
   python: "python.webp",
+  "python-2": "python.webp",
+  web: "pervyj-sajt.webp",
   kiber: "kiber.webp",
   igry: "igry.webp",
   "pro-verstka": "pro-verstka.webp",
