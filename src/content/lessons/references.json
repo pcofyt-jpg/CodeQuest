@@ -568,5 +568,55 @@
     "html": "<h1>Книга желаний</h1>\n<input id=\"item\" placeholder=\"Моё желание\">\n<button id=\"add\">Записать</button>\n<ul id=\"list\"></ul>\n",
     "css": "body {\n  font-family: Verdana, sans-serif;\n  padding: 24px;\n  line-height: 1.5;\n}\n\nbutton {\n  font-size: 18px;\n  padding: 10px 18px;\n  border: none;\n  border-radius: 12px;\n  background-color: #ffb84d;\n}\n\ninput {\n  font-size: 18px;\n  padding: 8px;\n}\n\n.done {\n  color: #2b7a3d;\n  text-decoration: line-through;\n}\n",
     "js": "const item = document.querySelector(\"#item\");\nconst list = document.querySelector(\"#list\");\n\ndocument.querySelector(\"#add\").addEventListener(\"click\", function () {\n  const text = item.value.trim();\n  if (text === \"\") {\n    return;\n  }\n  const li = document.createElement(\"li\");\n  li.textContent = text;\n  li.addEventListener(\"click\", function () {\n    li.classList.toggle(\"done\");\n  });\n  list.append(li);\n  item.value = \"\";\n});\n"
+  },
+  "vazhnye-slova": {
+    "html": "<h1>Как ухаживать за кактусом</h1>\n<p>Поливай кактус <strong>редко</strong>: раз в две недели.</p>\n<p>Кактус <em>очень</em> любит солнце.</p>\n",
+    "css": "p {\n  font-size: 18px;\n  line-height: 1.8;\n}\n",
+    "js": ""
+  },
+  "vneshnie-ssylki": {
+    "html": "<h1>Мой космос</h1>\n<p><a href=\"https://ru.wikipedia.org/wiki/Луна\">Луна в Википедии</a></p>\n<p>\n  <a href=\"https://ru.wikipedia.org/wiki/Ракета\">\n    <img src=\"kartinki/raketa.svg\" alt=\"Статья о ракетах\">\n  </a>\n</p>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  line-height: 1.6;\n  max-width: 640px;\n  margin: 0 auto;\n  padding: 16px;\n}\n\nimg {\n  width: 120px;\n}\n",
+    "js": ""
+  },
+  "vtoraya-stranica": {
+    "html": "<header>\n  <nav>\n    <a href=\"index.html\">Главная</a>\n    <a href=\"obo-mne.html\">Обо мне</a>\n  </nav>\n</header>\n<main>\n  <h1>Мой сайт</h1>\n  <p>Добро пожаловать!</p>\n</main>\n\n<!-- страница: obo-mne.html -->\n<header>\n  <nav>\n    <a href=\"index.html\">Главная</a>\n    <a href=\"obo-mne.html\">Обо мне</a>\n  </nav>\n</header>\n<main>\n  <h1>Обо мне</h1>\n  <p>Я люблю космос и рисую ракеты.</p>\n</main>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  line-height: 1.6;\n  max-width: 640px;\n  margin: 0 auto;\n  padding: 16px;\n}\n",
+    "js": ""
+  },
+  "imya-vkladki": {
+    "html": "<title>Кухня Кью: простые рецепты</title>\n<!-- меню сайта -->\n<nav>\n  <a href=\"#recepty\">Рецепты</a>\n</nav>\n<h1>Кухня Кью</h1>\n<h2 id=\"recepty\">Рецепты</h2>\n<p>Бутерброд с сыром за две минуты.</p>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  line-height: 1.6;\n  max-width: 640px;\n  margin: 0 auto;\n  padding: 16px;\n}\n",
+    "js": ""
+  },
+  "fon": {
+    "html": "<div class=\"hero\">\n  <h1>Ночное небо</h1>\n  <p>Сайт о звёздах</p>\n</div>\n<div class=\"stars\"></div>\n",
+    "css": ".hero {\n  padding: 60px 20px;\n  text-align: center;\n  background-color: #1b2440;\n  background-image: linear-gradient(#1b2440, #5b3fa0);\n  color: white;\n}\n\n.stars {\n  height: 120px;\n  background-image: url(\"kartinki/zvezda.svg\");\n  background-size: 60px;\n}\n",
+    "js": ""
+  },
+  "zvuk-na-stranice": {
+    "html": "<h1>Шум дождя</h1>\n<audio controls src=\"zvuki/dozhd.wav\"></audio>\n<p>Так дождь стучит по крыше робота Кью.</p>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  line-height: 1.6;\n  max-width: 640px;\n  margin: 0 auto;\n  padding: 16px;\n}\n",
+    "js": ""
+  },
+  "chetnye-i-fokus": {
+    "html": "<h1>Кружки</h1>\n<ul>\n  <li>Рисование</li>\n  <li>Шахматы</li>\n  <li>Плавание</li>\n  <li>Роботы</li>\n</ul>\n<label for=\"name\">Твоё имя</label>\n<input id=\"name\">\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  line-height: 1.6;\n  max-width: 640px;\n  margin: 0 auto;\n  padding: 16px;\n}\n\nli {\n  padding: 8px;\n}\n\nli:nth-child(even) {\n  background-color: #e7f5ec;\n}\n\ninput:focus {\n  outline: 3px solid #7666ca;\n}\n",
+    "js": ""
+  },
+  "anketa": {
+    "html": "<h1>Анкета друга</h1>\n<label for=\"animal\">Любимый зверь</label>\n<select id=\"animal\">\n  <option>Кот</option>\n  <option>Собака</option>\n  <option>Лиса</option>\n</select>\n\n<p>Любимое время года</p>\n<input type=\"radio\" name=\"season\" id=\"winter\">\n<label for=\"winter\">Зима</label>\n<input type=\"radio\" name=\"season\" id=\"summer\">\n<label for=\"summer\">Лето</label>\n\n<p>Что ты любишь?</p>\n<input type=\"checkbox\" id=\"draw\">\n<label for=\"draw\">Рисовать</label>\n<input type=\"checkbox\" id=\"games\">\n<label for=\"games\">Играть</label>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  line-height: 1.6;\n  max-width: 640px;\n  margin: 0 auto;\n  padding: 16px;\n}\n",
+    "js": ""
+  },
+  "spor-pravil": {
+    "html": "<h1 id=\"title\">Объявление</h1>\n<p class=\"note\">Кружок по средам.</p>\n<p class=\"note hot\">Завтра занятия нет!</p>\n",
+    "css": "h1 {\n  color: navy;\n}\n\n.note {\n  color: black;\n}\n\n.hot {\n  color: firebrick;\n}\n",
+    "js": ""
+  },
+  "tri-stranicy": {
+    "html": "<header>\n  <nav>\n    <a href=\"index.html\">Главная</a>\n    <a href=\"galereya.html\">Галерея</a>\n    <a href=\"kontakty.html\">Контакты</a>\n  </nav>\n</header>\n<main>\n  <h1>Клуб ракет</h1>\n  <p>Мы рисуем <strong>ракеты</strong> каждую субботу.</p>\n</main>\n\n<!-- страница: galereya.html -->\n<header>\n  <nav>\n    <a href=\"index.html\">Главная</a>\n    <a href=\"galereya.html\">Галерея</a>\n    <a href=\"kontakty.html\">Контакты</a>\n  </nav>\n</header>\n<main>\n  <h1>Галерея</h1>\n  <img src=\"kartinki/raketa.svg\" alt=\"Ракета на старте\">\n  <img src=\"kartinki/zvezda.svg\" alt=\"Жёлтая звезда\">\n</main>\n\n<!-- страница: kontakty.html -->\n<header>\n  <nav>\n    <a href=\"index.html\">Главная</a>\n    <a href=\"galereya.html\">Галерея</a>\n    <a href=\"kontakty.html\">Контакты</a>\n  </nav>\n</header>\n<main>\n  <h1>Контакты</h1>\n  <p>Капитан клуба — робот Кью.</p>\n</main>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  line-height: 1.6;\n  max-width: 640px;\n  margin: 0 auto;\n  padding: 16px;\n}\n\nimg {\n  width: 140px;\n}\n",
+    "js": ""
   }
 }

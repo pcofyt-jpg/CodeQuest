@@ -1073,6 +1073,208 @@ export const glossary: GlossaryTerm[] = [
     ],
     "introducedIn": "igra-na-pamyat"
   },
+  {
+    "id": "html-strong",
+    "term": "<strong>",
+    "group": "html",
+    "introducedIn": "vazhnye-slova",
+    "what": "Выделяет главное слово или мысль в тексте. Браузер делает его жирным, а программа для чтения экрана произносит с особым весом.",
+    "example": "<p>Поливай кактус <strong>редко</strong>.</p>",
+    "aliases": [
+      "strong",
+      "<strong>",
+      "</strong>"
+    ]
+  },
+  {
+    "id": "html-em",
+    "term": "<em>",
+    "group": "html",
+    "introducedIn": "vazhnye-slova",
+    "what": "Ставит смысловое ударение на слово, как будто ты выделяешь его голосом. Браузер наклоняет такое слово курсивом.",
+    "example": "<p>Кактус <em>очень</em> любит солнце.</p>",
+    "aliases": [
+      "em",
+      "<em>",
+      "</em>"
+    ]
+  },
+  {
+    "id": "css-line-height",
+    "term": "line-height",
+    "group": "css",
+    "introducedIn": "vazhnye-slova",
+    "what": "Задаёт высоту строки, то есть сколько воздуха между строками текста. Значение 1.6 или 1.8 делает абзац удобным для чтения.",
+    "example": "p {\n  line-height: 1.8;\n}",
+    "aliases": [
+      "line-height",
+      "высота строки",
+      "межстрочный интервал"
+    ]
+  },
+  {
+    "id": "html-external-link",
+    "term": "Ссылка на другой сайт",
+    "group": "html",
+    "introducedIn": "vneshnie-ssylki",
+    "what": "Тег <a> с полным адресом чужого сайта, который начинается с https://. Внутри ссылки может лежать текст или картинка <img>.",
+    "example": "<a href=\"https://ru.wikipedia.org/wiki/Луна\">Луна в Википедии</a>",
+    "aliases": [
+      "https://",
+      "внешняя ссылка",
+      "ссылка на другой сайт"
+    ]
+  },
+  {
+    "id": "html-pages",
+    "term": "Несколько страниц",
+    "group": "html",
+    "introducedIn": "vtoraya-stranica",
+    "what": "Каждая страница сайта хранится как отдельный HTML-файл: главная называется index.html, а остальные получают свои имена, например obo-mne.html. В студии страницы разделяют комментарием <!-- страница: имя.html -->.",
+    "example": "<a href=\"obo-mne.html\">Обо мне</a>\n<!-- страница: obo-mne.html -->",
+    "aliases": [
+      "index.html",
+      "страница:",
+      "многостраничный сайт",
+      "вторая страница"
+    ]
+  },
+  {
+    "id": "html-title",
+    "term": "<title>",
+    "group": "html",
+    "introducedIn": "imya-vkladki",
+    "what": "Задаёт название страницы, которое видно на вкладке браузера и в результатах поиска. Внутри самой страницы этот текст не показывается.",
+    "example": "<title>Кухня Кью: любимые рецепты</title>",
+    "aliases": [
+      "title",
+      "<title>",
+      "</title>"
+    ]
+  },
+  {
+    "id": "html-comment-own",
+    "term": "Заметка в коде",
+    "group": "html",
+    "introducedIn": "imya-vkladki",
+    "what": "Комментарий <!-- … --> для людей, которые читают код. Браузер пропускает его и не показывает на странице, зато тебе удобнее находить нужные блоки.",
+    "example": "<!-- меню сайта -->\n<nav>...</nav>",
+    "aliases": [
+      "<!--",
+      "-->",
+      "комментарий html",
+      "заметка в коде"
+    ]
+  },
+  {
+    "id": "css-gradient",
+    "term": "linear-gradient",
+    "group": "css",
+    "introducedIn": "fon",
+    "what": "Функция CSS, которая плавно переливает один цвет фона в другой сверху вниз или под углом. Пишется в свойстве background-image.",
+    "example": ".hero {\n  background-image: linear-gradient(#1b2440, #5b3fa0);\n}",
+    "aliases": [
+      "linear-gradient",
+      "gradient",
+      "градиент"
+    ]
+  },
+  {
+    "id": "css-background-image",
+    "term": "background-image",
+    "group": "css",
+    "introducedIn": "fon",
+    "what": "Ставит на фон блока картинку через url(\"...\") или цветной градиент. Размер фоновой картинки настраивают свойством background-size.",
+    "example": ".stars {\n  background-image: url(\"kartinki/zvezda.svg\");\n  background-size: 60px;\n}",
+    "aliases": [
+      "background-image",
+      "background-size",
+      "фоновая картинка"
+    ]
+  },
+  {
+    "id": "html-audio",
+    "term": "<audio>",
+    "group": "html",
+    "introducedIn": "zvuk-na-stranice",
+    "what": "Добавляет на страницу звуковой плеер. Атрибут src указывает адрес звука, а слово controls включает кнопки запуска и громкости.",
+    "example": "<audio controls src=\"zvuki/dozhd.wav\"></audio>",
+    "aliases": [
+      "audio",
+      "<audio>",
+      "controls",
+      "zvuki/"
+    ]
+  },
+  {
+    "id": "css-nth-child",
+    "term": ":nth-child(even)",
+    "group": "css",
+    "introducedIn": "chetnye-i-fokus",
+    "what": "Псевдокласс CSS, который выбирает элементы по их номеру в списке: even — все чётные (2-й, 4-й, 6-й), odd — нечётные.",
+    "example": "li:nth-child(even) {\n  background-color: #e7f5ec;\n}",
+    "aliases": [
+      "nth-child",
+      ":nth-child",
+      ":nth-child(even)",
+      "even"
+    ]
+  },
+  {
+    "id": "css-focus",
+    "term": ":focus",
+    "group": "css",
+    "introducedIn": "chetnye-i-fokus",
+    "what": "Состояние элемента, на который сейчас нажали или перешли клавишей Tab. Подсветка через outline помогает сразу видеть активное поле ввода.",
+    "example": "input:focus {\n  outline: 3px solid #7666ca;\n}",
+    "aliases": [
+      ":focus",
+      "focus",
+      "outline"
+    ]
+  },
+  {
+    "id": "html-select",
+    "term": "<select> и <option>",
+    "group": "html",
+    "introducedIn": "anketa",
+    "what": "Создают выпадающий список для анкеты. Тег <select> — сам список, а каждый вариант ответа внутри него пишут в отдельном теге <option>.",
+    "example": "<select id=\"animal\">\n  <option>Кот</option>\n  <option>Лиса</option>\n</select>",
+    "aliases": [
+      "select",
+      "<select>",
+      "option",
+      "<option>"
+    ]
+  },
+  {
+    "id": "html-radio-checkbox",
+    "term": "radio и checkbox",
+    "group": "html",
+    "introducedIn": "anketa",
+    "what": "Два вида кнопок выбора в анкете: radio даёт выбрать только один вариант в группе с одинаковым name, а checkbox позволяет отметить сколько угодно галочек.",
+    "example": "<input type=\"radio\" name=\"season\" id=\"winter\">\n<input type=\"checkbox\" id=\"draw\">",
+    "aliases": [
+      "radio",
+      "checkbox",
+      "type=\"radio\"",
+      "type=\"checkbox\""
+    ]
+  },
+  {
+    "id": "css-specificity",
+    "term": "Какое правило сильнее",
+    "group": "css",
+    "introducedIn": "spor-pravil",
+    "what": "Когда два правила CSS спорят за один элемент, побеждает более точный селектор: #id сильнее .class, а .class сильнее имени тега. При равной силе побеждает правило, которое написано ниже.",
+    "example": ".note { color: black; }\n.hot { color: firebrick; }",
+    "aliases": [
+      "специфичность",
+      "спор правил",
+      "сильнее",
+      "каскад"
+    ]
+  },
 ];
 
 const aliasMap = new Map<string, string[]>();
