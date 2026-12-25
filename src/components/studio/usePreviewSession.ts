@@ -17,15 +17,24 @@ const MAX_CONSOLE_ENTRIES = 200;
  * сообщения из песочницы в записи консоли с понятными объяснениями.
  */
 export function usePreviewSession(files: ProjectFiles) {
-  const [preview, setPreview] = useState(() => ({ files, token: crypto.randomUUID() }));
+  const [preview, setPreview] = useState<{ files: ProjectFiles; token: string; storage: Record<string, string> }>(() => ({
+    files,
+    token: crypto.randomUUID(),
+    storage: {},
+  }));
+  /** localStorage ребёнка: живёт, пока открыт урок или проект */
+  const storageRef = useRef<Record<string, string>>({});
   const [log, setLog] = useState<{ token: string; entries: ConsoleEntry[] }>({ token: "", entries: [] });
   const entryId = useRef(0);
 
-  const built = useMemo(() => buildPreviewDocument(preview.files, { token: preview.token }), [preview]);
+  const built = useMemo(() => buildPreviewDocument(preview.files, { token: preview.token, storage: preview.storage }), [preview]);
 
   useEffect(() => {
     if (files === preview.files) return;
-    const t = window.setTimeout(() => setPreview({ files, token: crypto.randomUUID() }), PREVIEW_DELAY_MS);
+    const t = window.setTimeout(
+      () => setPreview({ files, token: crypto.randomUUID(), storage: storageRef.current }),
+      PREVIEW_DELAY_MS,
+    );
     return () => window.clearTimeout(t);
   }, [files, preview.files]);
 
@@ -38,7 +47,9 @@ export function usePreviewSession(files: ProjectFiles) {
   }, []);
 
   const handleMessage = (msg: PreviewMessage) => {
-    if (msg.type === "console") {
+    if (msg.type === "storage") {
+      storageRef.current = msg.data;
+    } else if (msg.type === "console") {
       pushEntry(preview.token, { level: msg.level, text: msg.text });
     } else if (msg.type === "error") {
       pushEntry(preview.token, {
@@ -91,7 +102,10 @@ export function usePreviewSession(files: ProjectFiles) {
   }, [log, preview.token, preview.files.js, built.syntaxError, structure]);
 
   /** Перезапуск: с текущим кодом или сразу с новым (сброс, контрольная точка). */
-  const restart = useCallback((next: ProjectFiles) => setPreview({ files: next, token: crypto.randomUUID() }), []);
+  const restart = useCallback(
+    (next: ProjectFiles) => setPreview({ files: next, token: crypto.randomUUID(), storage: storageRef.current }),
+    [],
+  );
 
   return { token: preview.token, built, entries, handleMessage, onNavigationBlocked, restart };
 }

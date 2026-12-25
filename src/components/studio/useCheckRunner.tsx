@@ -29,9 +29,9 @@ export function useCheckRunner() {
   const frameRef = useRef<HTMLIFrameElement>(null);
   const errorsRef = useRef(0);
 
-  const start = useCallback((files: ProjectFiles, checks: Check[], width = 800) => {
+  const start = useCallback((files: ProjectFiles, checks: Check[], width = 800, storage?: Record<string, string>) => {
     const token = crypto.randomUUID();
-    const built = buildPreviewDocument(files, { token, checks: checks.filter(isDomCheck) });
+    const built = buildPreviewDocument(files, { token, checks: checks.filter(isDomCheck), storage });
     if (built.syntaxError) {
       setOutcome({
         status: "failed",

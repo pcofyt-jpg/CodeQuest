@@ -7,6 +7,7 @@
  * Помощник находит их и объясняет: строка + причина, а не готовый код.
  */
 import type { ProjectFiles } from "@/content/lessons/types";
+import { splitPages } from "./pages";
 
 export type StructureHint = { file: "html" | "css"; line: number; message: string };
 
@@ -148,11 +149,26 @@ export function cssSelectors(raw: string): { classes: Named[]; ids: Named[] } {
 }
 
 export function analyzeStructure(files: ProjectFiles): StructureHint[] {
-  const { hints, classes: htmlClasses, ids: htmlIds } = analyzeHtml(files.html);
+  // Каждая страница сайта проверяется отдельно: у каждой свой <main> и свои id.
+  const hints: StructureHint[] = [];
+  const htmlClasses: Named[] = [];
+  const htmlIds: Named[] = [];
+  let from = 0;
+  for (const page of splitPages(files.html)) {
+    const at = files.html.indexOf(page.html, from);
+    const shift = files.html.slice(0, at).split("\n").length - 1;
+    from = at + page.html.length;
+    const one = analyzeHtml(page.html);
+    hints.push(...one.hints.map((h) => ({ ...h, line: h.line + shift })));
+    htmlClasses.push(...one.classes.map((c) => ({ ...c, line: c.line + shift })));
+    htmlIds.push(...one.ids.map((c) => ({ ...c, line: c.line + shift })));
+  }
   const css = cssSelectors(files.css);
   const hasClass = new Set(htmlClasses.map((c) => c.name));
   const hasId = new Set(htmlIds.map((c) => c.name));
   const seen = new Set<string>();
+  // Класс может появиться из кода: classList.add("dark"), className = "card".
+  for (const m of files.js.matchAll(/["'`]([^"'`\n]*)["'`]/g)) for (const n of m[1]!.split(/\s+/)) if (n) hasClass.add(n);
 
   for (const c of css.classes) {
     if (hasClass.has(c.name) || seen.has(`.${c.name}`)) continue;

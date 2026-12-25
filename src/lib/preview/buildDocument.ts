@@ -2,6 +2,8 @@ import type { Check, ProjectFiles } from "@/content/lessons/types";
 import { COLOR_FROM_VAR_DOM_SOURCE, COLOR_FROM_VAR_SOURCE } from "@/lib/checks/colorFromVar";
 import { INFINITE_LOOP_MARKER, loopRuntime, parseLoopError, protectLoops } from "./loopProtect";
 import { resolveLibraryImages } from "@/content/images";
+import { resolveLibrarySounds } from "@/content/sounds";
+import { splitPages, wrapPages } from "./pages";
 
 /**
  * Собирает HTML-документ, который загружается в изолированный iframe.
@@ -39,6 +41,8 @@ export type PreviewMessage =
   | { type: "console"; level: "log" | "info" | "warn" | "error" | "alert"; text: string }
   | { type: "error"; message: string; line: number; column: number }
   | { type: "checks"; results: boolean[] }
+  /** код ребёнка изменил localStorage: студия запоминает его до перезапуска */
+  | { type: "storage"; data: Record<string, string> }
   /** документ ребёнка полностью загрузился (а не чужая страница) */
   | { type: "loaded" };
 
@@ -62,14 +66,20 @@ function escapeClosingTag(text: string, tag: "style" | "script"): string {
   return text.replace(new RegExp(`</${tag}`, "gi"), `<\\/${tag}`);
 }
 
-function bridgeScript(config: { token: string; checks: DomCheck[] | null; marker: string }): string {
+function bridgeScript(config: {
+  token: string;
+  checks: DomCheck[] | null;
+  marker: string;
+  storage: Record<string, string>;
+  pages: string[];
+}): string {
   return `(function (cfg) {
   "use strict";
   ${COLOR_FROM_VAR_SOURCE}
   ${COLOR_FROM_VAR_DOM_SOURCE}
   var LAYOUT_KINDS = { styleMatches: 1, noOverflow: 1, stacked: 1 };
   function needsLayout(checks) {
-    for (var i = 0; i < checks.length; i++) if (LAYOUT_KINDS[checks[i].kind]) return true;
+    for (var i = 0; i < checks.length; i++) if (LAYOUT_KINDS[checks[i].kind] || checks[i].layout) return true;
     return false;
   }
   // Проверки раскладки — только после ненулевой ширины и отрисовки кадра (CQ-022).
@@ -101,6 +111,28 @@ function bridgeScript(config: { token: string; checks: DomCheck[] | null; marker
   function send(msg) {
     msg.cq = "preview"; msg.token = cfg.token;
     try { parentWin.postMessage(msg, "*"); } catch (e) {}
+  }
+  // В песочнице настоящего localStorage нет — даём ребёнку такой же, но в памяти студии.
+  var store = new Map(Object.entries(cfg.storage || {}));
+  function storeChanged() { send({ type: "storage", data: Object.fromEntries(store) }); }
+  Object.defineProperty(window, "localStorage", { configurable: true, value: {
+    getItem: function (k) { k = String(k); return store.has(k) ? store.get(k) : null; },
+    setItem: function (k, v) {
+      k = String(k); v = String(v);
+      if (v.length > 20000 || (!store.has(k) && store.size >= 50)) throw new Error("Память сайта заполнена");
+      store.set(k, v); storeChanged();
+    },
+    removeItem: function (k) { store.delete(String(k)); storeChanged(); },
+    clear: function () { store.clear(); storeChanged(); }
+  } });
+  // Во время проверки звук не играем, а только считаем запуски.
+  var played = 0;
+  if (cfg.checks) HTMLMediaElement.prototype.play = function () { played++; return Promise.resolve(); };
+  function showPage(name) {
+    document.querySelectorAll("[data-cq-page]").forEach(function (p) {
+      p.style.display = p.getAttribute("data-cq-page") === name ? "" : "none";
+    });
+    window.scrollTo(0, 0);
   }
   function fmt(v) {
     try {
@@ -154,6 +186,7 @@ function bridgeScript(config: { token: string; checks: DomCheck[] | null; marker
     var href = a.getAttribute("href") || "";
     if (href.charAt(0) !== "#") {
       e.preventDefault();
+      if (cfg.pages.length > 1 && cfg.pages.indexOf(href) !== -1) { showPage(href); return; }
       sendConsole("warn", "Ссылка «" + href + "» не открывается в предпросмотре — здесь работает только твоя страница.");
     }
   }, true);
@@ -242,6 +275,12 @@ function bridgeScript(config: { token: string; checks: DomCheck[] | null; marker
       case "count":
         var found = document.querySelectorAll(c.selector).length;
         return found >= c.min && (c.max === undefined || found <= c.max);
+      case "canvasPainted":
+        el = document.querySelector(c.selector);
+        if (!el || !el.getContext) return false;
+        var px = el.getContext("2d").getImageData(0, 0, el.width, el.height).data, painted = 0;
+        for (var pi = 3; pi < px.length; pi += 4) if (px[pi] > 0) painted++;
+        return painted >= c.minPixels;
       case "contrast":
         el = document.querySelector(c.selector);
         return !!el && contrastOf(el) >= c.min;
@@ -312,6 +351,18 @@ function bridgeScript(config: { token: string; checks: DomCheck[] | null; marker
               where.dispatchEvent(new KeyboardEvent("keyup", { key: st.key, code: st.key, bubbles: true }));
               await yieldTask();
             }
+          } else if (st.pointer) {
+            var area = document.querySelector(st.pointer.selector);
+            if (!area) return false;
+            var box2 = area.getBoundingClientRect();
+            var at = { bubbles: true, clientX: box2.left + st.pointer.x, clientY: box2.top + st.pointer.y };
+            area.dispatchEvent(new PointerEvent("pointermove", at));
+            area.dispatchEvent(new MouseEvent("mousemove", at));
+            await yieldTask();
+          } else if (typeof st.played === "number") {
+            if (played < st.played) return false;
+          } else if (st.stored) {
+            if (store.get(st.stored.key) !== st.stored.equals) return false;
           } else if (typeof st.wait === "number") {
             await wait(st.wait);
           } else if (st.expect) {
@@ -366,14 +417,14 @@ function bridgeScript(config: { token: string; checks: DomCheck[] | null; marker
 
 export function buildPreviewDocument(
   rawFiles: ProjectFiles,
-  options: { token: string; checks?: DomCheck[]; loopLimitMs?: number },
+  options: { token: string; checks?: DomCheck[]; loopLimitMs?: number; storage?: Record<string, string> },
 ): BuiltPreview {
   // Картинки из библиотеки студии: kartinki/kot.svg и kartinki/имя.png → data:…
   // (переводов строк не добавляет, поэтому номера строк в ошибках не сдвигаются)
   const files: ProjectFiles = {
-    html: resolveLibraryImages(rawFiles.html),
+    html: resolveLibrarySounds(resolveLibraryImages(wrapPages(rawFiles.html))),
     css: resolveLibraryImages(rawFiles.css),
-    js: resolveLibraryImages(rawFiles.js),
+    js: resolveLibrarySounds(resolveLibraryImages(rawFiles.js)),
   };
   const protectedJs = protectLoops(files.js);
   const userJs = protectedJs.ok ? escapeClosingTag(protectedJs.code, "script") : "";
@@ -389,6 +440,8 @@ export function buildPreviewDocument(
       token: options.token,
       checks: options.checks ?? null,
       marker: INFINITE_LOOP_MARKER,
+      storage: options.storage ?? {},
+      pages: splitPages(rawFiles.html).map((p) => p.name),
     })}</script>`,
     `<style>\n${escapeClosingTag(files.css, "style")}\n</style>`,
     "</head>",
