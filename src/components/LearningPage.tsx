@@ -2,19 +2,33 @@
 
 import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
-import { courseLabel, courses, type Course } from "@/content/courses";
+import { CourseArt } from "@/components/art/CourseArt";
+import {
+  BIG_COURSES,
+  bigCourseChapters,
+  bigCourseOfChapter,
+  courses,
+  type BigCourseId,
+  type Course,
+} from "@/content/courses";
 import { lessons } from "@/content/lessons/catalog";
-import { currentLessonIndex } from "@/lib/lessons/access";
-import { cardTitle, courseStat, lessonWord } from "@/lib/courses/progressView";
+import {
+  bigCourseNextLesson,
+  bigCourseStat,
+  cardTitle,
+  chapterWord,
+  courseStat,
+  lessonWord,
+} from "@/lib/courses/progressView";
 import { useHydrated, useProgress } from "@/lib/progress/useProgress";
 import { controlStore, isPassed, type ControlResult } from "@/lib/control/store";
 import { LessonMap } from "@/components/learn/LessonMap";
 
-const EMPTY_CONTROL = {};
+const EMPTY_CONTROL: Record<string, ControlResult> = {};
 
-function readHashCourse(): string | null {
+function readHash(): string | null {
   const hash = window.location.hash.replace("#", "");
-  return courses.some((c) => c.id === hash) ? hash : null;
+  return hash || null;
 }
 
 function subscribeHash(onStoreChange: () => void) {
@@ -26,28 +40,33 @@ function subscribeHash(onStoreChange: () => void) {
   };
 }
 
-function openCourseHash(id: string) {
+function pushHash(id: string) {
   history.pushState(null, "", `#${id}`);
   window.dispatchEvent(new Event("hashchange"));
 }
 
-function clearCourseHash() {
-  history.pushState(null, "", window.location.pathname);
-  window.dispatchEvent(new Event("hashchange"));
-}
 
-/** Раздел «Обучение»: курсы и вертикальная карта выбранного раздела. */
+/** Раздел «Обучение»: два больших сквозных курса и главы внутри них. */
 export function LearningPage() {
   const progress = useProgress();
   const hydrated = useHydrated();
   const control = useSyncExternalStore(controlStore.subscribe, controlStore.getAll, () => EMPTY_CONTROL);
   const { completed } = progress;
-  const currentIndex = currentLessonIndex(completed);
-  const current = lessons[currentIndex]!;
-  const [selectedId, setSelectedId] = useState<string | null>(null);
-  const hashCourse = useSyncExternalStore(subscribeHash, readHashCourse, () => null);
+  const hash = useSyncExternalStore(subscribeHash, readHash, () => null);
 
-  const mapCourseId = selectedId ?? hashCourse;
+  const hashBig: BigCourseId | null = hash === "web" || hash === "python" ? hash : null;
+  const chapterKey = hash?.startsWith("chapter-") ? hash.slice("chapter-".length) : hash;
+  const hashChapter: string | null =
+    !hashBig && chapterKey && courses.some((c) => c.id === chapterKey) ? chapterKey : null;
+
+  const [selectedChapter, setSelectedChapter] = useState<string | null>(null);
+  const [selectedBig, setSelectedBig] = useState<BigCourseId>("web");
+
+  const activeBigId: BigCourseId = hashBig ?? selectedBig;
+  const activeBig = BIG_COURSES.find((b) => b.id === activeBigId) ?? BIG_COURSES[0]!;
+  const chapters = bigCourseChapters(activeBig.id);
+
+  const mapCourseId = selectedChapter ?? hashChapter;
   const doneCount = completed.filter((s) => lessons.some((l) => l.slug === s)).length;
 
   const statusOf = (c: Course): string => {
@@ -61,14 +80,16 @@ export function LearningPage() {
   };
 
   if (mapCourseId) {
+    const parentBig = bigCourseOfChapter(mapCourseId);
     return (
       <main className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-5 pt-3 pb-20 sm:px-8">
         <LessonMap
           courseId={mapCourseId}
           completed={completed}
           onBack={() => {
-            setSelectedId(null);
-            clearCourseHash();
+            setSelectedChapter(null);
+            setSelectedBig(parentBig.id);
+            pushHash(parentBig.id);
           }}
         />
       </main>
@@ -76,18 +97,18 @@ export function LearningPage() {
   }
 
   return (
-    <main className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-5 pt-3 pb-20 sm:px-8">
+    <main className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 pt-3 pb-20 sm:px-8">
       <div>
         <h1 className="text-[2rem] leading-tight font-extrabold">Обучение</h1>
         <p className="mt-2 text-[16px] leading-relaxed text-muted">
-          Выбери курс и открой карту уроков. Уроки внутри курса идут по порядку.
+          Два сквозных курса от начала до конца. Внутри каждого — главы по порядку, уроки переходят один за другим.
         </p>
       </div>
 
       {hydrated && doneCount === 0 && (
         <section className="flex flex-wrap items-center justify-between gap-3 rounded-3xl border border-line bg-surface px-5 py-4">
           <p className="text-[16px] leading-relaxed">
-            <b>Уже делал сайты?</b> Пройди входную проверку — 10 вопросов. Если ответишь на 8, начнёшь сразу с практикума и курса 2.
+            <b>Уже делал сайты?</b> Пройди входную проверку — 10 вопросов. Если ответишь на 8, откроются следующие главы.
           </p>
           <Link href="/proverka/" className="inline-flex min-h-11 items-center rounded-xl border border-line-strong px-4 py-2 font-semibold">
             Входная проверка
@@ -95,48 +116,181 @@ export function LearningPage() {
         </section>
       )}
 
-      <ul className="grid grid-cols-2 gap-3 max-[340px]:grid-cols-1">
-        {courses
-          .filter((c) => c.status === "ready")
-          .map((c) => {
-            const s = courseStat(c.id, completed);
+      <section aria-label="Выбор курса">
+        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2" role="tablist" aria-label="Большие курсы">
+          {BIG_COURSES.map((big) => {
+            const s = bigCourseStat(big.id, completed);
+            const pct = s.total ? Math.round((s.done / s.total) * 100) : 0;
+            const isActive = big.id === activeBig.id;
+            const nextL = bigCourseNextLesson(big.id, completed);
+            const isFinished = s.done === s.total && s.total > 0;
             return (
-              <li key={c.id} id={c.id} className="flex flex-col gap-2">
+              <div
+                key={big.id}
+                id={`track-${big.id}`}
+                className={`flex flex-col justify-between rounded-[26px] border p-4 transition-shadow sm:p-5 ${
+                  isActive ? "ring-2 ring-route shadow-[0_12px_26px_rgba(92,64,48,0.10)]" : "opacity-90"
+                }`}
+                style={{ background: big.tone.bg, borderColor: big.tone.border }}
+              >
                 <button
                   type="button"
+                  role="tab"
+                  aria-selected={isActive}
                   onClick={() => {
-                    setSelectedId(c.id);
-                    openCourseHash(c.id);
+                    setSelectedBig(big.id);
+                    pushHash(big.id);
                   }}
-                  className="flex min-h-11 flex-1 flex-col items-start gap-1.5 rounded-3xl border border-line bg-surface p-4 text-left"
+                  className="flex w-full items-start justify-between gap-3 text-left"
                 >
-                  <span className="text-[12px] font-bold tracking-wide text-muted uppercase">
-                    {c.step ? `Шаг ${c.step} · ` : ""}
-                    {courseLabel(c)}
-                  </span>
-                  <span className="course-title text-[17px] leading-tight font-extrabold">{cardTitle(c)}</span>
-                  {hydrated && <span className="text-sm font-semibold text-ink">{statusOf(c)}</span>}
-                  <span className="text-sm text-muted">
-                    {s.total} {lessonWord(s.total)}
+                  <div className="min-w-0 flex-1">
+                    <span className="inline-flex rounded-full bg-white/85 px-2.5 py-0.5 text-[12px] font-bold text-ink">
+                      {big.chapterIds.length} {chapterWord(big.chapterIds.length)} · {s.total} {lessonWord(s.total)}
+                    </span>
+                    <h2 className="course-title mt-2 text-[1.2rem] leading-tight font-extrabold text-ink sm:text-[1.35rem]">
+                      {big.title}
+                    </h2>
+                    <p className="mt-1.5 text-[14px] leading-relaxed text-ink/85">{big.description}</p>
+                  </div>
+                  <span className="shrink-0">
+                    <CourseArt courseId={big.artId} />
                   </span>
                 </button>
-                {hydrated && c.skills && s.done === s.total && (
-                  <Link
-                    href={
-                      isPassed((control as Record<string, ControlResult>)[c.id])
-                        ? `/sertifikat/?kurs=${c.id}`
-                        : `/kontrolnaya/?kurs=${c.id}`
-                    }
-                    className="inline-flex min-h-11 items-center justify-center rounded-xl border border-line-strong bg-raised px-3 py-2 text-center text-sm font-semibold"
-                  >
-                    {isPassed((control as Record<string, ControlResult>)[c.id]) ? "Получить сертификат курса" : "Контрольная миссия"}
-                  </Link>
+
+                <div className={`mt-4 ${hydrated ? "" : "opacity-0"}`}>
+                  <div className="flex items-baseline justify-between gap-2 text-[13px] font-bold text-ink">
+                    <span>{isFinished ? "Курс пройден" : `Пройдено ${pct}%`}</span>
+                    <span>
+                      {s.done} из {s.total} {lessonWord(s.total)}
+                    </span>
+                  </div>
+                  <div className="mt-1.5 h-2.5 overflow-hidden rounded-full bg-white/80" aria-hidden="true">
+                    <div className="h-full rounded-full bg-route" style={{ width: `${pct}%` }} />
+                  </div>
+                  <div className="mt-3.5 flex flex-wrap items-center gap-2">
+                    <Link
+                      href={`/learn/${nextL.slug}`}
+                      className="btn-primary inline-flex min-h-11 items-center whitespace-nowrap rounded-full px-5 py-2 text-[15px] font-extrabold text-white"
+                    >
+                      {s.done > 0 && !isFinished ? "Продолжить →" : isFinished ? "Повторить →" : "Начать →"}
+                    </Link>
+                    {!isActive && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSelectedBig(big.id);
+                          pushHash(big.id);
+                        }}
+                        className="inline-flex min-h-11 items-center rounded-full border border-ink/15 bg-white/80 px-4 py-2 text-[14px] font-bold text-ink"
+                      >
+                        Показать главы
+                      </button>
+                    )}
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      <section aria-labelledby="chapters-heading" className="flex flex-col gap-3">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 id="chapters-heading" className="text-[1.35rem] font-extrabold text-ink">
+            Главы курса «{activeBig.title}»
+          </h2>
+          <span className="text-sm font-semibold text-muted">
+            {chapters.length} {chapterWord(chapters.length)} по порядку
+          </span>
+        </div>
+
+        <ol className="flex flex-col gap-3">
+          {chapters.map((chapter, idx) => {
+            const s = courseStat(chapter.id, completed);
+            const pct = s.total ? Math.round((s.done / s.total) * 100) : 0;
+            const status = hydrated ? statusOf(chapter) : "";
+            const passedControl = isPassed(control[chapter.id]);
+            const canCert = s.total > 0 && s.done === s.total && Boolean(chapter.skills);
+            return (
+              <li
+                key={chapter.id}
+                id={chapter.id}
+                className="flex flex-col gap-3 rounded-3xl border border-line bg-surface p-4 shadow-[0_6px_16px_rgba(92,64,48,0.04)] sm:p-5"
+              >
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="inline-flex rounded-full bg-paper px-2.5 py-0.5 text-xs font-extrabold text-muted">
+                        Глава {idx + 1}
+                      </span>
+                      {status && (
+                        <span
+                          className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-bold ${
+                            s.done === s.total && s.total > 0
+                              ? "bg-[#e3f5ea] text-[#1d6f42]"
+                              : s.open
+                                ? "bg-[#fff2d9] text-ink"
+                                : "bg-paper text-muted"
+                          }`}
+                        >
+                          {status}
+                        </span>
+                      )}
+                    </div>
+                    <h3 className="course-title mt-1.5 text-[1.15rem] leading-snug font-extrabold text-ink">
+                      {cardTitle(chapter)}
+                    </h3>
+                    <p className="mt-1 text-[14px] leading-relaxed text-muted">{chapter.description}</p>
+                  </div>
+                  <div className="flex shrink-0 flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSelectedChapter(chapter.id);
+                        pushHash(chapter.id === "python" ? "chapter-python" : chapter.id);
+                      }}
+                      className="inline-flex min-h-11 items-center rounded-2xl border border-line-strong bg-paper px-4 py-2 text-[14px] font-bold text-ink hover:bg-raised"
+                    >
+                      Уроки ({s.total}) →
+                    </button>
+                  </div>
+                </div>
+
+                <div className={`flex flex-col gap-2 ${hydrated ? "" : "opacity-0"}`}>
+                  <div className="flex items-center justify-between gap-2 text-xs font-semibold text-muted">
+                    <span>
+                      {s.done} из {s.total} {lessonWord(s.total)}
+                    </span>
+                    <span>{pct}%</span>
+                  </div>
+                  <div className="h-2 overflow-hidden rounded-full bg-deep" aria-hidden="true">
+                    <div className="h-full rounded-full bg-route" style={{ width: `${pct}%` }} />
+                  </div>
+                </div>
+
+                {chapter.skills && (
+                  <div className="flex flex-wrap items-center gap-3 pt-1 text-sm font-semibold">
+                    <Link
+                      href={`/kontrolnaya/?kurs=${chapter.id}`}
+                      className="inline-flex min-h-10 items-center text-ink underline underline-offset-4"
+                    >
+                      {passedControl ? "Контрольная пройдена ✓" : "Контрольная миссия"}
+                    </Link>
+                    {canCert && (
+                      <Link
+                        href={`/sertifikat/?kurs=${chapter.id}`}
+                        className="inline-flex min-h-10 items-center text-route underline underline-offset-4"
+                      >
+                        Сертификат
+                      </Link>
+                    )}
+                  </div>
                 )}
               </li>
             );
           })}
-      </ul>
-      <p className="sr-only">Сейчас открыт курс {current.course}</p>
+        </ol>
+      </section>
     </main>
   );
 }

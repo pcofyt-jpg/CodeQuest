@@ -11,6 +11,7 @@ import { course4 } from "./course4";
 import { courseJsSpiski } from "./courseJsSpiski";
 import { courseStranicy } from "./courseStranicy";
 import { courseIgryDvizhenie } from "./courseIgryDvizhenie";
+import { coursePython2 } from "./coursePython2";
 
 /**
  * Учебный маршрут MVP.
@@ -1168,6 +1169,7 @@ button.addEventListener("click", function () {
 
 /** Все уроки маршрута по порядку: «Старт», курс 1, курс 2, Python. */
 export const lessons: Lesson[] = [
+  // Сайты и игры (HTML/CSS/JS)
   ...course0,
   ...course1,
   ...courseStruktura,
@@ -1175,13 +1177,15 @@ export const lessons: Lesson[] = [
   ...course2,
   ...courseZadachnik2,
   ...courseObrazec,
-  ...coursePython,
-  ...courseKiber,
   ...course3,
   ...course4,
   ...courseJsSpiski,
   ...courseStranicy,
   ...courseIgryDvizhenie,
+  // Python
+  ...coursePython,
+  ...coursePython2,
+  ...courseKiber,
 ];
 
 /** Уроки одного курса. */

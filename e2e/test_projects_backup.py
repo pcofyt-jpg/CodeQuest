@@ -76,7 +76,7 @@ with sync_playwright() as p:
 
     # --- курсы на главной
     pg.goto(BASE + "/"); body = pg.inner_text("body")
-    report("на главной есть курсы и проекты", "Настоящий сайт" in body and "Мини-игры" in body and "Проекты" in body)
+    report("на главной есть курсы и проекты", "Сайты и игры (HTML/CSS/JS)" in body and "Python" in body and "Мои проекты" in body)
     report("ошибок страницы нет", not [e for e in errs if "addEventListner" not in e and "Unexpected token" not in e and "Cannot read properties of null" not in e])
     print("ALL OK:", ok_all)
     b.close()

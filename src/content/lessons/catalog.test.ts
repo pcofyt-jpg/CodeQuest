@@ -1,3 +1,5 @@
+import { BIG_COURSES } from "@/content/courses";
+import { nextLessonInBigCourse } from "@/lib/courses/progressView";
 import { describe, expect, it } from "vitest";
 import { courseLessons, lessons } from "./catalog";
 import { courses } from "@/content/courses";
@@ -29,7 +31,8 @@ describe("каталог уроков", () => {
     const order = lessons.map((l) => l.course);
     expect(order.filter((c, i) => i === 0 || c !== order[i - 1])).toEqual([
       "start", "pervyj-sajt", "struktura", "zadachnik-1", "nastoyashchij-sajt", "zadachnik-2", "obrazec",
-      "python", "kiber", "igry", "pro-verstka", "js-spiski", "stranicy", "igry-dvizhenie",
+      "igry", "pro-verstka", "js-spiski", "stranicy", "igry-dvizhenie",
+      "python", "python-2", "kiber",
     ]);
     expect(courseLessons("pro-verstka")).toHaveLength(12);
     expect(courseLessons("js-spiski")).toHaveLength(12);
@@ -222,5 +225,19 @@ describe("applyAdditions: вставка перед тегом", () => {
     const many = applyAdditions(base, { html: [{ before: "</main>", text: "1" }, { before: "</footer>", text: "2" }] });
     expect(many.html).toContain("1</main>");
     expect(many.html).toContain("2</footer>");
+  });
+});
+
+describe("два больших сквозных курса", () => {
+  it("покрывают все 138 уроков и переходят между главами внутри курса", () => {
+    expect(BIG_COURSES.map((b) => b.id)).toEqual(["web", "python"]);
+    const webLessons = BIG_COURSES[0]!.chapterIds.flatMap((id) => courseLessons(id));
+    const pyLessons = BIG_COURSES[1]!.chapterIds.flatMap((id) => courseLessons(id));
+    expect(webLessons).toHaveLength(108);
+    expect(pyLessons).toHaveLength(30);
+    expect(nextLessonInBigCourse("py-def")?.slug).toBe("py-sluchaj");
+    expect(nextLessonInBigCourse("py-priklyuchenie")?.slug).toBe("kiber-vhod");
+    expect(nextLessonInBigCourse("igra-istoriya")).toBeNull();
+    expect(nextLessonInBigCourse("kiber-kvest")).toBeNull();
   });
 });

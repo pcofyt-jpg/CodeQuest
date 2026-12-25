@@ -1375,6 +1375,83 @@ export const glossary: GlossaryTerm[] = [
       "fill()"
     ]
   },
+
+  // ---------- Python · Глава 2: Списки, циклы и словари ----------
+  {
+    id: "py-random",
+    term: "random.randint",
+    group: "py",
+    what: "Команда из модуля random: возвращает случайное целое число между двумя границами, включая обе.",
+    example: "import random\nsecret = random.randint(1, 10)",
+    note: "Сначала вверху программы пишут import random.",
+    aliases: ["import random", "random.randint", "randint"],
+    introducedIn: "py-sluchaj",
+  },
+  {
+    id: "py-list",
+    term: "Список [ ]",
+    group: "py",
+    what: "Хранит несколько значений в одной переменной через запятую в квадратных скобках. Номера идут с нуля, а len() считает длину.",
+    example: 'shopping = ["хлеб", "молоко", "яблоки"]\nprint(shopping[0], len(shopping))',
+    aliases: ["список", "len("],
+    introducedIn: "py-spisok",
+  },
+  {
+    id: "py-append",
+    term: "append и remove",
+    group: "py",
+    what: "append добавляет новый элемент в конец списка, а remove убирает элемент по его значению.",
+    example: 'bag = []\nbag.append("вода")\nif "камень" in bag:\n    bag.remove("камень")',
+    note: "Перед remove проверяют if ... in список, чтобы не было ошибки.",
+    aliases: ["append", "remove", ".append(", ".remove("],
+    introducedIn: "py-append",
+  },
+  {
+    id: "py-for-list",
+    term: "for … in список",
+    group: "py",
+    what: "Цикл, который сам проходит по всем элементам списка от первого до последнего.",
+    example: 'for dish in ["суп", "блины"]:\n    print("-", dish)',
+    aliases: ["for dish in menu", "перебор списка"],
+    introducedIn: "py-perebor",
+  },
+  {
+    id: "py-elif",
+    term: "elif",
+    group: "py",
+    what: "«Иначе если» — дополнительная проверка в цепочке условий после if. Python выбирает первую верную ветку.",
+    example: 'if t < 0:\n    print("шуба")\nelif t < 15:\n    print("куртка")\nelse:\n    print("футболка")',
+    aliases: ["elif"],
+    introducedIn: "py-elif",
+  },
+  {
+    id: "py-nested-loop",
+    term: "Цикл в цикле",
+    group: "py",
+    what: "Один цикл стоит с отступом внутри другого. На каждый шаг внешнего цикла внутренний проходит целиком.",
+    example: 'for a in range(1, 4):\n    for b in range(1, 4):\n        print(a, "x", b, "=", a * b)',
+    aliases: ["цикл в цикле", "вложенный цикл"],
+    introducedIn: "py-cikl-v-cikle",
+  },
+  {
+    id: "py-break",
+    term: "break",
+    group: "py",
+    what: "Немедленно завершает цикл и переходит к строкам после него. Часто используется вместе с while True:.",
+    example: 'while True:\n    word = input()\n    if word == "стоп":\n        break',
+    aliases: ["break", "while True"],
+    introducedIn: "py-break",
+  },
+  {
+    id: "py-dict",
+    term: "Словарь { }",
+    group: "py",
+    what: "Хранит пары «ключ: значение» в фигурных скобках. Значение находят по ключу, а in проверяет, есть ли такой ключ.",
+    example: 'words = {"cat": "кот", "fox": "лиса"}\nif "fox" in words:\n    print(words["fox"])',
+    aliases: ["словарь", "ключ", "значение"],
+    introducedIn: "py-slovar",
+  },
+
 ];
 
 const aliasMap = new Map<string, string[]>();

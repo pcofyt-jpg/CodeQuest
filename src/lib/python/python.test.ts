@@ -20,9 +20,9 @@ beforeAll(async () => {
 }, 120_000);
 
 describe("уроки на Python: эталоны проходят, стартовый код — нет", () => {
-  const lessons = [...courseLessons("python"), ...courseLessons("kiber")];
-  it("10 уроков «Первых шагов» и 10 уроков «Кибердетектива» — все на Python", () => {
-    expect(lessons).toHaveLength(20);
+  const lessons = [...courseLessons("python"), ...courseLessons("python-2"), ...courseLessons("kiber")];
+  it("30 уроков Python (Первые шаги, Шаг 2 и Кибердетектив) — все на Python", () => {
+    expect(lessons).toHaveLength(30);
     for (const l of lessons) expect(l.lang, l.slug).toBe("python");
   });
 

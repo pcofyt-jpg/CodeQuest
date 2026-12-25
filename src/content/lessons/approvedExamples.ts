@@ -132,7 +132,17 @@ export const APPROVED_EXAMPLE_SLUGS: readonly string[] = [
   "zvuk-v-igre",
   "holst",
   "lovec-monet",
-  "igra-istoriya"
+  "igra-istoriya",
+  "py-sluchaj",
+  "py-spisok",
+  "py-append",
+  "py-perebor",
+  "py-elif",
+  "py-cikl-v-cikle",
+  "py-break",
+  "py-slovar",
+  "py-chat-bot",
+  "py-priklyuchenie",
 ];
 
 const approved = new Set(APPROVED_EXAMPLE_SLUGS);

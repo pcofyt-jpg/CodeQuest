@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { lessons } from "@/content/lessons/catalog";
 import { isLessonOpen } from "@/lib/lessons/access";
+import { nextLessonInBigCourse, prevLessonInBigCourse } from "@/lib/courses/progressView";
 import { Logo } from "@/components/Logo";
 
 
@@ -17,9 +18,11 @@ export function StudioHeader({ currentIndex, completed, onOpenGlossary }: Props)
   const course = lessons[currentIndex]?.course;
   const items = lessons.map((l, i) => ({ l, i })).filter((x) => x.l.course === course);
   const posInCourse = items.findIndex((x) => x.i === currentIndex);
-  const prev = lessons[currentIndex - 1];
-  const next = lessons[currentIndex + 1];
-  const nextOpen = next ? isLessonOpen(currentIndex + 1, completed) : false;
+  const currentSlug = lessons[currentIndex]?.slug ?? "";
+  const prev = prevLessonInBigCourse(currentSlug);
+  const next = nextLessonInBigCourse(currentSlug);
+  const nextIdx = next ? lessons.findIndex((l) => l.slug === next.slug) : -1;
+  const nextOpen = next && nextIdx >= 0 ? isLessonOpen(nextIdx, completed) : false;
 
   return (
     <header className="flex w-full min-w-0 max-w-[100dvw] items-center gap-2 overflow-x-clip border-b border-line bg-surface px-2 pt-[calc(0.5rem+env(safe-area-inset-top))] pb-2 sm:gap-3 sm:px-4">

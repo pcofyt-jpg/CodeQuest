@@ -10,6 +10,7 @@ import { downloadSite } from "@/lib/export/site";
 import { progressStore, type QuizScore } from "@/lib/progress/store";
 import { currentLessonIndex, isLessonOpen } from "@/lib/lessons/access";
 import { courseLabel, courses } from "@/content/courses";
+import { nextLessonInBigCourse } from "@/lib/courses/progressView";
 import { attemptsStore } from "@/lib/lessons/attempts";
 import { useHydrated, useProgress } from "@/lib/progress/useProgress";
 import { lessonCheckpoint, lessonStarter } from "@/lib/lessons/projectFlow";
@@ -243,7 +244,7 @@ function Workspace({ lesson, index, completedSlugs, starter, checkpoint, initial
   const panel = (view: MobileView) =>
     `${mobileView === view ? "flex" : "hidden"} lg:flex min-h-0 flex-col overflow-hidden rounded-2xl border border-line bg-surface`;
 
-  const nextLesson = lessons[index + 1] ?? null;
+  const nextLesson = nextLessonInBigCourse(lesson.slug);
 
   return (
     <GlossaryProvider value={glossaryApi}>
@@ -472,16 +473,16 @@ function Workspace({ lesson, index, completedSlugs, starter, checkpoint, initial
           </div>
           <p className="mt-2 text-[16px]">Можно идти дальше или вернуться к карте раздела.</p>
           <div className="mt-4 flex flex-col gap-2">
-            {lessons[index + 1] && (
+            {nextLesson && (
               <Link
-                href={`/learn/${lessons[index + 1]!.slug}`}
+                href={`/learn/${nextLesson.slug}`}
                 className="btn-primary pointer-events-auto flex min-h-[52px] items-center justify-center rounded-2xl text-[16px] font-extrabold text-white"
               >
                 Следующий урок
               </Link>
             )}
             <Link
-              href={`/obuchenie/#${lesson.course}`}
+              href={`/obuchenie/#${lesson.course === "python" ? "chapter-python" : lesson.course}`}
               className="pointer-events-auto flex min-h-[52px] items-center justify-center rounded-2xl border border-line bg-surface text-[16px] font-bold"
             >
               К карте раздела
