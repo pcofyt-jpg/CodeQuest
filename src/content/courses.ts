@@ -273,6 +273,23 @@ export const courses: Course[] = [
       "делать чат-бота и приключение",
     ],
   },
+  {
+    id: "internet",
+    number: 17,
+    standalone: true,
+    label: "Безопасность",
+    title: "Умный интернет",
+    description: "Личные данные, чужие картинки, проверка фактов и ошибки ИИ.",
+    planet: "#f06595",
+    status: "ready",
+    requires: "igry-dvizhenie",
+    skills: [
+      "беречь личные данные",
+      "уважать чужие работы",
+      "проверять факты",
+      "не верить ИИ на слово",
+    ],
+  },
 ];
 
 export type BigCourseId = "web" | "python";
@@ -293,7 +310,7 @@ export const BIG_COURSES: BigCourse[] = [
     id: "web",
     title: "Сайты и игры (HTML/CSS/JS)",
     shortTitle: "Сайты и игры",
-    description: "От первого тега до многостраничных сайтов, мини-игр и игр в движении.",
+    description: "От первого тега до многостраничных сайтов, мини-игр, игр в движении и умного интернета.",
     artId: "pervyj-sajt",
     tone: { bg: "#e7f5ec", border: "#c9e6d2" },
     chapterIds: [
@@ -309,6 +326,7 @@ export const BIG_COURSES: BigCourse[] = [
       "js-spiski",
       "stranicy",
       "igry-dvizhenie",
+      "internet",
     ],
   },
   {

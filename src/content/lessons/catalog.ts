@@ -12,6 +12,7 @@ import { courseJsSpiski } from "./courseJsSpiski";
 import { courseStranicy } from "./courseStranicy";
 import { courseIgryDvizhenie } from "./courseIgryDvizhenie";
 import { coursePython2 } from "./coursePython2";
+import { courseInternet } from "./courseInternet";
 
 /**
  * Учебный маршрут MVP.
@@ -1182,6 +1183,7 @@ export const lessons: Lesson[] = [
   ...courseJsSpiski,
   ...courseStranicy,
   ...courseIgryDvizhenie,
+  ...courseInternet,
   // Python
   ...coursePython,
   ...coursePython2,
