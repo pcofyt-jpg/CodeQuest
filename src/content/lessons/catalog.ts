@@ -9,6 +9,7 @@ import { courseStruktura } from "./courseStruktura";
 import { courseObrazec, courseZadachnik1, courseZadachnik2 } from "./courseTasks";
 import { course4 } from "./course4";
 import { courseJsSpiski } from "./courseJsSpiski";
+import { courseStranicy } from "./courseStranicy";
 
 /**
  * Учебный маршрут MVP.
@@ -1178,6 +1179,7 @@ export const lessons: Lesson[] = [
   ...course3,
   ...course4,
   ...courseJsSpiski,
+  ...courseStranicy,
 ];
 
 /** Уроки одного курса. */

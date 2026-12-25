@@ -114,7 +114,17 @@ export const APPROVED_EXAMPLE_SLUGS: readonly string[] = [
   "rekord",
   "pochini-spisok",
   "igra-na-pamyat",
-  "svoyo-prilozhenie"
+  "svoyo-prilozhenie",
+  "vazhnye-slova",
+  "vneshnie-ssylki",
+  "vtoraya-stranica",
+  "imya-vkladki",
+  "fon",
+  "zvuk-na-stranice",
+  "chetnye-i-fokus",
+  "anketa",
+  "spor-pravil",
+  "tri-stranicy"
 ];
 
 const approved = new Set(APPROVED_EXAMPLE_SLUGS);
