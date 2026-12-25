@@ -1,6 +1,6 @@
 /**
  * Признак «пример утверждён» (CQ-021).
- * Решение 22.11.2026: признак у всех 98 уроков пакета.
+ * Решение 22.11.2026: признак у всех 98 уроков пакета. Этап 1 (js-spiski, +12 уроков) добавлен в ветку PR до слияния — ждёт утверждения владелицы.
  * Новый урок сам сюда не попадает — его добавляют вместе с утверждённым примером.
  * reference при этом не удаляется: от него зависит стартовый код проектных уроков.
  */
@@ -102,7 +102,19 @@ export const APPROVED_EXAMPLE_SLUGS: readonly string[] = [
   "o-pitomec",
   "o-galereya",
   "o-landing",
-  "o-portfolio"
+  "o-portfolio",
+  "cikl-for",
+  "perebor-spiska",
+  "spisok-rastet",
+  "novye-elementy",
+  "spisok-del",
+  "temnaya-tema",
+  "mnogo-knopok",
+  "funkciya-return",
+  "rekord",
+  "pochini-spisok",
+  "igra-na-pamyat",
+  "svoyo-prilozhenie"
 ];
 
 const approved = new Set(APPROVED_EXAMPLE_SLUGS);

@@ -12,6 +12,7 @@ const ART_FILE: Record<string, string> = {
   kiber: "kiber.webp",
   igry: "igry.webp",
   "pro-verstka": "pro-verstka.webp",
+  "js-spiski": "js-spiski.webp",
   proekty: "proekty.webp",
 };
 

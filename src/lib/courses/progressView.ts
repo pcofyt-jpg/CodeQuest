@@ -43,6 +43,7 @@ export const COURSE_CARD_TITLE: Record<string, string> = {
   kiber: "Кибердетектив",
   igry: "Мини-игры",
   "pro-verstka": "Профи вёрстка",
+  "js-spiski": "Списки и циклы",
 };
 
 export const COURSE_CARD_TONE: Record<string, { bg: string; border: string }> = {
@@ -57,6 +58,7 @@ export const COURSE_CARD_TONE: Record<string, { bg: string; border: string }> = 
   kiber: { bg: "#fde8e4", border: "#f0c8c2" },
   igry: { bg: "#f3e9ff", border: "#ddd0f2" },
   "pro-verstka": { bg: "#e3f0fb", border: "#c5ddf2" },
+  "js-spiski": { bg: "#e2f7f1", border: "#b8eadb" },
 };
 
 export function cardTitle(course: Course): string {
