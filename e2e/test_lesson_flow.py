@@ -16,9 +16,9 @@ with sync_playwright() as p:
     print("preview h1:", preview(pg).locator("h1").inner_text())
     check(pg)
     body = pg.inner_text("body")
-    passed = "Все проверки пройдены" in body and "Чему ты научился" in body
+    passed = "Все проверки пройдены" in body and "Что ты теперь умеешь" in body
     ok_all = ok_all and passed
-    print("passed:", "Все проверки пройдены" in body, "| learned shown:", "Чему ты научился" in body)
+    print("passed:", "Все проверки пройдены" in body, "| learned shown:", "Что ты теперь умеешь" in body)
     pg.get_by_role("link", name="Следующий урок: Клавиатура программиста").last.click()
     pg.wait_for_url("**/learn/klaviatura**"); wait_editor(pg)
     lesson2 = "Клавиатура программиста" in pg.inner_text("body")

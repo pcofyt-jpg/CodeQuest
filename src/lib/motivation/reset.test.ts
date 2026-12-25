@@ -57,6 +57,18 @@ describe("жизненный цикл мотивации", () => {
     });
   });
 
+  it("перенос из файла меняет XP и серию и не трогает разминки", () => {
+    installMemoryStorage();
+    motivationStore.resetAll();
+    motivationStore.markWarmupDone("zagolovok");
+    motivationStore.applyBackupMotivation({ xp: 80, streakCount: 4, lastActiveDate: "2026-12-21" });
+    const snap = motivationStore.getSnapshot();
+    expect(snap.xp).toBe(80);
+    expect(snap.streakCount).toBe(4);
+    expect(snap.lastActiveDate).toBe("2026-12-21");
+    expect(snap.warmupProgress).toContain("zagolovok");
+  });
+
   it("битый JSON в хранилище не роняет чтение", () => {
     const data = installMemoryStorage();
     data.set(MOTIVATION_KEY, "{сломан");

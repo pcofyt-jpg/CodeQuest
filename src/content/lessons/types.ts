@@ -14,6 +14,10 @@ export type Check = CheckBase &
     | { kind: "text"; selector: string; minLength?: number; notEquals?: string[] }
     | { kind: "styleNot"; selector: string; property: string; values: string[] }
     | { kind: "clickChangesText"; click: string; watch: string }
+    /** нажатие новой кнопки (не из ignoreIds / ignoreText) меняет страницу */
+    | { kind: "newButtonChangesPage"; ignoreIds?: string[]; ignoreText?: string[] }
+    /** действие игрока — клик, ввод или клавиша — меняет страницу */
+    | { kind: "playerActionChangesPage" }
     | { kind: "clickSequence"; click: string; watch: string; expect: string[] }
     | { kind: "clickDistinct"; click: string; watch: string; clicks: number; minDistinct: number }
     | { kind: "source"; file: CodeFile; pattern: string; flags?: string; minMatches?: number }

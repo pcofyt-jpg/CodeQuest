@@ -21,8 +21,11 @@
  *  DAILY_LIMIT          — вопросов в день на один код (по умолчанию 30)
  *  ALLOW_MODEL_CHOICE   — "1" временно разрешает выбор модели в запросе (для сравнения Lite и Pro)
  *  API_URL              — адрес API (по умолчанию https://llm.api.cloud.yandex.net/foundationModels/v1/completion)
+ *  YDB_DOCUMENT_API_ENDPOINT — Document API базы YDB Serverless для общего счётчика неверных попыток
+ *  YDB_FAIL_TABLE       — имя документной таблицы (по умолчанию mentor_fail_attempts)
  */
 import { createHash, timingSafeEqual } from "node:crypto";
+import { clientIp, createMemoryFailStore, hashLimitKey, resolveFailStore } from "./failLimit.js";
 
 /**
  * ===== НАСТРОЙКИ =====
@@ -37,6 +40,8 @@ export const CONFIG = {
   MODEL: "",
   DAILY_LIMIT: "",
   ALLOW_MODEL_CHOICE: "",
+  YDB_DOCUMENT_API_ENDPOINT: "",
+  YDB_FAIL_TABLE: "",
 };
 
 const MODES = new Set(["explain-error", "check-help"]);
@@ -208,7 +213,7 @@ const fail = (status, error, message, origin) => json(status, { error, message }
 function readEnv(rawEnv, config = CONFIG) {
   // Переменная окружения важнее настройки в файле.
   const env = {};
-  for (const key of [...Object.keys(config), "API_URL"]) {
+  for (const key of [...Object.keys(config), "API_URL", "YDB_DOCUMENT_API_ENDPOINT", "YDB_FAIL_TABLE"]) {
     const v = rawEnv[key];
     env[key] = typeof v === "string" && v.trim() !== "" ? v : config[key];
   }
@@ -221,6 +226,8 @@ function readEnv(rawEnv, config = CONFIG) {
     dailyLimit: Math.max(1, Number(env.DAILY_LIMIT) || 30),
     allowModelChoice: env.ALLOW_MODEL_CHOICE === "1",
     apiUrl: env.API_URL || DEFAULT_API,
+    ydbEndpoint: env.YDB_DOCUMENT_API_ENDPOINT ?? "",
+    ydbFailTable: env.YDB_FAIL_TABLE ?? "",
   };
 }
 
@@ -292,7 +299,42 @@ async function handle(event, context, deps) {
   } catch {
     return fail(400, "bad_json", "Не получилось прочитать запрос.", origin);
   }
-  if (!codeIsValid(req?.code, env.hashes)) return fail(401, "code", "Код доступа не подходит. Попроси родителя проверить его.", origin);
+  const token = context?.token?.access_token;
+  const failLimit = resolveFailStore(deps, { YDB_DOCUMENT_API_ENDPOINT: env.ydbEndpoint, YDB_FAIL_TABLE: env.ydbFailTable }, token);
+  if (failLimit.error === "config_fail_store") {
+    console.error(JSON.stringify({ event: "misconfigured", problem: "config_fail_store" }));
+    return fail(500, "config_fail_store", "Наставник ещё не настроен.", origin);
+  }
+  if (failLimit.error === "config_service_account") {
+    console.error(JSON.stringify({ event: "no_service_account" }));
+    return fail(500, "config_service_account", "Наставник ещё не настроен.", origin);
+  }
+  const limitKey = hashLimitKey(clientIp(event, headers));
+  try {
+    if (await failLimit.store.isBlocked(limitKey, now)) {
+      return fail(429, "attempts", "Слишком много неверных попыток. Подожди немного и попробуй снова.", origin);
+    }
+  } catch (e) {
+    console.error(JSON.stringify({ event: "fail_store_error", name: e?.name }));
+    return fail(503, "fail_store", "Наставник сейчас не отвечает. Попробуй чуть позже.", origin);
+  }
+
+  if (!codeIsValid(req?.code, env.hashes)) {
+    try {
+      const blocked = await failLimit.store.recordFailure(limitKey, now);
+      if (blocked) return fail(429, "attempts", "Слишком много неверных попыток. Подожди немного и попробуй снова.", origin);
+    } catch (e) {
+      console.error(JSON.stringify({ event: "fail_store_error", name: e?.name }));
+      return fail(503, "fail_store", "Наставник сейчас не отвечает. Попробуй чуть позже.", origin);
+    }
+    return fail(401, "code", "Код доступа не подходит. Попроси родителя проверить его.", origin);
+  }
+  try {
+    await failLimit.store.reset(limitKey);
+  } catch (e) {
+    console.error(JSON.stringify({ event: "fail_store_error", name: e?.name }));
+    return fail(503, "fail_store", "Наставник сейчас не отвечает. Попробуй чуть позже.", origin);
+  }
   if (!MODES.has(req.mode)) return fail(400, "mode", "Наставник не умеет такое.", origin);
   if (req.mode === "explain-error" && !req.error?.message) return fail(400, "no_error", "Нет текста ошибки.", origin);
   if (req.mode === "check-help" && !(req.failedChecks?.length > 0)) return fail(400, "no_checks", "Нет непройденных проверок.", origin);
@@ -303,7 +345,6 @@ async function handle(event, context, deps) {
     return fail(429, "limit", `На сегодня вопросы закончились (${env.dailyLimit} в день). Завтра наставник снова поможет!`, origin);
   }
 
-  const token = context?.token?.access_token;
   if (!token) {
     console.error(JSON.stringify({ event: "no_service_account" }));
     return fail(500, "config_service_account", "Наставник ещё не настроен.", origin);
@@ -350,3 +391,5 @@ async function handle(event, context, deps) {
 export function _resetCounters() {
   counters.clear();
 }
+
+export { createMemoryFailStore };

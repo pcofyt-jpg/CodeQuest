@@ -241,6 +241,96 @@ function bridgeScript(config: {
     await wait(50); // для обработчиков, которые сами меняют текст через setTimeout
     return textOf(sel);
   }
+  function pageSnapshot() {
+    var parts = [];
+    var root = document.documentElement;
+    parts.push(root ? root.innerHTML : "");
+    parts.push(document.body ? (document.body.textContent || "") : "");
+    var all = document.querySelectorAll("*");
+    for (var i = 0; i < all.length; i++) {
+      var node = all[i];
+      parts.push(node.tagName);
+      parts.push(node.className && node.className.toString ? node.className.toString() : String(node.className || ""));
+      if (node.getAttribute) {
+        parts.push(node.getAttribute("style") || "");
+        parts.push(node.getAttribute("hidden") || "");
+        parts.push(node.getAttribute("aria-hidden") || "");
+      }
+      if ("value" in node) parts.push(String(node.value || ""));
+      try {
+        var cs = getComputedStyle(node);
+        parts.push(cs.display, cs.visibility, cs.opacity, cs.color, cs.backgroundColor, cs.left, cs.top, cs.transform);
+      } catch (e) {}
+      if (node.tagName === "CANVAS") {
+        try { parts.push(node.toDataURL()); } catch (e2) {}
+      }
+    }
+    return parts.join("\u0001");
+  }
+  async function pageChangedSince(before) {
+    if (pageSnapshot() !== before) return true;
+    await yieldTask();
+    if (pageSnapshot() !== before) return true;
+    await wait(50);
+    return pageSnapshot() !== before;
+  }
+  function isIgnoredButton(btn, ignoreIds, ignoreText) {
+    var id = btn.id || "";
+    if (ignoreIds && ignoreIds.indexOf(id) !== -1) return true;
+    var text = (btn.textContent || "").trim();
+    if (ignoreText && ignoreText.indexOf(text) !== -1) return true;
+    return false;
+  }
+  async function newButtonChangesPage(c) {
+    var buttons = document.querySelectorAll("button");
+    for (var i = 0; i < buttons.length; i++) {
+      var btn = buttons[i];
+      if (isIgnoredButton(btn, c.ignoreIds || [], c.ignoreText || [])) continue;
+      var before = pageSnapshot();
+      btn.click();
+      if (await pageChangedSince(before)) return true;
+    }
+    return false;
+  }
+  async function tryAction(before, act) {
+    try { act(); } catch (e) {}
+    if (pageSnapshot() !== before) return true;
+    await yieldTask();
+    return pageSnapshot() !== before;
+  }
+  async function playerActionChangesPage() {
+    var start = pageSnapshot();
+    var buttons = document.querySelectorAll("button");
+    for (var i = 0; i < buttons.length; i++) {
+      var btn = buttons[i];
+      if (await tryAction(start, function () { btn.click(); })) return true;
+    }
+    var fields = document.querySelectorAll("input, textarea, select");
+    for (var f = 0; f < fields.length; f++) {
+      var field = fields[f];
+      if (await tryAction(start, function () {
+        field.value = field.value ? field.value + "1" : "1";
+        field.dispatchEvent(new Event("input", { bubbles: true }));
+        field.dispatchEvent(new Event("change", { bubbles: true }));
+        if (field.form) field.form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+      })) return true;
+    }
+    var keys = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", " ", "Enter", "a", "w", "s", "d"];
+    var targets = [document.activeElement, document.body, document.documentElement, document, window];
+    for (var k = 0; k < keys.length; k++) {
+      var key = keys[k];
+      for (var t = 0; t < targets.length; t++) {
+        var where = targets[t];
+        if (!where) continue;
+        if (await tryAction(start, function () {
+          where.dispatchEvent(new KeyboardEvent("keydown", { key: key, code: key === " " ? "Space" : key, bubbles: true }));
+          where.dispatchEvent(new KeyboardEvent("keyup", { key: key, code: key === " " ? "Space" : key, bubbles: true }));
+        })) return true;
+      }
+    }
+    await wait(50);
+    return pageSnapshot() !== start;
+  }
   async function runOne(c) {
     var el;
     switch (c.kind) {
@@ -257,6 +347,10 @@ function bridgeScript(config: {
         if (!el) return false;
         var v = getComputedStyle(el).getPropertyValue(c.property).trim();
         return c.values.indexOf(v) === -1;
+      case "newButtonChangesPage":
+        return await newButtonChangesPage(c);
+      case "playerActionChangesPage":
+        return await playerActionChangesPage();
       case "clickChangesText":
         el = document.querySelector(c.click);
         var before = textOf(c.watch);

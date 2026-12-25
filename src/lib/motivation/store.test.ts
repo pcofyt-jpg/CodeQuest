@@ -65,5 +65,26 @@ describe("наводящие подсказки", () => {
     const h = editorGuidingHint(3, ["На странице есть заголовок <h1>"], "Напиши <h1>Название</h1>");
     expect(h.level).toBe(3);
     expect(h.analogous?.code.includes("<h1>Мой сайт")).toBe(false);
+    expect(h.text).toBe("Разбери похожий случай с другими словами — и допиши свой код.");
+    expect(h.text).not.toContain("сама");
+  });
+
+  it("первая ошибка показывает firstFix", () => {
+    const h = editorGuidingHint(1, ["У карточек скруглены углы"], "В правило .card добавь border-radius: 12px;");
+    expect(h.level).toBe(1);
+    expect(h.text).toContain("В правило .card добавь border-radius: 12px;");
+    expect(h.text).not.toContain("Подумай, какой кусочек");
+  });
+
+  it("первая ошибка без firstFix не падает", () => {
+    const h = editorGuidingHint(1, ["Проверка"], undefined);
+    expect(h.level).toBe(1);
+    expect(h.text.length).toBeGreaterThan(10);
+    expect(h.text).not.toContain("Подумай, какой кусочек");
+  });
+
+  it("вторая ошибка остаётся на уровне 2", () => {
+    const h = editorGuidingHint(2, ["Проверка"], "Исправь отступ");
+    expect(h.level).toBe(2);
   });
 });

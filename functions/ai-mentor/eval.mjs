@@ -58,6 +58,8 @@ const HINTS = {
   config_codes_missing: "Не задана переменная окружения ACCESS_CODES_SHA256.",
   config_codes_not_hashes: "В ACCESS_CODES_SHA256 не хеши. Вставьте строку, которую печатает scripts/mentor-codes.mjs, а не сами коды.",
   config_service_account: "Функции не назначен сервисный аккаунт ai-mentor.",
+  config_fail_store: "Не задана переменная YDB_DOCUMENT_API_ENDPOINT для общего счётчика неверных попыток.",
+  attempts: "Слишком много неверных попыток. Подождите 15 минут.",
   code: "Код доступа не подходит: проверьте MENTOR_CODE и что его хеш есть в ACCESS_CODES_SHA256.",
   origin: "В ALLOWED_ORIGINS нет http://localhost:3000.",
 };

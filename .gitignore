@@ -11,3 +11,7 @@ next-env.d.ts
 
 # Файлы Python (копируются из node_modules при сборке)
 public/pyodide/
+
+# Скомпилированный Python
+__pycache__/
+*.pyc
