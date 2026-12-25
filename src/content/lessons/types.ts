@@ -65,7 +65,10 @@ export type Check = CheckBase &
     /** Python: программа выполняется без ошибок */
     | { kind: "pyNoError"; stdin?: string[] }
     /** сценарий: студия играет в игру ребёнка по шагам и проверяет, что получилось */
-    | { kind: "scenario"; steps: ScenarioStep[] }
+    /** layout: сценарий зависит от размеров на экране — ждать, пока фрейм получит ширину */
+    | { kind: "scenario"; steps: ScenarioStep[]; layout?: true }
+    /** на холсте <canvas> закрашено не меньше minPixels точек */
+    | { kind: "canvasPainted"; selector: string; minPixels: number }
   );
 
 /** Шаг сценария проверки игры. */
@@ -74,6 +77,12 @@ export type ScenarioStep =
   | { type: { selector: string; value: string } }
   | { key: string; times?: number }
   | { wait: number }
+  /** указатель (мышь или палец) в точке x, y от левого верхнего угла элемента */
+  | { pointer: { selector: string; x: number; y: number } }
+  /** звук запускали не меньше стольких раз */
+  | { played: number }
+  /** в localStorage лежит это значение */
+  | { stored: { key: string; equals: string } }
   | {
       expect: {
         selector: string;
@@ -152,6 +161,8 @@ type LessonBase = {
   plannedWithMentor?: boolean;
   /** ширина проверочного фрейма, px (например 360 — как телефон); по умолчанию 800 */
   checkWidth?: number;
+  /** что уже лежит в localStorage перед проверкой (урок про сохранение) */
+  checkStorage?: Record<string, string>;
   /** язык урока: веб (по умолчанию) или Python */
   lang?: "web" | "python";
   /** поле робота для уроков Python */

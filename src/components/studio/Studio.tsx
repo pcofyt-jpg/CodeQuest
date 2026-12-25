@@ -230,7 +230,7 @@ function Workspace({ lesson, index, completedSlugs, starter, checkpoint, initial
     setGuideDismissed(false);
     setCompleteDismissed(false);
     if (isPython) void pyChecks.start(files, lesson.checks);
-    else webChecks.start(files, lesson.checks, lesson.checkWidth);
+    else webChecks.start(files, lesson.checks, lesson.checkWidth, lesson.checkStorage);
     setMobileView("lesson");
   };
 
