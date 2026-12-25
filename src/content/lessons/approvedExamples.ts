@@ -124,7 +124,15 @@ export const APPROVED_EXAMPLE_SLUGS: readonly string[] = [
   "chetnye-i-fokus",
   "anketa",
   "spor-pravil",
-  "tri-stranicy"
+  "tri-stranicy",
+  "koordinaty",
+  "letyashchij-sharik",
+  "mysh-i-palec",
+  "stolknoveniya",
+  "zvuk-v-igre",
+  "holst",
+  "lovec-monet",
+  "igra-istoriya"
 ];
 
 const approved = new Set(APPROVED_EXAMPLE_SLUGS);

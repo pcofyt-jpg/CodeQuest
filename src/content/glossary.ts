@@ -1275,6 +1275,106 @@ export const glossary: GlossaryTerm[] = [
       "каскад"
     ]
   },
+  {
+    "id": "js-coords",
+    "term": "Координаты x и y",
+    "group": "js",
+    "introducedIn": "koordinaty",
+    "what": "Два числа, которые задают место героя на поле: x считает пиксели вправо от левого края, y — вниз от верхнего. Точка (0, 0) — левый верхний угол, а к числу приклеивают \"px\".",
+    "example": "hero.style.left = x + \"px\";\nhero.style.top = y + \"px\";",
+    "aliases": [
+      "координаты",
+      "style.left",
+      "style.top",
+      "left",
+      "top"
+    ]
+  },
+  {
+    "id": "js-game-loop",
+    "term": "Игровой цикл",
+    "group": "js",
+    "introducedIn": "letyashchij-sharik",
+    "what": "Таймер, который много раз в секунду делает один шаг игры: сдвигает героя на speed пикселей, проверяет стены и рисует героя на новом месте. Команда speed = -speed разворачивает движение.",
+    "example": "setInterval(function () {\n  x = x + speed;\n  hero.style.left = x + \"px\";\n}, 20);",
+    "aliases": [
+      "игровой цикл",
+      "game loop",
+      "speed",
+      "скорость"
+    ]
+  },
+  {
+    "id": "js-pointermove",
+    "term": "pointermove",
+    "group": "js",
+    "introducedIn": "mysh-i-palec",
+    "what": "Событие движения указателя — срабатывает и для мыши, и для пальца на телефоне. Координаты event.clientX и event.clientY показывают место на экране; вычитая край поля, получаем место внутри него.",
+    "example": "field.addEventListener(\"pointermove\", function (event) {\n  const box = field.getBoundingClientRect();\n  hero.style.left = event.clientX - box.left - 15 + \"px\";\n});",
+    "aliases": [
+      "pointermove",
+      "clientX",
+      "clientY",
+      "указатель"
+    ]
+  },
+  {
+    "id": "js-collision",
+    "term": "Столкновение",
+    "group": "js",
+    "introducedIn": "stolknoveniya",
+    "what": "Проверка, коснулись ли два элемента на экране. Метод getBoundingClientRect() даёт их края (left, right, top, bottom): элементы пересекаются, если ни один не прошёл мимо другого.",
+    "example": "const a = first.getBoundingClientRect();\nconst b = second.getBoundingClientRect();\nreturn a.right > b.left && a.left < b.right && a.bottom > b.top && a.top < b.bottom;",
+    "aliases": [
+      "столкновение",
+      "getBoundingClientRect",
+      "touching",
+      "касание"
+    ]
+  },
+  {
+    "id": "js-audio",
+    "term": "new Audio и play()",
+    "group": "js",
+    "introducedIn": "zvuk-v-igre",
+    "what": "Команда new Audio(\"путь\") готовит звуковой эффект из библиотеки, а play() включает его. Перед запуском ставят currentTime = 0, чтобы звук сразу начинался с начала при быстром повторе.",
+    "example": "const ding = new Audio(\"zvuki/moneta.wav\");\nding.currentTime = 0;\nding.play();",
+    "aliases": [
+      "new Audio",
+      "Audio",
+      "play()",
+      "currentTime"
+    ]
+  },
+  {
+    "id": "html-canvas",
+    "term": "<canvas>",
+    "group": "html",
+    "introducedIn": "holst",
+    "what": "Тег-холст, на котором JavaScript рисует фигуры и сцены прямо в браузере. У холста задают ширину и высоту в пикселях, а «кисть» получают командой getContext(\"2d\").",
+    "example": "<canvas id=\"picture\" width=\"300\" height=\"200\"></canvas>",
+    "aliases": [
+      "canvas",
+      "<canvas>",
+      "getContext",
+      "холст"
+    ]
+  },
+  {
+    "id": "js-canvas",
+    "term": "fillRect и arc",
+    "group": "js",
+    "introducedIn": "holst",
+    "what": "Команды рисования на холсте: fillStyle задаёт цвет, fillRect(x, y, ширина, высота) рисует прямоугольник, а beginPath(), arc(x, y, радиус, 0, Math.PI * 2) и fill() рисуют круг.",
+    "example": "pen.fillStyle = \"gold\";\npen.beginPath();\npen.arc(150, 50, 30, 0, Math.PI * 2);\npen.fill();",
+    "aliases": [
+      "fillRect",
+      "arc",
+      "fillStyle",
+      "beginPath",
+      "fill()"
+    ]
+  },
 ];
 
 const aliasMap = new Map<string, string[]>();
