@@ -143,6 +143,10 @@ export const APPROVED_EXAMPLE_SLUGS: readonly string[] = [
   "py-slovar",
   "py-chat-bot",
   "py-priklyuchenie",
+  "lichnye-dannye",
+  "chya-kartinka",
+  "pravda-ili-net",
+  "oshibki-ii",
 ];
 
 const approved = new Set(APPROVED_EXAMPLE_SLUGS);
