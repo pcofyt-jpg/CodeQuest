@@ -508,5 +508,65 @@
     "html": "<header>\n  <h1>Летний лагерь юных программистов</h1>\n  <p>Две недели игр, кода и новых друзей.</p>\n  <img src=\"kartinki/raketa.svg\" alt=\"Ракета — символ лагеря\">\n</header>\n\n<main>\n  <section class=\"features\">\n    <div class=\"feature\">\n      <h2>Игры на JavaScript</h2>\n      <p>Своя игра к концу смены.</p>\n    </div>\n    <div class=\"feature\">\n      <h2>Роботы на Python</h2>\n      <p>Управляй роботом кодом.</p>\n    </div>\n    <div class=\"feature\">\n      <h2>Свой сайт</h2>\n      <p>Опубликуем вместе.</p>\n    </div>\n  </section>\n\n  <section class=\"signup\">\n    <h2>Запись</h2>\n    <label for=\"name\">Имя</label>\n    <input id=\"name\" type=\"text\">\n    <label for=\"email\">Почта родителя</label>\n    <input id=\"email\" type=\"email\">\n    <button class=\"btn\" type=\"button\">Записаться</button>\n  </section>\n</main>\n",
     "css": ":root {\n  --accent: #2f5be8;\n  --soft: #e7f5ff;\n}\n\nbody {\n  font-family: Verdana, sans-serif;\n  margin: 0;\n}\n\nheader {\n  background-color: var(--accent);\n  color: white;\n  text-align: center;\n  padding: 24px 16px;\n}\n\nimg {\n  max-width: 100%;\n}\n\nmain {\n  padding: 16px;\n}\n\n.features {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));\n  gap: 12px;\n}\n\n.feature {\n  background-color: var(--soft);\n  padding: 12px;\n  border-radius: 12px;\n}\n\n.signup {\n  display: grid;\n  gap: 8px;\n  max-width: 320px;\n  margin-top: 16px;\n}\n\n.btn {\n  background-color: var(--accent);\n  color: white;\n  border: none;\n  padding: 12px;\n  border-radius: 12px;\n  transition: transform 0.3s;\n}\n\n.btn:hover {\n  transform: scale(1.05);\n}\n",
     "js": ""
+  },
+  "cikl-for": {
+    "html": "<h1>Звёздное небо</h1>\n<button id=\"star\">Зажечь звёзды</button>\n<p id=\"sky\"></p>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  padding: 24px;\n  line-height: 1.5;\n}\n\nbutton {\n  font-size: 18px;\n  padding: 10px 18px;\n  border: none;\n  border-radius: 12px;\n  background-color: #ffb84d;\n}\n\ninput {\n  font-size: 18px;\n  padding: 8px;\n}\n",
+    "js": "const star = document.querySelector(\"#star\");\nconst sky = document.querySelector(\"#sky\");\n\nstar.addEventListener(\"click\", function () {\n  let text = \"\";\n  for (let i = 0; i < 10; i = i + 1) {\n    text = text + \"⭐\";\n  }\n  sky.textContent = text;\n});\n"
+  },
+  "perebor-spiska": {
+    "html": "<h1>Мои игры</h1>\n<button id=\"show\">Показать все</button>\n<p id=\"out\"></p>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  padding: 24px;\n  line-height: 1.5;\n}\n\nbutton {\n  font-size: 18px;\n  padding: 10px 18px;\n  border: none;\n  border-radius: 12px;\n  background-color: #ffb84d;\n}\n\ninput {\n  font-size: 18px;\n  padding: 8px;\n}\n",
+    "js": "const games = [\"Шахматы\", \"Прятки\", \"Футбол\", \"Лото\"];\nconst show = document.querySelector(\"#show\");\nconst out = document.querySelector(\"#out\");\n\nshow.addEventListener(\"click\", function () {\n  let text = \"\";\n  for (let i = 0; i < games.length; i = i + 1) {\n    text = text + games[i] + \"; \";\n  }\n  out.textContent = text;\n});\n"
+  },
+  "spisok-rastet": {
+    "html": "<h1>Список покупок</h1>\n<input id=\"item\" placeholder=\"Что купить?\">\n<button id=\"add\">Добавить</button>\n<p>Всего: <span id=\"total\">0</span></p>\n<p id=\"list\"></p>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  padding: 24px;\n  line-height: 1.5;\n}\n\nbutton {\n  font-size: 18px;\n  padding: 10px 18px;\n  border: none;\n  border-radius: 12px;\n  background-color: #ffb84d;\n}\n\ninput {\n  font-size: 18px;\n  padding: 8px;\n}\n",
+    "js": "const items = [];\nconst item = document.querySelector(\"#item\");\nconst add = document.querySelector(\"#add\");\nconst total = document.querySelector(\"#total\");\nconst list = document.querySelector(\"#list\");\n\nadd.addEventListener(\"click\", function () {\n  items.push(item.value);\n  list.textContent = items.join(\", \");\n  total.textContent = items.length;\n  item.value = \"\";\n});\n"
+  },
+  "novye-elementy": {
+    "html": "<h1>Мои герои</h1>\n<div id=\"cards\"></div>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  padding: 24px;\n  line-height: 1.5;\n}\n\nbutton {\n  font-size: 18px;\n  padding: 10px 18px;\n  border: none;\n  border-radius: 12px;\n  background-color: #ffb84d;\n}\n\ninput {\n  font-size: 18px;\n  padding: 8px;\n}\n\n.card {\n  padding: 16px;\n  margin-bottom: 12px;\n  border-radius: 12px;\n  background-color: #e7f5ec;\n}\n",
+    "js": "const heroes = [\"Лис\", \"Робот Кью\", \"Дракон\"];\nconst cards = document.querySelector(\"#cards\");\n\nfor (let i = 0; i < heroes.length; i = i + 1) {\n  const card = document.createElement(\"div\");\n  card.className = \"card\";\n  card.textContent = heroes[i];\n  cards.append(card);\n}\n"
+  },
+  "spisok-del": {
+    "html": "<h1>Мои дела</h1>\n<input id=\"task\" placeholder=\"Новое дело\">\n<button id=\"add\">Добавить</button>\n<ul id=\"todo\"></ul>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  padding: 24px;\n  line-height: 1.5;\n}\n\nbutton {\n  font-size: 18px;\n  padding: 10px 18px;\n  border: none;\n  border-radius: 12px;\n  background-color: #ffb84d;\n}\n\ninput {\n  font-size: 18px;\n  padding: 8px;\n}\n",
+    "js": "const task = document.querySelector(\"#task\");\nconst add = document.querySelector(\"#add\");\nconst todo = document.querySelector(\"#todo\");\n\nadd.addEventListener(\"click\", function () {\n  const text = task.value.trim();\n  if (text === \"\") {\n    return;\n  }\n  const li = document.createElement(\"li\");\n  li.textContent = text;\n  todo.append(li);\n  task.value = \"\";\n});\n"
+  },
+  "temnaya-tema": {
+    "html": "<h1>Мой дневник</h1>\n<p>Сегодня я научился переключать темы.</p>\n<button id=\"theme\">Сменить тему</button>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  padding: 24px;\n  line-height: 1.5;\n}\n\nbutton {\n  font-size: 18px;\n  padding: 10px 18px;\n  border: none;\n  border-radius: 12px;\n  background-color: #ffb84d;\n}\n\ninput {\n  font-size: 18px;\n  padding: 8px;\n}\n\n.dark {\n  background-color: #1b2440;\n  color: white;\n}\n",
+    "js": "const theme = document.querySelector(\"#theme\");\n\ntheme.addEventListener(\"click\", function () {\n  document.body.classList.toggle(\"dark\");\n});\n"
+  },
+  "mnogo-knopok": {
+    "html": "<h1>Что тебе нравится?</h1>\n<button class=\"card\">Космос</button>\n<button class=\"card\">Котики</button>\n<button class=\"card\">Роботы</button>\n<button class=\"card\">Музыка</button>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  padding: 24px;\n  line-height: 1.5;\n}\n\nbutton {\n  font-size: 18px;\n  padding: 10px 18px;\n  border: none;\n  border-radius: 12px;\n  background-color: #ffb84d;\n}\n\ninput {\n  font-size: 18px;\n  padding: 8px;\n}\n\n.liked {\n  background-color: #8ce99a;\n}\n",
+    "js": "const cards = document.querySelectorAll(\".card\");\n\nfor (let i = 0; i < cards.length; i = i + 1) {\n  cards[i].addEventListener(\"click\", function (event) {\n    event.target.classList.toggle(\"liked\");\n  });\n}\n"
+  },
+  "funkciya-return": {
+    "html": "<h1>Очки команды</h1>\n<button id=\"red\">Красные</button>\n<button id=\"blue\">Синие</button>\n<p>Сумма: <span id=\"result\">0</span></p>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  padding: 24px;\n  line-height: 1.5;\n}\n\nbutton {\n  font-size: 18px;\n  padding: 10px 18px;\n  border: none;\n  border-radius: 12px;\n  background-color: #ffb84d;\n}\n\ninput {\n  font-size: 18px;\n  padding: 8px;\n}\n",
+    "js": "const redPoints = [5, 10, 20];\nconst bluePoints = [7, 7, 7, 7];\nconst result = document.querySelector(\"#result\");\n\nfunction sum(list) {\n  let total = 0;\n  for (let i = 0; i < list.length; i = i + 1) {\n    total = total + list[i];\n  }\n  return total;\n}\n\ndocument.querySelector(\"#red\").addEventListener(\"click\", function () {\n  result.textContent = sum(redPoints);\n});\ndocument.querySelector(\"#blue\").addEventListener(\"click\", function () {\n  result.textContent = sum(bluePoints);\n});\n"
+  },
+  "rekord": {
+    "html": "<h1>Кликер с рекордом</h1>\n<p>Очки: <span id=\"score\">0</span></p>\n<p>Рекорд: <span id=\"best\">0</span></p>\n<button id=\"hit\">Жми!</button>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  padding: 24px;\n  line-height: 1.5;\n}\n\nbutton {\n  font-size: 18px;\n  padding: 10px 18px;\n  border: none;\n  border-radius: 12px;\n  background-color: #ffb84d;\n}\n\ninput {\n  font-size: 18px;\n  padding: 8px;\n}\n",
+    "js": "let score = 0;\nconst scoreText = document.querySelector(\"#score\");\nconst best = document.querySelector(\"#best\");\nlet record = Number(localStorage.getItem(\"record\"));\nbest.textContent = record;\n\ndocument.querySelector(\"#hit\").addEventListener(\"click\", function () {\n  score = score + 1;\n  scoreText.textContent = score;\n  if (score > record) {\n    record = score;\n    best.textContent = record;\n    localStorage.setItem(\"record\", record);\n  }\n});\n"
+  },
+  "pochini-spisok": {
+    "html": "<h1>Гости праздника</h1>\n<input id=\"name\" placeholder=\"Имя гостя\">\n<button id=\"add\">Позвать</button>\n<ul id=\"list\"></ul>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  padding: 24px;\n  line-height: 1.5;\n}\n\nbutton {\n  font-size: 18px;\n  padding: 10px 18px;\n  border: none;\n  border-radius: 12px;\n  background-color: #ffb84d;\n}\n\ninput {\n  font-size: 18px;\n  padding: 8px;\n}\n",
+    "js": "const guests = [\"Маша\"];\nconst nameField = document.querySelector(\"#name\");\nconst list = document.querySelector(\"#list\");\n\nfunction show() {\n  list.textContent = \"\";\n  for (let i = 0; i < guests.length; i = i + 1) {\n    const li = document.createElement(\"li\");\n    li.textContent = guests[i];\n    list.append(li);\n  }\n}\n\ndocument.querySelector(\"#add\").addEventListener(\"click\", function () {\n  guests.push(nameField.value);\n  show();\n});\n\nshow();\n"
+  },
+  "igra-na-pamyat": {
+    "html": "<h1>Найди пару</h1>\n<p>Пар найдено: <span id=\"found\">0</span> из 3</p>\n<div id=\"field\"></div>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  padding: 24px;\n  line-height: 1.5;\n}\n\nbutton {\n  font-size: 18px;\n  padding: 10px 18px;\n  border: none;\n  border-radius: 12px;\n  background-color: #ffb84d;\n}\n\ninput {\n  font-size: 18px;\n  padding: 8px;\n}\n\n.tile {\n  width: 72px;\n  height: 72px;\n  margin: 4px;\n  font-size: 32px;\n}\n",
+    "js": "const icons = [\"🐱\", \"🐶\", \"🦊\", \"🐱\", \"🐶\", \"🦊\"];\nconst field = document.querySelector(\"#field\");\nconst foundText = document.querySelector(\"#found\");\nlet first = null;\nlet found = 0;\n\nfor (let i = 0; i < icons.length; i = i + 1) {\n  const card = document.createElement(\"button\");\n  card.className = \"tile\";\n  card.textContent = \"?\";\n  card.addEventListener(\"click\", function () {\n    if (card.textContent !== \"?\") {\n      return;\n    }\n    card.textContent = icons[i];\n    if (first === null) {\n      first = card;\n      return;\n    }\n    const second = first;\n    first = null;\n    if (second.textContent === card.textContent) {\n      found = found + 1;\n      foundText.textContent = found;\n    } else {\n      setTimeout(function () {\n        second.textContent = \"?\";\n        card.textContent = \"?\";\n      }, 600);\n    }\n  });\n  field.append(card);\n}\n"
+  },
+  "svoyo-prilozhenie": {
+    "html": "<h1>Книга желаний</h1>\n<input id=\"item\" placeholder=\"Моё желание\">\n<button id=\"add\">Записать</button>\n<ul id=\"list\"></ul>\n",
+    "css": "body {\n  font-family: Verdana, sans-serif;\n  padding: 24px;\n  line-height: 1.5;\n}\n\nbutton {\n  font-size: 18px;\n  padding: 10px 18px;\n  border: none;\n  border-radius: 12px;\n  background-color: #ffb84d;\n}\n\ninput {\n  font-size: 18px;\n  padding: 8px;\n}\n\n.done {\n  color: #2b7a3d;\n  text-decoration: line-through;\n}\n",
+    "js": "const item = document.querySelector(\"#item\");\nconst list = document.querySelector(\"#list\");\n\ndocument.querySelector(\"#add\").addEventListener(\"click\", function () {\n  const text = item.value.trim();\n  if (text === \"\") {\n    return;\n  }\n  const li = document.createElement(\"li\");\n  li.textContent = text;\n  li.addEventListener(\"click\", function () {\n    li.classList.toggle(\"done\");\n  });\n  list.append(li);\n  item.value = \"\";\n});\n"
   }
 }

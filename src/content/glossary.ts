@@ -938,6 +938,141 @@ export const glossary: GlossaryTerm[] = [
     aliases: ["split", "endswith", "url.split"],
     introducedIn: "kiber-fishing",
   },
+
+  // ---------- Курс 5: JavaScript: списки и циклы ----------
+  {
+    "id": "js-for",
+    "term": "for (…) { … }",
+    "group": "js",
+    "what": "Цикл for повторяет команды между фигурными скобками нужное число раз. В круглых скобках три части: старт счётчика (let i = 0), условие продолжения (i < 10) и шаг (i = i + 1).",
+    "example": "let text = \"\";\nfor (let i = 0; i < 5; i = i + 1) {\n  text = text + \"⭐\";\n}",
+    "aliases": [
+      "for",
+      "цикл for",
+      "for (let i = 0"
+    ],
+    "introducedIn": "cikl-for"
+  },
+  {
+    "id": "js-loop-array",
+    "term": "Перебор списка",
+    "group": "js",
+    "what": "Цикл for по массиву от 0 до list.length. На каждом шаге list[i] даёт очередной элемент списка, а list.length — количество элементов.",
+    "example": "const games = [\"Шахматы\", \"Прятки\"];\nfor (let i = 0; i < games.length; i = i + 1) {\n  text = text + games[i] + \"; \";\n}",
+    "note": "Пиши строгое условие i < list.length: последний элемент имеет номер length - 1.",
+    "aliases": [
+      "length",
+      "games[i]",
+      "games.length",
+      "перебор списка"
+    ],
+    "introducedIn": "perebor-spiska"
+  },
+  {
+    "id": "js-push",
+    "term": "push и join",
+    "group": "js",
+    "what": "push добавляет новое значение в конец списка (массива). join(\", \") склеивает все элементы списка в одну строку, ставя между ними указанный разделитель.",
+    "example": "const items = [];\nitems.push(\"Хлеб\");\nitems.push(\"Сыр\");\nlist.textContent = items.join(\", \");",
+    "aliases": [
+      "push",
+      "join",
+      "items.push",
+      "join(\", \")"
+    ],
+    "introducedIn": "spisok-rastet"
+  },
+  {
+    "id": "js-create-element",
+    "term": "createElement и append",
+    "group": "js",
+    "what": "document.createElement(\"div\") создаёт новый HTML-элемент из кода, className задаёт ему класс, а container.append(el) добавляет элемент на страницу.",
+    "example": "const card = document.createElement(\"div\");\ncard.className = \"card\";\ncard.textContent = \"Лис\";\ncards.append(card);",
+    "aliases": [
+      "createElement",
+      "document.createElement",
+      "append",
+      "className"
+    ],
+    "introducedIn": "novye-elementy"
+  },
+  {
+    "id": "js-classlist",
+    "term": "classList",
+    "group": "js",
+    "what": "Список CSS-классов элемента. classList.toggle(\"dark\") включает класс, если его не было, и выключает, если он уже стоит. Также есть add (добавить) и remove (убрать).",
+    "example": "document.body.classList.toggle(\"dark\");",
+    "aliases": [
+      "classList",
+      "classList.toggle",
+      "toggle",
+      "document.body"
+    ],
+    "introducedIn": "temnaya-tema"
+  },
+  {
+    "id": "js-query-all",
+    "term": "querySelectorAll",
+    "group": "js",
+    "what": "Находит на странице сразу все элементы по селектору (например, все кнопки с классом .card) и возвращает их списком, который удобно обойти циклом for.",
+    "example": "const cards = document.querySelectorAll(\".card\");\nfor (let i = 0; i < cards.length; i = i + 1) {\n  cards[i].textContent = i + 1;\n}",
+    "aliases": [
+      "querySelectorAll",
+      "document.querySelectorAll"
+    ],
+    "introducedIn": "mnogo-knopok"
+  },
+  {
+    "id": "js-event-target",
+    "term": "event.target",
+    "group": "js",
+    "what": "Элемент страницы, на который нажал пользователь. Удобно, когда один и тот же обработчик повешен на много кнопок сразу и нужно изменить только нажатую.",
+    "example": "cards[i].addEventListener(\"click\", function (event) {\n  event.target.classList.toggle(\"liked\");\n});",
+    "aliases": [
+      "event.target",
+      "target"
+    ],
+    "introducedIn": "mnogo-knopok"
+  },
+  {
+    "id": "js-return",
+    "term": "return",
+    "group": "js",
+    "what": "Команда return внутри функции сразу останавливает её работу и возвращает указанный результат туда, откуда функцию вызвали. Без значения return сразу прекращает функцию.",
+    "example": "function sum(list) {\n  let total = 0;\n  for (let i = 0; i < list.length; i = i + 1) {\n    total = total + list[i];\n  }\n  return total;\n}",
+    "aliases": [
+      "return"
+    ],
+    "introducedIn": "funkciya-return"
+  },
+  {
+    "id": "js-local-storage",
+    "term": "localStorage",
+    "group": "js",
+    "what": "Память браузера для твоего сайта: данные в ней сохраняются даже после обновления страницы. setItem записывает значение по ключу, а getItem достаёт его обратно как текст.",
+    "example": "localStorage.setItem(\"record\", 12);\nconst best = Number(localStorage.getItem(\"record\"));",
+    "note": "В localStorage хранятся только строки — для чисел используй Number(...).",
+    "aliases": [
+      "localStorage",
+      "setItem",
+      "getItem",
+      "localStorage.setItem",
+      "localStorage.getItem"
+    ],
+    "introducedIn": "rekord"
+  },
+  {
+    "id": "js-set-timeout",
+    "term": "setTimeout",
+    "group": "js",
+    "what": "Запускает функцию один раз через заданную паузу в миллисекундах (1000 мс = 1 секунда). Удобно, когда нужно ненадолго показать карточку и потом закрыть её.",
+    "example": "setTimeout(function () {\n  card.textContent = \"?\";\n}, 600);",
+    "aliases": [
+      "setTimeout",
+      "null"
+    ],
+    "introducedIn": "igra-na-pamyat"
+  },
 ];
 
 const aliasMap = new Map<string, string[]>();

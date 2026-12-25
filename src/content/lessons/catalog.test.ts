@@ -29,9 +29,10 @@ describe("каталог уроков", () => {
     const order = lessons.map((l) => l.course);
     expect(order.filter((c, i) => i === 0 || c !== order[i - 1])).toEqual([
       "start", "pervyj-sajt", "struktura", "zadachnik-1", "nastoyashchij-sajt", "zadachnik-2", "obrazec",
-      "python", "kiber", "igry", "pro-verstka",
+      "python", "kiber", "igry", "pro-verstka", "js-spiski",
     ]);
     expect(courseLessons("pro-verstka")).toHaveLength(12);
+    expect(courseLessons("js-spiski")).toHaveLength(12);
     expect(courseLessons("zadachnik-1")).toHaveLength(6);
     expect(courseLessons("obrazec")).toHaveLength(6);
     expect(courseLessons("struktura")).toHaveLength(8);
