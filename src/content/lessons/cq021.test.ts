@@ -6,8 +6,8 @@ import { glossary } from "@/content/glossary";
 const lesson = (slug: string) => lessons.find((l) => l.slug === slug)!;
 
 describe("CQ-021: признак утверждённого примера", () => {
-  it("стоит на всех 120 уроках каталога и ни на чём больше", () => {
-    expect(lessons).toHaveLength(120);
+  it("стоит на всех 128 уроках каталога и ни на чём больше", () => {
+    expect(lessons).toHaveLength(128);
     expect(new Set(APPROVED_EXAMPLE_SLUGS)).toEqual(new Set(lessons.map((l) => l.slug)));
     expect(isExampleApproved("net-takogo-uroka")).toBe(false);
   });

@@ -45,6 +45,7 @@ export const COURSE_CARD_TITLE: Record<string, string> = {
   "pro-verstka": "Профи вёрстка",
   "js-spiski": "Списки и циклы",
   stranicy: "Несколько страниц",
+  "igry-dvizhenie": "Игры в движении",
 };
 
 export const COURSE_CARD_TONE: Record<string, { bg: string; border: string }> = {
@@ -61,6 +62,7 @@ export const COURSE_CARD_TONE: Record<string, { bg: string; border: string }> = 
   "pro-verstka": { bg: "#e3f0fb", border: "#c5ddf2" },
   "js-spiski": { bg: "#e2f7f1", border: "#b8eadb" },
   stranicy: { bg: "#e3f2fd", border: "#bbdefb" },
+  "igry-dvizhenie": { bg: "#fff1e0", border: "#ffd6a5" },
 };
 
 export function cardTitle(course: Course): string {
