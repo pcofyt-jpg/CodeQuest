@@ -147,6 +147,10 @@ export const APPROVED_EXAMPLE_SLUGS: readonly string[] = [
   "chya-kartinka",
   "pravda-ili-net",
   "oshibki-ii",
+  "ii-sleduyushchee-slovo",
+  "ii-yasnyj-zapros",
+  "ii-pamyat-i-vydumki",
+  "ii-stop-sver-reshi",
 ];
 
 const approved = new Set(APPROVED_EXAMPLE_SLUGS);

@@ -108,6 +108,7 @@ export const COURSE_CARD_TITLE: Record<string, string> = {
   stranicy: "Несколько страниц",
   "igry-dvizhenie": "Игры в движении",
   internet: "Умный интернет",
+  nejroseti: "Нейросети",
 };
 
 export const COURSE_CARD_TONE: Record<string, { bg: string; border: string }> = {
@@ -127,6 +128,7 @@ export const COURSE_CARD_TONE: Record<string, { bg: string; border: string }> = 
   stranicy: { bg: "#e3f2fd", border: "#bbdefb" },
   "igry-dvizhenie": { bg: "#fff1e0", border: "#ffd6a5" },
   internet: { bg: "#fdeaf1", border: "#f6c9da" },
+  nejroseti: { bg: "#e7ecff", border: "#c9d3fb" },
 };
 
 export function cardTitle(course: Course): string {
