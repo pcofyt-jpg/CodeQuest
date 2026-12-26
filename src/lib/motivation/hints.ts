@@ -37,7 +37,7 @@ export function editorGuidingHint(
   }
   return {
     level: 3,
-    text: "Разбери похожий случай с другими словами — и допиши свой код сама.",
+    text: "Разбери похожий случай с другими словами — и допиши свой код.",
     analogous: {
       title: "Похожий случай",
       code: analogousSnippet(focus),

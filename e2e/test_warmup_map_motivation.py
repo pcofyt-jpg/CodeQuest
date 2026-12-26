@@ -152,8 +152,8 @@ with sync_playwright() as p:
         pg.get_by_label("Кусочки кода").get_by_role("button", name=name, exact=True).click()
     pg.get_by_role("button", name="Проверить").click()
     pg.get_by_role("button", name="Дальше").click()
-    ok("мост в редактор", "Теперь напиши код сама" in pg.inner_text("body"))
-    pg.get_by_role("button", name="Теперь напиши код сама →").click()
+    ok("мост в редактор", "Теперь напиши код" in pg.inner_text("body"))
+    pg.get_by_role("button", name="Теперь напиши код →").click()
     wait_editor(pg)
     ok("после моста открыт CodeMirror", pg.locator(".cm-content").count() == 1)
 

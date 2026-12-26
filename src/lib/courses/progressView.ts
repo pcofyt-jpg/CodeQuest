@@ -109,6 +109,10 @@ export const COURSE_CARD_TITLE: Record<string, string> = {
   "igry-dvizhenie": "Игры в движении",
   internet: "Умный интернет",
   nejroseti: "Нейросети",
+  "py-oshibki": "Детектив ошибок",
+  "py-funkcii": "Функции",
+  "py-dannye": "Данные",
+  "py-proekt": "Свой проект",
 };
 
 export const COURSE_CARD_TONE: Record<string, { bg: string; border: string }> = {
@@ -129,6 +133,10 @@ export const COURSE_CARD_TONE: Record<string, { bg: string; border: string }> = 
   "igry-dvizhenie": { bg: "#fff1e0", border: "#ffd6a5" },
   internet: { bg: "#fdeaf1", border: "#f6c9da" },
   nejroseti: { bg: "#e7ecff", border: "#c9d3fb" },
+  "py-oshibki": { bg: "#fff4e0", border: "#f5dcae" },
+  "py-funkcii": { bg: "#e4f0fc", border: "#c3dcf4" },
+  "py-dannye": { bg: "#e6f6ea", border: "#c4e6cd" },
+  "py-proekt": { bg: "#fdeaf1", border: "#f6c9da" },
 };
 
 export function cardTitle(course: Course): string {

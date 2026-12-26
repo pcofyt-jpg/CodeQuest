@@ -14,9 +14,9 @@ const ref = (slug: string): ProjectFiles => {
 export const courseInternet: Lesson[] = [
   {
     "track": "practice",
-    "course": "internet",
+    "course": "start",
     "slug": "lichnye-dannye",
-    "number": 1,
+    "number": 5,
     "title": "Личные данные и цифровой след",
     "goal": "Ты найдёшь на чужой странице всё, что опасно рассказывать незнакомцам.",
     "explanation": [
@@ -178,7 +178,7 @@ export const courseInternet: Lesson[] = [
     "track": "practice",
     "course": "internet",
     "slug": "chya-kartinka",
-    "number": 2,
+    "number": 1,
     "title": "Чья это картинка?",
     "goal": "Ты подпишешь картинку так, как делают настоящие редакторы.",
     "explanation": [
@@ -315,7 +315,7 @@ export const courseInternet: Lesson[] = [
     "track": "practice",
     "course": "internet",
     "slug": "pravda-ili-net",
-    "number": 3,
+    "number": 2,
     "title": "Правда или нет?",
     "goal": "Ты проверишь три «факта» и покажешь, где это узнал.",
     "explanation": [
@@ -471,7 +471,7 @@ export const courseInternet: Lesson[] = [
     "track": "practice",
     "course": "internet",
     "slug": "oshibki-ii",
-    "number": 4,
+    "number": 3,
     "title": "ИИ тоже ошибается",
     "goal": "Ты поймаешь ИИ на трёх ошибках в коде.",
     "explanation": [

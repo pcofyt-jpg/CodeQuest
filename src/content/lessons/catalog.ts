@@ -14,6 +14,7 @@ import { courseIgryDvizhenie } from "./courseIgryDvizhenie";
 import { coursePython2 } from "./coursePython2";
 import { courseInternet } from "./courseInternet";
 import { courseNejroseti } from "./courseNejroseti";
+import { courseNejrosetiDannye, coursePyDannye, coursePyFunkcii, coursePyOshibki, coursePyProekt } from "./coursePython3";
 
 /**
  * Учебный маршрут MVP.
@@ -1173,23 +1174,30 @@ button.addEventListener("click", function () {
 export const lessons: Lesson[] = [
   // Сайты и игры (HTML/CSS/JS)
   ...course0,
+  // Урок о личных данных стоит в «Старте»: до первых страниц о себе.
+  ...courseInternet.filter((l) => l.course === "start"),
   ...course1,
   ...courseStruktura,
   ...courseZadachnik1,
   ...course2,
   ...courseZadachnik2,
-  ...courseObrazec,
   ...course3,
-  ...course4,
-  ...courseJsSpiski,
+  ...courseObrazec,
   ...courseStranicy,
+  ...courseJsSpiski,
   ...courseIgryDvizhenie,
-  ...courseInternet,
-  // Python
+  ...course4,
+  ...courseInternet.filter((l) => l.course === "internet"),
+  // Python — второй большой курс
   ...coursePython,
   ...coursePython2,
+  ...coursePyOshibki,
+  ...coursePyFunkcii,
+  ...coursePyDannye,
   ...courseKiber,
   ...courseNejroseti,
+  ...courseNejrosetiDannye,
+  ...coursePyProekt,
 ];
 
 /** Уроки одного курса. */
