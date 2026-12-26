@@ -12,6 +12,7 @@ import { courseJsSpiski } from "./courseJsSpiski";
 import { courseStranicy } from "./courseStranicy";
 import { courseIgryDvizhenie } from "./courseIgryDvizhenie";
 import { coursePython2 } from "./coursePython2";
+import { courseEkzameny } from "./courseEkzameny";
 import { courseInternet } from "./courseInternet";
 import { courseNejroseti } from "./courseNejroseti";
 import { courseNejrosetiDannye, coursePyDannye, coursePyFunkcii, coursePyOshibki, coursePyProekt } from "./coursePython3";
@@ -1188,6 +1189,7 @@ export const lessons: Lesson[] = [
   ...courseIgryDvizhenie,
   ...course4,
   ...courseInternet.filter((l) => l.course === "internet"),
+  ...courseEkzameny,
   // Python — второй большой курс
   ...coursePython,
   ...coursePython2,

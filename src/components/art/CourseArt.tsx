@@ -23,6 +23,7 @@ const ART_FILE: Record<string, string> = {
   stranicy: "stranicy.webp",
   "igry-dvizhenie": "igry-dvizhenie.webp",
   internet: "stranicy.webp",
+  ekzameny: "pervyj-sajt.webp",
   proekty: "proekty.webp",
 };
 

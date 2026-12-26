@@ -374,6 +374,23 @@ export const courses: Course[] = [
       "писать программу по описанию",
     ],
   },
+  {
+    id: "ekzameny",
+    number: 23,
+    standalone: true,
+    label: "Экзамены",
+    title: "Экзамены: сайты и программы",
+    description: "Три заказа без готового плана: страница, счётчик шагов и книжная полка.",
+    planet: "#e8590c",
+    status: "ready",
+    requires: "js-spiski",
+    skills: [
+      "верстать страницу по заказу",
+      "писать программу по описанию",
+      "проверять неправильный ввод",
+      "собирать приложение с нуля",
+    ],
+  },
 ];
 
 export type BigCourseId = "web" | "python";
@@ -394,7 +411,7 @@ export const BIG_COURSES: BigCourse[] = [
     id: "web",
     title: "Сайты и игры (HTML/CSS/JS)",
     shortTitle: "Сайты и игры",
-    description: "От первого тега до многостраничных сайтов, мини-игр, игр в движении и умного интернета.",
+    description: "От первого тега до многостраничных сайтов, игр в движении и своих программ на экзамене.",
     artId: "pervyj-sajt",
     tone: { bg: "#e7f5ec", border: "#c9e6d2" },
     chapterIds: [
@@ -411,6 +428,7 @@ export const BIG_COURSES: BigCourse[] = [
       "igry-dvizhenie",
       "pro-verstka",
       "internet",
+      "ekzameny",
     ],
   },
   {
