@@ -32,13 +32,14 @@ describe("каталог уроков", () => {
     expect(order.filter((c, i) => i === 0 || c !== order[i - 1])).toEqual([
       "start", "pervyj-sajt", "struktura", "zadachnik-1", "nastoyashchij-sajt", "zadachnik-2", "obrazec",
       "igry", "pro-verstka", "js-spiski", "stranicy", "igry-dvizhenie", "internet",
-      "python", "python-2", "kiber",
+      "python", "python-2", "kiber", "nejroseti",
     ]);
     expect(courseLessons("pro-verstka")).toHaveLength(12);
     expect(courseLessons("js-spiski")).toHaveLength(12);
     expect(courseLessons("stranicy")).toHaveLength(10);
     expect(courseLessons("igry-dvizhenie")).toHaveLength(8);
     expect(courseLessons("internet")).toHaveLength(4);
+    expect(courseLessons("nejroseti")).toHaveLength(4);
     expect(courseLessons("zadachnik-1")).toHaveLength(6);
     expect(courseLessons("obrazec")).toHaveLength(6);
     expect(courseLessons("struktura")).toHaveLength(8);
@@ -230,17 +231,18 @@ describe("applyAdditions: вставка перед тегом", () => {
 });
 
 describe("два больших сквозных курса", () => {
-  it("покрывают все 142 урока и переходят между главами внутри курса", () => {
+  it("покрывают все 146 уроков и переходят между главами внутри курса", () => {
     expect(BIG_COURSES.map((b) => b.id)).toEqual(["web", "python"]);
     const webLessons = BIG_COURSES[0]!.chapterIds.flatMap((id) => courseLessons(id));
     const pyLessons = BIG_COURSES[1]!.chapterIds.flatMap((id) => courseLessons(id));
     expect(webLessons).toHaveLength(112);
-    expect(pyLessons).toHaveLength(30);
+    expect(pyLessons).toHaveLength(34);
     expect(nextLessonInBigCourse("py-def")?.slug).toBe("py-sluchaj");
     expect(nextLessonInBigCourse("py-priklyuchenie")?.slug).toBe("kiber-vhod");
     expect(nextLessonInBigCourse("igra-istoriya")?.slug).toBe("lichnye-dannye");
     expect(nextLessonInBigCourse("oshibki-ii")).toBeNull();
     expect(prevLessonInBigCourse("lichnye-dannye")?.slug).toBe("igra-istoriya");
-    expect(nextLessonInBigCourse("kiber-kvest")).toBeNull();
+    expect(nextLessonInBigCourse("kiber-kvest")?.slug).toBe("ii-sleduyushchee-slovo");
+    expect(nextLessonInBigCourse("ii-stop-sver-reshi")).toBeNull();
   });
 });

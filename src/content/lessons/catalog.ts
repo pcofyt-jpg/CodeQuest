@@ -13,6 +13,7 @@ import { courseStranicy } from "./courseStranicy";
 import { courseIgryDvizhenie } from "./courseIgryDvizhenie";
 import { coursePython2 } from "./coursePython2";
 import { courseInternet } from "./courseInternet";
+import { courseNejroseti } from "./courseNejroseti";
 
 /**
  * Учебный маршрут MVP.
@@ -1188,6 +1189,7 @@ export const lessons: Lesson[] = [
   ...coursePython,
   ...coursePython2,
   ...courseKiber,
+  ...courseNejroseti,
 ];
 
 /** Уроки одного курса. */

@@ -290,6 +290,23 @@ export const courses: Course[] = [
       "не верить ИИ на слово",
     ],
   },
+  {
+    id: "nejroseti",
+    number: 18,
+    standalone: true,
+    label: "Нейросети",
+    title: "Как работают нейросети",
+    description: "Как модель продолжает текст, почему забывает и выдумывает и как пользоваться ею честно.",
+    planet: "#4c6ef5",
+    status: "ready",
+    requires: "python-2",
+    skills: [
+      "объяснять, как LLM продолжает текст",
+      "писать понятный запрос без личных данных",
+      "замечать выдумки ИИ",
+      "проверять ответ и учиться честно",
+    ],
+  },
 ];
 
 export type BigCourseId = "web" | "python";
@@ -333,10 +350,10 @@ export const BIG_COURSES: BigCourse[] = [
     id: "python",
     title: "Python",
     shortTitle: "Python",
-    description: "От первых команд и робота до списков, словарей, чат-бота и расследований кибердетектива.",
+    description: "От первых команд и робота до списков, словарей, чат-бота, расследований кибердетектива и нейросетей.",
     artId: "python",
     tone: { bg: "#efe6fa", border: "#d9c8f0" },
-    chapterIds: ["python", "python-2", "kiber"],
+    chapterIds: ["python", "python-2", "kiber", "nejroseti"],
   },
 ];
 

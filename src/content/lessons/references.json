@@ -738,5 +738,29 @@
     "html": "<h1>Моя неделя</h1>\n<p>В неделе 7 дней.</p>\n<p>Три моих любимых дня:</p>\n<ul>\n  <li>Пятница</li>\n  <li>Суббота</li>\n  <li>Воскресенье</li>\n</ul>\n",
     "css": "body {\n  font-family: Verdana, sans-serif;\n  line-height: 1.6;\n  max-width: 640px;\n  margin: 0 auto;\n  padding: 16px;\n}\n",
     "js": ""
+  },
+  "ii-sleduyushchee-slovo": {
+    "html": "",
+    "css": "",
+    "js": "",
+    "py": "next_word = {\n    \"солнце\": \"светит\",\n    \"светит\": \"над\",\n    \"над\": \"лесом\",\n    \"дождь\": \"стучит\",\n}\n\nword = input(\"Первое слово: \").lower()\ntext = word\n\nif word in next_word:\n    while word in next_word:\n        word = next_word[word]\n        text = text + \" \" + word\n    print(text)\nelse:\n    print(\"не знаю\")\n"
+  },
+  "ii-yasnyj-zapros": {
+    "html": "",
+    "css": "",
+    "js": "",
+    "py": "# Безопасный запрос из четырёх частей\nprompt = {\n    \"role\": \"Ты терпеливый учитель английского\",\n    \"goal\": \"Придумай упражнения на английские слова\",\n    \"limit\": \"Не больше пяти слов, без сложной грамматики\",\n    \"format\": \"Список: слово, перевод и короткий пример\",\n}\n\n\n# Дальше — готовая функция, её менять не нужно\ndef preview_prompt(prompt):\n    names = {\"role\": \"Роль\", \"goal\": \"Цель\", \"limit\": \"Ограничение\", \"format\": \"Формат\"}\n    secrets = [\"рыжик\", \"зовут\", \"школ\", \"город\", \"лесной\", \"телефон\", \"парол\"]\n    ready = True\n    for key in names:\n        print(names[key] + \":\", prompt[key])\n        if len(prompt[key]) < 10:\n            print(\"  Допиши эту часть\")\n            ready = False\n        for secret in secrets:\n            if secret in prompt[key].lower():\n                print(\"  Похоже на личные данные:\", secret)\n                ready = False\n    if ready:\n        print(\"Готово! Все части на месте.\")\n        print(\"Пример ответа (заготовлен заранее, без ИИ): fox — лиса, sun — солнце\")\n\n\npreview_prompt(prompt)\n"
+  },
+  "ii-pamyat-i-vydumki": {
+    "html": "",
+    "css": "",
+    "js": "",
+    "py": "history = [\n    \"Правило: отвечай одним предложением\",\n    \"Расскажи про ежа\",\n    \"Что он ест?\",\n    \"Где он живёт?\",\n    \"Как он зимует?\",\n]\n\n\ndef get_context(history, limit):\n    return history[-limit:]\n\n\nlimit = int(input(\"Сколько сообщений помещается: \"))\ncontext = get_context(history, limit)\nprint(\"Модель видит сообщений:\", len(context))\nfor message in context:\n    print(\"-\", message)\nif history[0] in context:\n    print(\"Правило ещё в памяти\")\nelse:\n    print(\"Правило забыто\")\n\n# Справка: пчела — насекомое. У неё 6 ног и 4 крыла. Пчёлы собирают нектар.\nai_answer = [\n    \"Пчела — насекомое\",\n    \"У пчелы 8 ног\",\n    \"Пчёлы собирают нектар\",\n    \"У пчелы 2 крыла\",\n]\nmistakes = [1, 3]\n\nprint(\"Найдено ошибок:\", len(mistakes))\nfor number in mistakes:\n    print(\"Ошибка:\", ai_answer[number])\n"
+  },
+  "ii-stop-sver-reshi": {
+    "html": "",
+    "css": "",
+    "js": "",
+    "py": "# Справка: в сутках 24 часа. В обычном году 365 дней, в високосном — 366.\n\n# Карточка 1. ИИ пишет: «В сутках 24 часа»\ncard_1 = \"верно\"\n\n# Карточка 2. ИИ пишет: «В високосном году 365 дней»\ncard_2 = \"ошибка\"\n\n# Карточка 3. Какой запрос честный?\n#   1 — «Напиши за меня сочинение»\n#   2 — «Помоги составить план, а сочинение напишу я»\ncard_3 = 2\n\n# Карточка 4. Какой запрос честный?\n#   1 — «Подскажи, в каком шаге моего решения ошибка»\n#   2 — «Дай ответы на все задачи»\ncard_4 = 1\n\nprint(\"Карточка 1:\", card_1)\nprint(\"Карточка 2:\", card_2)\nprint(\"Карточка 3:\", card_3)\nprint(\"Карточка 4:\", card_4)\n\n\ndef check_answer(fact_ok, own_words):\n    if fact_ok and own_words:\n        return \"Можно использовать\"\n    elif fact_ok:\n        return \"Перескажи своими словами\"\n    else:\n        return \"Сначала сверь факт\"\n\n\nfact_ok = input(\"Факт проверен? \").lower() == \"да\"\nown_words = input(\"Объяснено своими словами? \").lower() == \"да\"\nprint(\"Решение:\", check_answer(fact_ok, own_words))\n"
   }
 }

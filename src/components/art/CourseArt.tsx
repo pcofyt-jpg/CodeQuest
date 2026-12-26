@@ -12,6 +12,7 @@ const ART_FILE: Record<string, string> = {
   "python-2": "python.webp",
   web: "pervyj-sajt.webp",
   kiber: "kiber.webp",
+  nejroseti: "python.webp",
   igry: "igry.webp",
   "pro-verstka": "pro-verstka.webp",
   "js-spiski": "js-spiski.webp",
