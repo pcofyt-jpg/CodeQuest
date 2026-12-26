@@ -211,10 +211,10 @@ export const courseKiber: Lesson[] = [
       },
       {
         kind: "choice",
-        question: "Слово «да» со сдвигом 1 — это…",
-        options: ["«еб»", "«гя»", "«да»"],
+        question: "Слово «кот» со сдвигом 1 — это…",
+        options: ["«лпу»", "«йнс»", "«кот»"],
         correct: 0,
-        explain: "Каждая буква — следующая по алфавиту: д → е, а → б.",
+        explain: "Каждая буква — следующая по алфавиту: к → л, о → п, т → у.",
       },
     ],
     steps: [
@@ -310,7 +310,7 @@ print(result)
     ],
     steps: [
       "Напиши функцию def decrypt(text, shift): — как шифровальщик из урока 3, только сдвиг назад: (index - shift) % 33. В конце — return result.",
-      "Переберите все сдвиги: for shift in range(1, 33): и печатай shift и decrypt(secret, shift).",
+      "Перебери все сдвиги: for shift in range(1, 33): и печатай shift и decrypt(secret, shift).",
       "Найди в выводе осмысленную фразу. Какой был ключ?",
     ],
     starter: py(`alphabet = "${ABC}"
