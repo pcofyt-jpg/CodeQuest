@@ -97,7 +97,7 @@ function WorldMap({ completed, stars }: { completed: string[]; stars: Record<str
                         <span className="min-w-0 flex-1">
                           {k + 1}. {l.title}
                         </span>
-                        {can ? <Stars n={stars[l.id] ?? 0} /> : <span className="text-sm font-medium">после уровня {k}</span>}
+                        {can ? <Stars n={stars[l.id] ?? 0} /> : <span className="text-sm font-medium">{k > 0 && (stars[w.levels[k - 1]!.id] ?? 0) <= 0 ? `после уровня ${k}` : `после урока «${getLesson(l.requiresLesson ?? "")?.title ?? "нужного"}»`}</span>}
                       </>
                     );
                     return (
@@ -324,6 +324,13 @@ function LevelScreen({ world, level, next }: { world: ExpeditionWorld; level: Ex
 }
 
 function Verdict({ level, result, next, mapIndex }: { level: ExpeditionLevel; result: LevelResult; next: ExpeditionLevel | null; mapIndex: number }) {
+  if (result.blocked) {
+    return (
+      <p role="status" className="rounded-2xl bg-coral-soft px-4 py-3 text-[16px]">
+        {result.blocked}
+      </p>
+    );
+  }
   if (result.failedMap !== null) {
     if (mapIndex !== result.failedMap) return null;
     const r = result.runs[result.failedMap]!;
@@ -341,8 +348,8 @@ function Verdict({ level, result, next, mapIndex }: { level: ExpeditionLevel; re
   }
   const goals = [
     { ok: true, text: "Кью дошёл до флажка" },
-    { ok: result.allGems, text: "Собраны все кристаллы" },
-    { ok: result.lines <= level.maxLines, text: `Короткая программа: строк ${result.lines}, нужно не больше ${level.maxLines}` },
+    { ok: result.allGems, text: "Собраны все кристаллы — для второй звезды" },
+    { ok: result.lines <= level.maxLines, text: `Короткая программа: строк ${result.lines}, нужно не больше ${level.maxLines} — для третьей звезды` },
   ];
   return (
     <div role="status" className="rounded-2xl border border-[#b7e0c8] bg-[#e7f6ee] px-4 py-3">

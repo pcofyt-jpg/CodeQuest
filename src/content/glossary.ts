@@ -1726,7 +1726,7 @@ export const glossary: GlossaryTerm[] = [
     what: "Убирает пробелы в начале и в конце текста. Буквы внутри не трогает.",
     example: "word = \"  кот  \"\nprint(word.strip())  # кот",
     aliases: ["strip", ".strip()"],
-    introducedIn: "py-otzyv",
+    introducedIn: "py-chat-bot",
   },
 ];
 

@@ -43,10 +43,29 @@ button {
 const web = (html: string, js: string, extra = ""): ProjectFiles => ({ html, css: css + extra, js });
 const noErrors: Check = { kind: "noErrors", message: "В консоли нет ошибок", fix: "Открой консоль: там номер строки. Проверь скобки, кавычки и имена." };
 
-const pianoHtml = `<h1>Пианино на клавиатуре</h1>
-<p>Нажимай клавиши a, s и d.</p>
-<p>Нота: <b id="note">—</b></p>
-<p>Нажато верных клавиш: <span id="count">0</span></p>
+const pultHtml = `<h1>Пульт для робота</h1>
+<p>Нажимай клавиши a, w и d или кнопки на экране.</p>
+<p>Команда: <b id="cmd">—</b></p>
+<p>Верных команд: <span id="count">0</span></p>
+<div class="pad">
+<button id="left" type="button">Влево</button>
+<button id="fwd" type="button">Вперёд</button>
+<button id="right" type="button">Вправо</button>
+</div>
+`;
+const pultCss = `
+.pad {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.pad button {
+  min-width: 88px;
+  min-height: 44px;
+  flex: 1 1 88px;
+}
 `;
 const lightHtml = `<h1>Светофор</h1>
 <p id="light">красный</p>
@@ -79,49 +98,63 @@ const teamsHtml = `<h1>Турнир</h1>
 
 export const courseZadachnik3 = chapter("zadachnik-3", false, [
   {
-    slug: "zj-pianino",
-    title: "Пианино на клавиатуре",
-    goal: "Сделай пианино: клавиша a — нота «До», s — «Ре», d — «Ми».",
-    recall: "Клавиши ты уже слушал в игре «Бегун»: событие keydown и event.key. Включи английскую раскладку, иначе вместо a придёт ф.",
+    slug: "zj-pult",
+    title: "Пульт для робота",
+    goal: "Собери пульт: a или кнопка «Влево», w или «Вперёд», d или «Вправо».",
+    recall: "Клавиши ты уже слушал в игре «Бегун»: событие keydown и event.key. Кнопки нажимают пальцем, поэтому на телефоне пульт тоже работает. Включи английскую раскладку, иначе вместо a придёт ф.",
     steps: [
       "По событию keydown посмотри, какая клавиша нажата.",
-      "Покажи её ноту в #note.",
-      "Считай верные нажатия в #count. Другие клавиши ничего не меняют.",
+      "Покажи команду в #cmd: «Влево», «Вперёд» или «Вправо».",
+      "Те же три команды повесь на кнопки #left, #fwd и #right.",
+      "Считай верные команды в #count. Другие клавиши ничего не меняют.",
     ],
     hints: [
-      "document.addEventListener(\"keydown\", function (event) { … }) — внутри проверяй event.key.",
-      "Для каждой клавиши своё условие: if (event.key === \"a\") { … } else if … Счётчик удобно увеличивать в отдельной функции play(name).",
+      "document.addEventListener(\"keydown\", function (event) { … }) — внутри проверяй event.key. Кнопке нужен свой click.",
+      "Вынеси показ команды в функцию go(name): она пишет текст и увеличивает счётчик. Клавиша и кнопка вызывают одну и ту же функцию.",
     ],
-    start: web(pianoHtml, `const note = document.querySelector("#note");\nconst countText = document.querySelector("#count");\nlet count = 0;\n\n// Слушай клавиши a, s, d\n`),
+    start: web(pultHtml, `const cmd = document.querySelector("#cmd");\nconst countText = document.querySelector("#count");\nlet count = 0;\n\n// Слушай клавиши a, w, d и три кнопки пульта\n`, pultCss),
     done: web(
-      pianoHtml,
-      `const note = document.querySelector("#note");
+      pultHtml,
+      `const cmd = document.querySelector("#cmd");
 const countText = document.querySelector("#count");
 let count = 0;
 
-function play(name) {
-  note.textContent = name;
+function go(name) {
+  cmd.textContent = name;
   count = count + 1;
   countText.textContent = count;
 }
 
 document.addEventListener("keydown", function (event) {
   if (event.key === "a") {
-    play("До");
-  } else if (event.key === "s") {
-    play("Ре");
+    go("Влево");
+  } else if (event.key === "w") {
+    go("Вперёд");
   } else if (event.key === "d") {
-    play("Ми");
+    go("Вправо");
   }
 });
+
+document.querySelector("#left").addEventListener("click", function () {
+  go("Влево");
+});
+document.querySelector("#fwd").addEventListener("click", function () {
+  go("Вперёд");
+});
+document.querySelector("#right").addEventListener("click", function () {
+  go("Вправо");
+});
 `,
+      pultCss,
     ),
     checks: [
-      { kind: "scenario", steps: [{ key: "a" }, { expect: { selector: "#note", contains: "До" } }, { key: "s" }, { expect: { selector: "#note", contains: "Ре" } }, { key: "d" }, { expect: { selector: "#note", contains: "Ми" } }], message: "Клавиши a, s и d показывают До, Ре и Ми", fix: "Сравни event.key с \"a\", \"s\" и \"d\" и запиши ноту в note.textContent." },
-      { kind: "scenario", steps: [{ expect: { selector: "#count", equals: "3" } }, { key: "x" }, { expect: { selector: "#count", equals: "3" } }, { expect: { selector: "#note", contains: "Ми" } }], message: "Счётчик растёт только от верных клавиш", fix: "Увеличивай count внутри условий, а не сразу в обработчике." },
+      { kind: "scenario", steps: [{ key: "a" }, { expect: { selector: "#cmd", contains: "Влево" } }, { key: "w" }, { expect: { selector: "#cmd", contains: "Вперёд" } }, { key: "d" }, { expect: { selector: "#cmd", contains: "Вправо" } }], message: "Клавиши a, w и d показывают Влево, Вперёд и Вправо", fix: "Сравни event.key с \"a\", \"w\" и \"d\" и запиши команду в cmd.textContent." },
+      { kind: "scenario", steps: [{ click: "#left" }, { expect: { selector: "#cmd", contains: "Влево" } }, { click: "#fwd" }, { expect: { selector: "#cmd", contains: "Вперёд" } }, { click: "#right" }, { expect: { selector: "#cmd", contains: "Вправо" } }], message: "Кнопки пульта дают те же три команды", fix: "Повесь click на #left, #fwd и #right и вызови ту же функцию, что и для клавиш." },
+      { kind: "scenario", steps: [{ key: "a" }, { key: "w" }, { click: "#right" }, { expect: { selector: "#count", equals: "3" } }, { key: "x" }, { expect: { selector: "#count", equals: "3" } }, { expect: { selector: "#cmd", contains: "Вправо" } }], message: "Счётчик растёт только от верных команд", fix: "Увеличивай count внутри go, а не сразу в обработчике любой клавиши." },
+      { kind: "noOverflow", message: "Пульт помещается на узком экране", fix: "Кнопкам дай перенос: у .pad поставь flex-wrap: wrap и не задавай ширину больше экрана." },
       noErrors,
     ],
-    learned: "keydown сообщает о нажатии, а event.key говорит, какая это клавиша.",
+    learned: "keydown и кнопки могут вызывать одну команду: так пульт работает и с клавиатурой, и с пальцем.",
   },
   {
     slug: "zj-svetofor",
@@ -242,7 +275,8 @@ document.querySelector("#orange").addEventListener("click", function () {
       { kind: "scenario", steps: [{ expect: { selector: "#color", equals: "оранжевый" } }], message: "Сохранённый цвет виден сразу", fix: "До всех кнопок достань значение: localStorage.getItem(\"color\") — и покажи его в #color." },
       { kind: "scenario", steps: [{ click: "#green" }, { expect: { selector: "#color", equals: "зелёный" } }, { stored: { key: "color", equals: "зелёный" } }], message: "Зелёный показан и сохранён", fix: "В обработчике #green нужны обе команды: показать цвет и localStorage.setItem(\"color\", …)." },
       { kind: "scenario", steps: [{ click: "#orange" }, { expect: { selector: "#color", equals: "оранжевый" } }, { stored: { key: "color", equals: "оранжевый" } }], message: "Оранжевый показан и сохранён", fix: "Сделай для #orange то же, что для #green." },
-      { kind: "source", file: "js", pattern: "!==\\s*null|===\\s*null|if\\s*\\(\\s*!?\\s*\\w+\\s*\\)", message: "Пустая память проверяется", fix: "В первый раз getItem вернёт null. Показывай значение, только если saved !== null." },
+      { kind: "scenario", storage: {}, steps: [{ expect: { selector: "#color", equals: "не выбран" } }], message: "Пока в памяти пусто, цвет не выбран", fix: "Показывай сохранённый цвет только если он правда есть. Пустой ответ getItem — это null, а не любой текст." },
+      { kind: "source", file: "js", pattern: "(?:!==|!=)\\s*null|null\\s*(?:!==|!=)|(?:===|==)\\s*null|null\\s*(?:===|==)|if\\s*\\(\\s*!?\\s*\\w+\\s*\\)", message: "Пустая память проверяется", fix: "В первый раз getItem вернёт null. Подойдут saved !== null, null !== saved и saved != null." },
       noErrors,
     ],
     learned: "setItem сохраняет, getItem достаёт, а null значит «ещё ничего не сохраняли».",
@@ -333,8 +367,9 @@ for (let i = 0; i < buttons.length; i = i + 1) {
       { kind: "scenario", steps: [{ click: ".plus:nth-of-type(1)", times: 2 }, { expect: { selector: "#score", equals: "2 : 0" } }, { expect: { selector: "#leader", equals: "Лисы" } }], message: "Два очка Лисам: «2 : 0», впереди Лисы", fix: "Прибавь 1 к scores[0], собери счёт: scores[0] + \" : \" + scores[1]." },
       { kind: "scenario", steps: [{ click: ".plus:nth-of-type(2)", times: 2 }, { expect: { selector: "#score", equals: "2 : 2" } }, { expect: { selector: "#leader", equals: "ничья" } }], message: "При равном счёте — ничья", fix: "Если ни одно сравнение не сработало, функция возвращает «ничья»." },
       { kind: "scenario", steps: [{ click: ".plus:nth-of-type(2)" }, { expect: { selector: "#score", equals: "2 : 3" } }, { expect: { selector: "#leader", equals: "Совы" } }], message: "Совы вырвались вперёд", fix: "Добавь сравнение list[1] > list[0] и верни «Совы»." },
-      { kind: "source", file: "js", pattern: "function\\s+leader\\s*\\(\\s*\\w+[\\s\\S]*return[\\s\\S]*return", message: "Функция leader возвращает ответ", fix: "Опиши function leader(list) { … } и в каждой ветке напиши return." },
+      { kind: "source", file: "js", pattern: "function\\s+leader\\s*\\(\\s*\\w+[\\s\\S]*\\breturn\\b", message: "Функция leader возвращает ответ", fix: "Опиши function leader(list) { … } и верни ответ через return. Можно копить ответ в одной переменной и вернуть её один раз." },
       { kind: "source", file: "js", pattern: "(?<!function\\s)\\bleader\\s*\\(\\s*scores\\s*\\)", message: "Функция вызвана со списком scores", fix: "Покажи её ответ: leaderText.textContent = leader(scores);" },
+      { kind: "jsFn", name: "leader", cases: [{ args: [[2, 0]], expect: "Лисы" }, { args: [[1, 1]], expect: "ничья" }, { args: [[0, 4]], expect: "Совы" }, { args: [[3, 5]], expect: "Совы" }], message: "leader на разных списках возвращает верного лидера", fix: "Функция должна сама сравнить list[0] и list[1] и вернуть «Лисы», «Совы» или «ничья»." },
       noErrors,
     ],
     learned: "Список хранит данные, функция делает вывод, цикл оживляет кнопки.",
@@ -412,7 +447,7 @@ else:
     slug: "zp-otvet",
     title: "Понятливая программа",
     goal: "Научи программу понимать ответ «да», даже если его написали « ДА ».",
-    recall: "strip убирает пробелы по краям, lower делает буквы маленькими. Лис просил об этом в уроке про отзывы.",
+    recall: "strip убирает пробелы по краям, lower делает буквы маленькими. Обе команды уже были в чат-боте: input().strip().lower().",
     steps: [
       "Приведи ответ в порядок: убери пробелы по краям и сделай буквы маленькими.",
       "На «да» выведи «Поехали!», на «нет» — «Остаёмся».",
@@ -548,7 +583,8 @@ else:
       out(["7", "8", "всё"], ["Всего: 15", "В среднем: 7.5", "Лучший день: 8"], "Два дня: в среднем 7.5", "Дели обычным знаком /, а не //."),
       out(["всё"], ["Записей пока нет"], "Пустой дневник не ломает программу", "Проверь длину списка до деления: на ноль делить нельзя."),
       src("^def\\s+average\\s*\\(\\s*\\w+\\s*\\)\\s*:", "Есть функция average с параметром", "Напиши def average(numbers): и внутри — return."),
-      src("^(?!\\s*def\\b)(?!\\s*#).*\\baverage\\s*\\(\\s*pages\\s*\\)", "Функция вызвана со списком pages", "Выведи её ответ: print(\"В среднем:\", average(pages))"),
+      src("^(?!\\s*def\\b)(?!\\s*#).*\\baverage\\s*\\(\\s*\\(*\\s*pages\\s*\\)*\\s*\\)", "Функция вызвана со списком pages", "Выведи её ответ: print(\"В среднем:\", average(pages)). Лишние скобки вокруг pages тоже подойдут."),
+      { kind: "pyFn", name: "average", stdin: ["всё"], cases: [{ args: [[10, 20, 15]], expect: 15 }, { args: [[7, 8]], expect: 7.5 }, { args: [[4]], expect: 4 }, { args: [[2, 2, 8]], expect: 4 }], message: "average на отдельных списках возвращает среднее", fix: "Функция должна сама сложить числа списка и разделить на их количество, а не печатать готовый текст." },
     ],
     learned: "Большая программа складывается из знакомых частей: ввод, проверка, функция, вывод.",
   },

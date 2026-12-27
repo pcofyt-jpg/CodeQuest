@@ -57,15 +57,18 @@ export function Studio({ slug }: { slug: string }) {
     // Первый урок курса ждёт весь предыдущий курс, остальные — предыдущий урок.
     const firstInCourse = lessons[index - 1]?.course !== lesson.course;
     const prev = firstInCourse ? lessons[currentLessonIndex(progress.completed)]! : lessons[index - 1]!;
-    const needCourse = courses.find((c) => c.id === courses.find((x) => x.id === lesson.course)?.requires);
+    const owner = courses.find((x) => x.id === lesson.course);
+    const needCourses = [...(owner?.requires ? [owner.requires] : []), ...(owner?.requiresAll ?? [])]
+      .map((id) => courses.find((c) => c.id === id))
+      .filter((c): c is NonNullable<typeof c> => !!c);
     return (
       <div className="flex h-dvh flex-col bg-paper">
         <StudioHeader currentIndex={index} completed={progress.completed} />
         <main className="m-auto max-w-md p-6 text-center">
           <h1 className="text-2xl font-bold">Урок {lesson.number} пока закрыт</h1>
           <p className="mt-3 text-[17px]">
-            {firstInCourse && needCourse
-              ? `Этот курс откроется, когда ты пройдёшь курс «${needCourse.title}».`
+            {firstInCourse && needCourses.length
+              ? `Этот курс откроется, когда ты пройдёшь ${needCourses.map((c) => `«${c.title}»`).join(" и ")}.`
               : `Он откроется, когда ты пройдёшь урок ${prev.number} «${prev.title}».`}
           </p>
           <Link

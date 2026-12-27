@@ -52,11 +52,11 @@ export const courseEkzameny: Lesson[] = [
       { kind: "text", selector: "header h1", minLength: 3, message: "В шапке есть название", fix: "Внутри header напиши h1 с названием страницы." },
       { kind: "order", selectors: ["header", "main", "footer"], message: "Шапка, основная часть и подвал идут по порядку", fix: "Проверь порядок: header, под ним main, внизу footer." },
       { kind: "count", selector: "main section[id]", min: 3, message: "В main три раздела с id", fix: "Сделай три section и дай каждому свой id." },
-      { kind: "anchorsResolve", selector: "nav", min: 3, message: "Три ссылки меню ведут к разделам", fix: "В nav нужны ссылки вида href=\"#имя\", и такое же имя должно быть в id раздела." },
+      { kind: "anchorsResolve", selector: "nav", min: 3, distinct: true, sections: true, message: "Три ссылки меню ведут к трём разным разделам", fix: "В nav нужны три ссылки на разные section: у каждой свой href=\"#имя\" и такой же id у раздела." },
       { kind: "count", selector: ".cards > *", min: 3, message: "В блоке cards три карточки", fix: "Сделай блок с class=\"cards\" и три элемента прямо внутри него." },
       { kind: "styleMatches", selector: ".cards", property: "display", pattern: "^(flex|grid)$", message: "Карточки стоят рядом", fix: "Для .cards задай display: flex или display: grid." },
-      { kind: "count", selector: "img[alt]:not([alt=''])", min: 2, message: "Две картинки с описанием", fix: "Добавь две картинки из библиотеки и заполни у каждой alt." },
-      { kind: "contrast", selector: "p", min: 4.5, message: "Текст хорошо читается", fix: "Сделай текст темнее или фон светлее." },
+      { kind: "count", selector: "img[src]:not([src='']):not([src='#']):not([src^='http'])[alt]:not([alt=''])", min: 2, message: "Две картинки с адресом и описанием", fix: "Добавь две картинки из библиотеки: у каждой должны быть src и понятный alt." },
+      { kind: "contrast", selector: "p", min: 4.5, message: "Весь видимый текст хорошо читается", fix: "Проверь каждый абзац: сделай текст темнее или фон светлее." },
       { kind: "noOverflow", message: "Страница помещается на экране телефона", fix: "Картинкам дай max-width: 100%, а карточкам — flex-wrap: wrap." },
       { kind: "structureOk", message: "Теги закрыты, структура без ошибок", fix: "Проверь, что у каждого тега есть пара и на странице один main." },
     ],
@@ -211,6 +211,15 @@ img {
       },
       {
         kind: "scenario",
+        steps: [
+          { type: { selector: "#steps", value: "0" } }, { click: "#add" }, { expect: { selector: "#total", equals: "4000" } },
+          { expect: { selector: "#message", contains: "Осталось: 6000" } },
+        ],
+        message: "Ноль шагов сумму не меняет",
+        fix: "Ноль тоже не больше нуля: после проверки value <= 0 заверши обработчик через return.",
+      },
+      {
+        kind: "scenario",
         steps: [{ type: { selector: "#steps", value: "5999" } }, { click: "#add" }, { expect: { selector: "#total", equals: "9999" } }, { expect: { selector: "#message", contains: "Осталось: 1" } }],
         message: "На 9999 шагах цель ещё не достигнута",
         fix: "Сравнивай сумму с 10000, а не с числом поменьше.",
@@ -220,6 +229,17 @@ img {
         steps: [{ type: { selector: "#steps", value: "1" } }, { click: "#add" }, { expect: { selector: "#total", equals: "10000" } }, { expect: { selector: "#message", contains: "Цель достигнута" } }],
         message: "Ровно 10000 — цель достигнута",
         fix: "Нужен знак >=: ровно 10000 тоже подходит.",
+      },
+      {
+        kind: "scenario",
+        steps: [
+          { click: "#reset" },
+          { type: { selector: "#steps", value: "9000" } }, { click: "#add" }, { expect: { selector: "#total", equals: "9000" } },
+          { type: { selector: "#steps", value: "2000" } }, { click: "#add" }, { expect: { selector: "#total", equals: "11000" } },
+          { expect: { selector: "#message", contains: "Цель достигнута" } },
+        ],
+        message: "После 9000 и ещё 2000 цель достигнута, сумма 11000",
+        fix: "Если сумма стала больше 10000, всё равно покажи «Цель достигнута!», а не отрицательный остаток.",
       },
       {
         kind: "scenario",
@@ -329,6 +349,7 @@ document.querySelector("#reset").addEventListener("click", function () {
       { kind: "text", selector: "h1", minLength: 3, message: "Есть заголовок", fix: "Напиши h1 с названием приложения." },
       { kind: "source", file: "js", pattern: "function\\s+countThick\\s*\\(\\s*\\w+\\s*\\)", message: "Есть функция countThick с параметром", fix: "Опиши её так: function countThick(list) { … }" },
       { kind: "source", file: "js", pattern: "countThick\\s*\\(", minMatches: 2, message: "Функция описана и вызвана", fix: "Вызови countThick(books) там, где обновляешь #stats." },
+      { kind: "jsFn", name: "countThick", cases: [{ args: [[]], expect: 0 }, { args: [[{ pages: 40 }, { pages: 99 }]], expect: 0 }, { args: [[{ pages: 100 }, { pages: 20 }, { pages: 250 }]], expect: 2 }, { args: [[{ pages: 180 }]], expect: 1 }], message: "countThick на отдельных списках возвращает число толстых книг", fix: "Функция должна сама пройти переданный список и вернуть число книг от 100 страниц. Нельзя всегда возвращать 0 и считать толстые снаружи." },
       { kind: "source", file: "js", pattern: "\\bfor\\s*\\(", message: "Есть цикл", fix: "Перебери книги циклом for внутри countThick." },
       { kind: "source", file: "js", pattern: "\\.push\\s*\\(", message: "Книги хранятся в списке", fix: "Заведи const books = []; и добавляй книгу через books.push(…)." },
       {

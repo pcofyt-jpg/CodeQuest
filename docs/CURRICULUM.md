@@ -58,7 +58,7 @@ value → 5 else if → 6 попытки, Math.random, новая игра) · �
 1 страница по заказу → 2 счётчик шагов → 3 книжная полка. Плана по строкам нет, подсказка одна.
 
 ## Задачники на повторение (готовы, по 6 задач)
-`zadachnik-3` (после `igry-dvizhenie`): keydown, setInterval, setTimeout, localStorage, querySelectorAll, функция с return.
+`zadachnik-3` (после `igry-dvizhenie` и `js-spiski`): пульт на keydown, setInterval, setTimeout, localStorage, querySelectorAll, функция с return.
 `py-zadachnik` (после `nejroseti`): sorted и срез, три деления, strip и lower, and/not, abs, функция average.
 Новых понятий нет: каждая задача возвращает тему, которую раньше писали самостоятельно один-два раза.
 

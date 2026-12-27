@@ -246,7 +246,7 @@ describe("два больших сквозных курса", () => {
     expect(pyLessons).toHaveLength(59);
     expect(nextLessonInBigCourse("py-def")?.slug).toBe("py-sluchaj");
     expect(nextLessonInBigCourse("py-priklyuchenie")?.slug).toBe("py-sled");
-    expect(nextLessonInBigCourse("igra-istoriya")?.slug).toBe("zj-pianino");
+    expect(nextLessonInBigCourse("igra-istoriya")?.slug).toBe("zj-pult");
     expect(nextLessonInBigCourse("zj-turnir")?.slug).toBe(courseLessons("pro-verstka")[0]!.slug);
     expect(nextLessonInBigCourse("ii-odnobokie-dannye")?.slug).toBe("zp-pryzhki");
     expect(nextLessonInBigCourse("oshibki-ii")?.slug).toBe("ekzamen-stranica");

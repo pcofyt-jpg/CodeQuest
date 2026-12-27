@@ -173,7 +173,7 @@ export const APPROVED_EXAMPLE_SLUGS: readonly string[] = [
   "py-plan-do-koda",
   "py-otzyv",
   "py-ekzamen",
-  "zj-pianino",
+  "zj-pult",
   "zj-svetofor",
   "zj-soobshchenie",
   "zj-lyubimyj-cvet",

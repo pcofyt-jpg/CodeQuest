@@ -85,5 +85,8 @@ export function isWorldOpen(world: ExpeditionWorld, completed: string[]): boolea
 
 /** Внутри мира уровни идут по порядку: следующий открывает хотя бы одна звезда. */
 export function isLevelOpen(world: ExpeditionWorld, index: number, completed: string[], stars: Record<string, number>): boolean {
-  return isWorldOpen(world, completed) && (index === 0 || (stars[world.levels[index - 1]!.id] ?? 0) > 0);
+  const level = world.levels[index];
+  if (!level || !isWorldOpen(world, completed)) return false;
+  if (index > 0 && (stars[world.levels[index - 1]!.id] ?? 0) <= 0) return false;
+  return !level.requiresLesson || completed.includes(level.requiresLesson);
 }

@@ -45,6 +45,23 @@ export async function evaluatePythonChecks(
       const r = c.stdin ? await run(code, c.stdin, level) : await runPlain();
       lastRun = r;
       ok = !r.error && !r.timedOut;
+    } else if (c.kind === "pyFn") {
+      const probe = [
+        code,
+        "def __cq_same(got, expect):",
+        "    if isinstance(expect, float) or isinstance(got, float):",
+        "        return abs(float(got) - float(expect)) < 1e-9",
+        "    return got == expect",
+        `__cq_cases = ${JSON.stringify(c.cases)}`,
+        "for __cq_case in __cq_cases:",
+        `    __cq_got = ${c.name}(*__cq_case["args"])`,
+        "    if not __cq_same(__cq_got, __cq_case[\"expect\"]):",
+        "        raise AssertionError('bad return')",
+        "print('__CQ_FN_OK__')",
+      ].join("\n");
+      const r = await run(probe, c.stdin ?? [], level);
+      lastRun = r;
+      ok = !r.error && !r.timedOut && r.output.some((line) => line.includes("__CQ_FN_OK__"));
     }
     results.push({ ok, message: c.message, fix: c.fix });
   }

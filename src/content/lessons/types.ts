@@ -55,7 +55,7 @@ export type Check = CheckBase &
     /** у элемента есть атрибут: не короче minLength и/или подходит под pattern */
     | { kind: "attr"; selector: string; attribute: string; minLength?: number; pattern?: string }
     /** ссылок вида href="#…" внутри selector не меньше min, и каждая ведёт на существующий id */
-    | { kind: "anchorsResolve"; selector: string; min: number }
+    | { kind: "anchorsResolve"; selector: string; min: number; distinct?: boolean; sections?: boolean }
     /** страница не вылезает за край по ширине (проверяется на ширине checkWidth урока) */
     | { kind: "noOverflow" }
     /** Python: робот дошёл до флажка (и собрал все кристаллы, если allGems) */
@@ -66,7 +66,10 @@ export type Check = CheckBase &
     | { kind: "pyNoError"; stdin?: string[] }
     /** сценарий: студия играет в игру ребёнка по шагам и проверяет, что получилось */
     /** layout: сценарий зависит от размеров на экране — ждать, пока фрейм получит ширину */
-    | { kind: "scenario"; steps: ScenarioStep[]; layout?: true }
+    | { kind: "scenario"; steps: ScenarioStep[]; layout?: true; storage?: Record<string, string> }
+    /** вызвать функцию ребёнка с готовыми аргументами и сравнить ответ */
+    | { kind: "jsFn"; name: string; cases: { args: unknown[]; expect: unknown }[] }
+    | { kind: "pyFn"; name: string; stdin?: string[]; cases: { args: unknown[]; expect: unknown }[] }
     /** на холсте <canvas> закрашено не меньше minPixels точек */
     | { kind: "canvasPainted"; selector: string; minPixels: number }
   );

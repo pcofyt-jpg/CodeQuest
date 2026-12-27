@@ -11,6 +11,8 @@ export type Course = {
   status: "ready" | "soon";
   /** курс открывается, когда пройдены все уроки этого курса */
   requires?: string;
+  /** дополнительные курсы, без которых этот тоже закрыт */
+  requiresAll?: string[];
   /** чему учит курс — для сертификата */
   skills?: string[];
   /** отдельное направление (Python): показывается без номера курса */
@@ -384,6 +386,7 @@ export const courses: Course[] = [
     planet: "#f59f00",
     status: "ready",
     requires: "igry-dvizhenie",
+    requiresAll: ["js-spiski"],
   },
   {
     id: "py-zadachnik",

@@ -85,8 +85,11 @@ describe("«Экспедиция Кью»", () => {
   }
   it("звёзды: без кристаллов и длинной программой их меньше", async () => {
     const [w1, w2] = worlds;
-    expect((await evaluateLevel(run, "robot.right(4)", w1!.levels[2]!)).stars).toBe(2);
-    expect((await evaluateLevel(run, "robot.right()\nrobot.up()\n".repeat(5), w2!.levels[0]!)).stars).toBe(2);
+    expect((await evaluateLevel(run, "robot.right(4)", w1!.levels[2]!)).stars).toBe(0);
+    expect((await evaluateLevel(run, "robot.right()\nrobot.up()\n".repeat(5), w2!.levels[0]!)).stars).toBe(0);
+    expect((await evaluateLevel(run, "robot.right(); robot.up(); ".repeat(5), w2!.levels[0]!)).stars).toBe(0);
+    const mosty = worlds[3]!;
+    expect((await evaluateLevel(run, "for i in range(3):\n    robot.up(2)\n    robot.right(2)\n    robot.down(2)\n", mosty.levels[0]!)).stars).toBe(0);
   });
 });
 
@@ -117,6 +120,31 @@ const sourceOk = (slug: string, code: string) => {
 };
 
 describe("методист: обходные решения не проходят автопроверку", () => {
+  it("zp-dnevnik-chteniya: строка average(pages) без вызова не проходит", async () => {
+    const lesson = getLesson("zp-dnevnik-chteniya")!;
+    const fake = py(`def average(numbers):
+    return 0
+
+pages = []
+while True:
+    text = input("Страниц или всё: ")
+    if text == "всё":
+        break
+    pages.append(int(text))
+if len(pages) == 0:
+    print("Записей пока нет")
+else:
+    print("Всего:", sum(pages))
+    print("В среднем:", 15.0)
+    print("Лучший день:", max(pages))
+print("average(pages)")
+`);
+    const bad = await evaluatePythonChecks(run, fake, lesson.checks, null);
+    expect(bad.results.every((r) => r.ok)).toBe(false);
+    const good = await evaluatePythonChecks(run, lesson.reference, lesson.checks, null);
+    expect(good.results.filter((r) => !r.ok)).toEqual([]);
+  }, 30_000);
+
   it("py-ekzamen: одного def count_active мало, нужен вызов", () => {
     const unused = `def count_active(days):\n    return 0\nprint("Активных дней: 0 из 0")\n`;
     const called = `def count_active(days):\n    return 0\nresult = count_active([])\nprint(result)\n`;
