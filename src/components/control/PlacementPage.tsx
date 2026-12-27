@@ -43,7 +43,10 @@ export function PlacementPage() {
         onFinish={(s) => {
           setScore(s);
           if (s.correct >= PLACEMENT_PASS) {
-            progressStore.markSkipped([...courseLessons("start"), ...courseLessons("pervyj-sajt")].map((l) => l.slug));
+            progressStore.markSkipped([...courseLessons("start"), ...courseLessons("pervyj-sajt")]
+              .map((l) => l.slug)
+              // урок о личных данных нужен всем, проверка знаний его не заменяет
+              .filter((slug) => slug !== "lichnye-dannye"));
           }
         }}
       />

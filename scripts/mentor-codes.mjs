@@ -8,9 +8,10 @@
  * Коды раздайте семьям, а в настройки функции (ACCESS_CODES_SHA256) вставьте только хеши.
  * Чтобы отключить семью — уберите её хеш из списка.
  */
-import { createHash, randomInt } from "node:crypto";
+import { createHash, randomBytes } from "node:crypto";
 
-const WORDS = ["kot", "raketa", "kod", "zvezda", "robot", "kosmos", "drakon", "piksel", "kometa", "planeta", "sova", "start"];
+// 80 случайных бит: такой код нельзя подобрать перебором
+const newCode = () => randomBytes(10).toString("hex").match(/.{5}/g).join("-");
 const hash = (code) => createHash("sha256").update(code.trim().toLowerCase(), "utf8").digest("hex");
 const arg = process.argv[2];
 
@@ -20,9 +21,7 @@ if (!arg) {
 }
 
 if (/^\d+$/.test(arg)) {
-  const codes = Array.from({ length: Math.min(Number(arg), 50) }, () =>
-    [WORDS[randomInt(WORDS.length)], WORDS[randomInt(WORDS.length)], randomInt(100, 1000)].join("-"),
-  );
+  const codes = Array.from({ length: Math.min(Number(arg), 50) }, newCode);
   console.log("Коды для семей (раздайте лично, не публикуйте):");
   codes.forEach((c) => console.log("  " + c));
   console.log("\nЗначение для ACCESS_CODES_SHA256 (вставьте в настройки функции):");
