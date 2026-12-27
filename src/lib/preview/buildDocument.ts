@@ -34,7 +34,7 @@ export const LOOP_LIMIT_MS = 1000;
 export type DomCheck = Exclude<Check, { kind: "source" } | { kind: "noErrors" } | { kind: "structureOk" }>;
 
 export function isDomCheck(check: Check): check is DomCheck {
-  return check.kind !== "source" && check.kind !== "noErrors" && check.kind !== "structureOk";
+  return check.kind !== "source" && check.kind !== "noErrors" && check.kind !== "structureOk" && check.kind !== "pyFn" && check.kind !== "pyOutput" && check.kind !== "pyRobot" && check.kind !== "pyNoError";
 }
 
 export type PreviewMessage =
@@ -282,8 +282,18 @@ function bridgeScript(config: {
         for (var pi = 3; pi < px.length; pi += 4) if (px[pi] > 0) painted++;
         return painted >= c.minPixels;
       case "contrast":
-        el = document.querySelector(c.selector);
-        return !!el && contrastOf(el) >= c.min;
+        var texts = document.querySelectorAll(c.selector);
+        if (!texts.length) return false;
+        var seenText = 0;
+        for (var ci = 0; ci < texts.length; ci++) {
+          var node = texts[ci];
+          var box = node.getBoundingClientRect();
+          var vis = getComputedStyle(node);
+          if (vis.display === "none" || vis.visibility === "hidden" || box.width < 1 || box.height < 1) continue;
+          seenText++;
+          if (contrastOf(node) < c.min) return false;
+        }
+        return seenText > 0;
       case "styleMatches":
         el = document.querySelector(c.selector);
         if (!el) return false;
@@ -323,11 +333,16 @@ function bridgeScript(config: {
         if (!box) return false;
         var links = box.querySelectorAll('a[href^="#"]');
         if (links.length < c.min) return false;
+        var seenIds = {};
+        var distinct = 0;
         for (var a = 0; a < links.length; a++) {
           var id = decodeURIComponent((links[a].getAttribute("href") || "").slice(1));
-          if (!id || !document.getElementById(id)) return false;
+          var target = id ? document.getElementById(id) : null;
+          if (!id || !target) return false;
+          if (c.sections && target.tagName.toLowerCase() !== "section") return false;
+          if (!seenIds[id]) { seenIds[id] = true; distinct++; }
         }
-        return true;
+        return !c.distinct || distinct >= c.min;
       case "noOverflow":
         return document.documentElement.scrollWidth <= window.innerWidth + 1;
       case "scenario":
@@ -381,6 +396,18 @@ function bridgeScript(config: {
           }
         }
         return true;
+      case "jsFn":
+        try {
+          var fn = (0, eval)(c.name);
+          if (typeof fn !== "function") return false;
+          for (var fi = 0; fi < c.cases.length; fi++) {
+            var got = fn.apply(null, c.cases[fi].args);
+            if (JSON.stringify(got) !== JSON.stringify(c.cases[fi].expect)) return false;
+          }
+          return true;
+        } catch (e) {
+          return false;
+        }
       case "clickDistinct":
         el = document.querySelector(c.click);
         if (!el) return false;

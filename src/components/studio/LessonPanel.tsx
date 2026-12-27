@@ -14,7 +14,10 @@ import { QuizBlock } from "./QuizBlock";
 import { buildStandaloneHtml } from "@/lib/export/site";
 import { PROJECT_COURSES } from "@/content/courses";
 import { PracticeBlock } from "./PracticeBlock";
+import { PiecesBox } from "./PiecesBox";
 import { SolutionReview } from "./SolutionReview";
+import { PIECES_AFTER_FAILS } from "@/lib/lessons/pieces";
+import type { DailyItem } from "@/lib/daily/pick";
 import { REVIEW_AFTER_FAILS } from "@/lib/lessons/attempts";
 import { isExampleApproved } from "@/content/lessons/approvedExamples";
 import { RichText } from "./RichText";
@@ -32,6 +35,10 @@ type Props = {
   currentFiles?: ProjectFiles;
   /** с чем сравнивать строки «+»: стартовая точка урока или код ребёнка */
   plusBaseline?: ProjectFiles;
+  /** «Вспомни»: задание из давнего урока; null — в этом уроке его нет */
+  recall?: DailyItem | null;
+  /** заготовка урока, по которой делят пример на кусочки */
+  piecesStarter?: ProjectFiles;
   /** после «Начать урок заново» разбор снова возможен, даже если урок уже завершён */
   reviewAfterRestart?: boolean;
   outcome: CheckOutcome;
@@ -56,6 +63,8 @@ export function LessonPanel({
   failedAttempts = 0,
   currentFiles,
   plusBaseline,
+  recall = null,
+  piecesStarter,
   reviewAfterRestart = false,
   outcome,
   onCheck,
@@ -111,6 +120,16 @@ export function LessonPanel({
               ))}
           </ol>
         </header>
+
+        {recall && !completed && (
+          <PracticeBlock
+            key={`recall-${lesson.slug}`}
+            title="Вспомни"
+            exercises={[recall.exercise]}
+            captions={[recall.caption]}
+            doneText="Помнишь! Теперь новая тема."
+          />
+        )}
 
         {lesson.story && (
           <figure className="flex gap-3 rounded-2xl bg-route-soft px-4 py-3">
@@ -292,6 +311,13 @@ export function LessonPanel({
             )}
           </section>
         )}
+
+        {piecesStarter &&
+          isExampleApproved(lesson.slug) &&
+          failedAttempts >= PIECES_AFTER_FAILS &&
+          (!completed || reviewAfterRestart) && (
+            <PiecesBox key={`pieces-${lesson.slug}`} lesson={lesson} starter={piecesStarter} />
+          )}
 
         {(justPassed || completed) && (
           <section

@@ -2,6 +2,8 @@
 
 import { useRef, useState } from "react";
 import { makeBackup, parseBackup, type ParsedBackup } from "@/lib/backup";
+import { expeditionStore } from "@/lib/expedition/store";
+import { useExpedition } from "@/lib/expedition/useExpedition";
 import { downloadFile } from "@/lib/export/site";
 import { progressStore } from "@/lib/progress/store";
 import { useProgress } from "@/lib/progress/useProgress";
@@ -12,13 +14,14 @@ import { useProjects } from "@/lib/projects/useProjects";
 export function BackupControls() {
   const progress = useProgress();
   const projects = useProjects();
+  const expedition = useExpedition();
   const inputRef = useRef<HTMLInputElement>(null);
   const [pending, setPending] = useState<Extract<ParsedBackup, { ok: true }> | null>(null);
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
 
   const save = () => {
     const date = new Date().toISOString().slice(0, 10);
-    downloadFile(`codequest-progress-${date}.json`, makeBackup(progress, projects), "application/json");
+    downloadFile(`codequest-progress-${date}.json`, makeBackup(progress, projects, expedition), "application/json");
     setMessage({ ok: true, text: "Файл сохранён. Открой студию на другом устройстве и загрузи его там." });
   };
 
@@ -68,6 +71,7 @@ export function BackupControls() {
               onClick={() => {
                 progressStore.replaceAll(pending.progress);
                 projectsStore.replaceAll(pending.projects);
+                if (pending.expedition) expeditionStore.replaceAll(pending.expedition);
                 setPending(null);
                 setMessage({ ok: true, text: "Готово! Прогресс и проекты загружены." });
               }}

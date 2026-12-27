@@ -4,71 +4,11 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "
 import type { Check, ProjectFiles } from "@/content/lessons/types";
 import { evaluatePythonChecks } from "@/lib/python/checks";
 import { explainPyError } from "@/lib/python/explain";
-import type { PyRunResult, RobotLevel, RobotState } from "@/lib/python/prelude";
+import type { PyRunResult, RobotLevel } from "@/lib/python/prelude";
 import { getPythonRunner, RUN_TIMEOUT_MS, type PythonStatus } from "@/lib/python/runner";
 import type { CheckOutcome } from "@/components/studio/useCheckRunner";
-
-// ---------- поле робота ----------
-
-const CELL = 44;
-
-export function RobotWorld({ level, state, step }: { level: RobotLevel; state: RobotState | null; step: number }) {
-  const path = state?.path ?? [level.start];
-  const shown = path.slice(0, Math.min(step + 1, path.length));
-  const pos = shown[shown.length - 1] ?? level.start;
-  const visited = new Set(shown.map(([x, y]) => `${x},${y}`));
-  const finished = step >= path.length - 1;
-  const crashed = !!state?.crashed && finished;
-  const w = level.width * CELL;
-  const h = level.height * CELL;
-  return (
-    <figure className="flex justify-center p-3">
-      <svg
-        viewBox={`0 0 ${w} ${h}`}
-        width={w}
-        height={h}
-        role="img"
-        aria-label={`Поле робота: ${state?.atGoal && finished ? "робот дошёл до флажка" : "робот в пути"}`}
-        className="h-auto max-w-full rounded-xl bg-[#fff6e6]"
-      >
-        {Array.from({ length: level.height }, (_, y) =>
-          Array.from({ length: level.width }, (_, x) => (
-            <rect key={`${x}-${y}`} x={x * CELL} y={y * CELL} width={CELL} height={CELL} fill="none" stroke="#e8d8c0" />
-          )),
-        )}
-        {level.walls.map(([x, y]) => (
-          <rect key={`w${x}-${y}`} x={x * CELL + 2} y={y * CELL + 2} width={CELL - 4} height={CELL - 4} rx={6} fill="#ead7be" />
-        ))}
-        {shown.slice(0, -1).map(([x, y], i) => (
-          <circle key={`p${i}`} cx={x * CELL + CELL / 2} cy={y * CELL + CELL / 2} r={4} fill="#eb7b1a" />
-        ))}
-        {level.gems
-          .filter(([x, y]) => !visited.has(`${x},${y}`))
-          .map(([x, y]) => (
-            <path
-              key={`g${x}-${y}`}
-              d={`M${x * CELL + 22} ${y * CELL + 10} l10 10 l-10 14 l-10 -14 z`}
-              fill="#d9c8f0"
-              stroke="#5b4b9a"
-              strokeWidth={2}
-            />
-          ))}
-        <g transform={`translate(${level.goal[0] * CELL + 14} ${level.goal[1] * CELL + 8})`}>
-          <path d="M2 2 L2 30" stroke="#5c4738" strokeWidth={3} />
-          <path d="M3 3 L20 9 L3 15 Z" fill="#b42318" />
-        </g>
-        <g transform={`translate(${pos[0] * CELL + CELL / 2} ${pos[1] * CELL + CELL / 2})`}>
-          <rect x={-15} y={-14} width={30} height={26} rx={8} fill={crashed ? "#f0c8c2" : "#f28c28"} />
-          <circle cx={-6} cy={-3} r={3.5} fill="#2e1e14" />
-          <circle cx={6} cy={-3} r={3.5} fill="#2e1e14" />
-          <path d="M-6 6 Q0 10 6 6" stroke="#2e1e14" strokeWidth={2} fill="none" />
-          <path d="M0 -14 L0 -20" stroke="#eb7b1a" strokeWidth={2} />
-          <circle cx={0} cy={-21} r={2.5} fill="#8a3e08" />
-        </g>
-      </svg>
-    </figure>
-  );
-}
+import { RobotWorld } from "./RobotWorld";
+import { StepViewer } from "./StepViewer";
 
 // ---------- статус загрузки Python ----------
 
@@ -132,6 +72,8 @@ export function PythonPanel({ code, level, needsInput, defaultInput = "", onJump
   const [result, setResult] = useState<PyRunResult | null>(null);
   const [live, setLive] = useState<string[]>([]);
   const [step, setStep] = useState(0);
+  /** «По шагам»: код, который разбираем, и его запись */
+  const [trace, setTrace] = useState<{ code: string; run: PyRunResult } | null>(null);
   const timer = useRef<number | undefined>(undefined);
 
   // Анимация пути робота: шаг за шагом после запуска.
@@ -151,11 +93,21 @@ export function PythonPanel({ code, level, needsInput, defaultInput = "", onJump
     return () => window.clearInterval(timer.current);
   }, [result]);
 
+  const inputLines = () => stdin.split("\n").filter((l, i, arr) => l !== "" || i < arr.length - 1);
+
+  const runSteps = async () => {
+    setRunning(true);
+    const r = await getPythonRunner().run(code, inputLines(), level, undefined, true);
+    setTrace({ code, run: r });
+    setRunning(false);
+  };
+
   const run = async () => {
     setRunning(true);
+    setTrace(null);
     setLive([]);
     setStep(0);
-    const lines = stdin.split("\n").filter((l, i, arr) => l !== "" || i < arr.length - 1);
+    const lines = inputLines();
     const r = await getPythonRunner().run(code, lines, level, (line) => setLive((prev) => [...prev, line].slice(-300)));
     setResult(r);
     setRunning(false);
@@ -168,15 +120,29 @@ export function PythonPanel({ code, level, needsInput, defaultInput = "", onJump
     <div className="flex min-h-0 flex-1 flex-col">
       <div className="flex items-center justify-between gap-2 border-b border-line px-4 py-2">
         <h2 className="text-sm font-semibold text-muted">Результат</h2>
-        <button
-          type="button"
-          onClick={run}
-          disabled={running}
-          className="rounded-lg bg-mint px-4 py-1.5 text-sm font-semibold text-on-accent disabled:opacity-60"
-        >
-          {running ? "Выполняю…" : "▶ Запустить"}
-        </button>
+        <div className="flex gap-2">
+          <button
+            type="button"
+            onClick={runSteps}
+            disabled={running}
+            className="min-h-11 rounded-lg border border-line-strong bg-surface px-3 py-1.5 text-sm font-semibold text-ink disabled:opacity-60"
+          >
+            По шагам
+          </button>
+          <button
+            type="button"
+            onClick={run}
+            disabled={running}
+            className="min-h-11 rounded-lg bg-mint px-4 py-1.5 text-sm font-semibold text-on-accent disabled:opacity-60"
+          >
+            {running ? "Выполняю…" : "▶ Запустить"}
+          </button>
+        </div>
       </div>
+      {trace ? (
+        <StepViewer code={trace.code} run={trace.run} level={level} onClose={() => setTrace(null)} />
+      ) : (
+        <>
       <div className="min-h-0 flex-1 overflow-y-auto">
         {status === "loading" && (
           <p role="status" className="mx-4 mt-3 rounded-lg bg-sun-soft px-3 py-2 text-sm">
@@ -255,6 +221,8 @@ export function PythonPanel({ code, level, needsInput, defaultInput = "", onJump
           )}
         </ol>
       </section>
+        </>
+      )}
     </div>
   );
 }

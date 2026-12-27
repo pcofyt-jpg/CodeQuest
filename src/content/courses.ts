@@ -11,6 +11,8 @@ export type Course = {
   status: "ready" | "soon";
   /** курс открывается, когда пройдены все уроки этого курса */
   requires?: string;
+  /** дополнительные курсы, без которых этот тоже закрыт */
+  requiresAll?: string[];
   /** чему учит курс — для сертификата */
   skills?: string[];
   /** отдельное направление (Python): показывается без номера курса */
@@ -196,7 +198,7 @@ export const courses: Course[] = [
     title: "Профессиональная вёрстка",
     description: "Сетка Grid, позиционирование, переменные, плавность и анимации, формы, таблицы и доступность.",
     status: "ready",
-    requires: "nastoyashchij-sajt",
+    requires: "igry",
     skills: [
       "раскладывать страницы сеткой CSS Grid",
       "ставить элементы точно: position и sticky",
@@ -374,6 +376,46 @@ export const courses: Course[] = [
       "писать программу по описанию",
     ],
   },
+  {
+    id: "zadachnik-3",
+    number: 24,
+    standalone: true,
+    label: "Задачник",
+    title: "Задачник: программы",
+    description: "Шесть задач вперемешку: клавиши, таймеры, память сайта, много кнопок и функция с ответом.",
+    planet: "#f59f00",
+    status: "ready",
+    requires: "igry-dvizhenie",
+    requiresAll: ["js-spiski"],
+  },
+  {
+    id: "py-zadachnik",
+    number: 25,
+    standalone: true,
+    label: "Задачник",
+    title: "Задачник: Python",
+    description: "Шесть задач вперемешку: сортировка и срезы, три деления, порядок во вводе, логика и функции.",
+    planet: "#37b24d",
+    status: "ready",
+    requires: "nejroseti",
+  },
+  {
+    id: "ekzameny",
+    number: 23,
+    standalone: true,
+    label: "Экзамены",
+    title: "Экзамены: сайты и программы",
+    description: "Три заказа без готового плана: страница, счётчик шагов и книжная полка.",
+    planet: "#e8590c",
+    status: "ready",
+    requires: "js-spiski",
+    skills: [
+      "верстать страницу по заказу",
+      "писать программу по описанию",
+      "проверять неправильный ввод",
+      "собирать приложение с нуля",
+    ],
+  },
 ];
 
 export type BigCourseId = "web" | "python";
@@ -394,7 +436,7 @@ export const BIG_COURSES: BigCourse[] = [
     id: "web",
     title: "Сайты и игры (HTML/CSS/JS)",
     shortTitle: "Сайты и игры",
-    description: "От первого тега до многостраничных сайтов, мини-игр, игр в движении и умного интернета.",
+    description: "От первого тега до многостраничных сайтов, игр в движении и своих программ на экзамене.",
     artId: "pervyj-sajt",
     tone: { bg: "#e7f5ec", border: "#c9e6d2" },
     chapterIds: [
@@ -409,8 +451,10 @@ export const BIG_COURSES: BigCourse[] = [
       "stranicy",
       "js-spiski",
       "igry-dvizhenie",
+      "zadachnik-3",
       "pro-verstka",
       "internet",
+      "ekzameny",
     ],
   },
   {
@@ -420,7 +464,7 @@ export const BIG_COURSES: BigCourse[] = [
     description: "От первых команд и робота до функций, работы с данными, расследований, нейросетей и своего проекта.",
     artId: "python",
     tone: { bg: "#efe6fa", border: "#d9c8f0" },
-    chapterIds: ["python", "python-2", "py-oshibki", "py-funkcii", "py-dannye", "kiber", "nejroseti", "py-proekt"],
+    chapterIds: ["python", "python-2", "py-oshibki", "py-funkcii", "py-dannye", "kiber", "nejroseti", "py-zadachnik", "py-proekt"],
   },
 ];
 

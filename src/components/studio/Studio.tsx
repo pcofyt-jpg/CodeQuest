@@ -9,9 +9,12 @@ import type { CodeFile, Lesson, ProjectFiles } from "@/content/lessons/types";
 import { downloadSite } from "@/lib/export/site";
 import { progressStore, type QuizScore } from "@/lib/progress/store";
 import { currentLessonIndex, isLessonOpen } from "@/lib/lessons/access";
-import { courseLabel, courses } from "@/content/courses";
-import { nextLessonInBigCourse } from "@/lib/courses/progressView";
+import { bigCourseOfChapter, courseLabel, courses } from "@/content/courses";
+import { bigCourseLessons, nextLessonInBigCourse } from "@/lib/courses/progressView";
 import { attemptsStore } from "@/lib/lessons/attempts";
+import { HARD_AFTER_FAILS, hardStore } from "@/lib/lessons/hard";
+import { useHard } from "@/lib/lessons/useHard";
+import { pickRecall } from "@/lib/daily/recall";
 import { useHydrated, useProgress } from "@/lib/progress/useProgress";
 import { lessonCheckpoint, lessonStarter } from "@/lib/lessons/projectFlow";
 import { isProjectReviewLesson } from "@/lib/lessons/solutionReview";
@@ -54,15 +57,18 @@ export function Studio({ slug }: { slug: string }) {
     // Первый урок курса ждёт весь предыдущий курс, остальные — предыдущий урок.
     const firstInCourse = lessons[index - 1]?.course !== lesson.course;
     const prev = firstInCourse ? lessons[currentLessonIndex(progress.completed)]! : lessons[index - 1]!;
-    const needCourse = courses.find((c) => c.id === courses.find((x) => x.id === lesson.course)?.requires);
+    const owner = courses.find((x) => x.id === lesson.course);
+    const needCourses = [...(owner?.requires ? [owner.requires] : []), ...(owner?.requiresAll ?? [])]
+      .map((id) => courses.find((c) => c.id === id))
+      .filter((c): c is NonNullable<typeof c> => !!c);
     return (
       <div className="flex h-dvh flex-col bg-paper">
         <StudioHeader currentIndex={index} completed={progress.completed} />
         <main className="m-auto max-w-md p-6 text-center">
           <h1 className="text-2xl font-bold">Урок {lesson.number} пока закрыт</h1>
           <p className="mt-3 text-[17px]">
-            {firstInCourse && needCourse
-              ? `Этот курс откроется, когда ты пройдёшь курс «${needCourse.title}».`
+            {firstInCourse && needCourses.length
+              ? `Этот курс откроется, когда ты пройдёшь ${needCourses.map((c) => `«${c.title}»`).join(" и ")}.`
               : `Он откроется, когда ты пройдёшь урок ${prev.number} «${prev.title}».`}
           </p>
           <Link
@@ -185,7 +191,10 @@ function Workspace({ lesson, index, completedSlugs, starter, checkpoint, initial
       motivationStore.clearReview(lessonReviewId(lesson.slug));
     } else if (runner.outcome.status === "done") {
       attemptsStore.noteCheck(lesson.slug, runner.outcome.files, false);
-      if (attemptsStore.get(lesson.slug) >= 3) motivationStore.markReview(lessonReviewId(lesson.slug));
+      if (attemptsStore.get(lesson.slug) >= HARD_AFTER_FAILS) {
+        motivationStore.markReview(lessonReviewId(lesson.slug));
+        hardStore.mark(lesson.slug);
+      }
     }
   }, [runner.outcome, lesson.slug, completedSlugs]);
   const failedAttempts = useSyncExternalStore(
@@ -224,6 +233,12 @@ function Workspace({ lesson, index, completedSlugs, starter, checkpoint, initial
     isProjectReviewLesson(lesson.slug) && lesson.track === "project"
       ? (checkpoint ?? lesson.starter ?? lessonStart)
       : files;
+
+  // «Вспомни»: выбираем один раз при открытии урока, чтобы задание не менялось на ходу.
+  const hard = useHard();
+  const [recall] = useState(() =>
+    pickRecall(bigCourseLessons(bigCourseOfChapter(lesson.course).id), lesson.slug, completedSlugs, hard),
+  );
 
   const handleCheckpoint = checkpoint ? () => replaceCode(checkpoint) : null;
 
@@ -295,6 +310,8 @@ function Workspace({ lesson, index, completedSlugs, starter, checkpoint, initial
             failedAttempts={failedAttempts}
             currentFiles={files}
             plusBaseline={plusBaseline}
+            recall={recall}
+            piecesStarter={checkpoint ?? lesson.starter ?? lessonStart}
             reviewAfterRestart={reviewAfterRestart}
             onShowHint={() => setHintsShown((n) => Math.min(n + 1, lesson.hints.length))}
             outcome={runner.outcome}

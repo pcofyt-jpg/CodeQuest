@@ -5,15 +5,28 @@ import type { Check, CheckResult, ProjectFiles } from "@/content/lessons/types";
 import { buildPreviewDocument, isDomCheck, isPreviewMessage } from "@/lib/preview/buildDocument";
 import { combineResults } from "@/lib/checks/sourceChecks";
 
-const CHECK_TIMEOUT_MS = 10000;
+const CHECK_TIMEOUT_MS = 15000;
 
-type Run = { token: string; html: string; files: ProjectFiles; checks: Check[]; width: number };
+type Run = {
+  token: string;
+  html: string;
+  files: ProjectFiles;
+  checks: Check[];
+  width: number;
+  storage?: Record<string, string>;
+  phase: "all" | "primary" | "custom";
+  primaryDom?: boolean[];
+};
 
 export type CheckOutcome =
   | { status: "idle" }
   | { status: "running" }
   | { status: "done"; results: CheckResult[]; passed: boolean; files: ProjectFiles }
   | { status: "failed"; reason: string };
+
+function customStorage(check: Check): Record<string, string> | null {
+  return check.kind === "scenario" && check.storage ? check.storage : null;
+}
 
 /**
  * Проверка выполняется в отдельном невидимом фрейме с той же песочницей,
@@ -31,7 +44,9 @@ export function useCheckRunner() {
 
   const start = useCallback((files: ProjectFiles, checks: Check[], width = 800, storage?: Record<string, string>) => {
     const token = crypto.randomUUID();
-    const built = buildPreviewDocument(files, { token, checks: checks.filter(isDomCheck), storage });
+    const split = checks.some((c) => customStorage(c));
+    const dom = checks.filter(isDomCheck).filter((c) => !split || !customStorage(c));
+    const built = buildPreviewDocument(files, { token, checks: dom, storage });
     if (built.syntaxError) {
       setOutcome({
         status: "failed",
@@ -41,7 +56,7 @@ export function useCheckRunner() {
     }
     errorsRef.current = 0;
     setOutcome({ status: "running" });
-    setRun({ token, html: built.html, files, checks, width });
+    setRun({ token, html: built.html, files, checks, width, storage, phase: split ? "primary" : "all" });
   }, []);
 
   useEffect(() => {
@@ -57,7 +72,31 @@ export function useCheckRunner() {
       if (msg.type === "error") errorsRef.current += 1;
       if (msg.type === "console" && msg.level === "error") errorsRef.current += 1;
       if (msg.type === "checks") {
-        const results = combineResults(run.checks, msg.results, run.files, errorsRef.current);
+        if (run.phase === "primary") {
+          const custom = run.checks.filter(isDomCheck).filter((c) => customStorage(c));
+          const token = crypto.randomUUID();
+          const built = buildPreviewDocument(run.files, {
+            token,
+            checks: custom,
+            storage: customStorage(custom[0]!) ?? {},
+          });
+          setRun({
+            token,
+            html: built.html,
+            files: run.files,
+            checks: run.checks,
+            width: run.width,
+            storage: run.storage,
+            phase: "custom",
+            primaryDom: msg.results,
+          });
+          return;
+        }
+        const domResults =
+          run.phase === "custom"
+            ? mergeDom(run.checks, run.primaryDom ?? [], msg.results)
+            : msg.results;
+        const results = combineResults(run.checks, domResults, run.files, errorsRef.current);
         finish({ status: "done", results, passed: results.every((r) => r.ok), files: run.files });
       }
     };
@@ -87,8 +126,6 @@ export function useCheckRunner() {
       sandbox="allow-scripts"
       referrerPolicy="no-referrer"
       srcDoc={run.html}
-      // Фрейм в пределах экрана, но невидимый: браузеры сильнее замедляют
-      // фреймы за пределами экрана, а проверке нужна обычная скорость.
       style={{
         position: "fixed",
         left: 0,
@@ -107,4 +144,16 @@ export function useCheckRunner() {
   const reset = useCallback(() => setOutcome({ status: "idle" }), []);
 
   return { start, outcome, frame, reset };
+}
+
+function mergeDom(checks: Check[], primary: boolean[], custom: boolean[]): boolean[] {
+  let p = 0;
+  let c = 0;
+  const out: boolean[] = [];
+  for (const check of checks) {
+    if (!isDomCheck(check)) continue;
+    if (customStorage(check)) out.push(custom[c++] === true);
+    else out.push(primary[p++] === true);
+  }
+  return out;
 }

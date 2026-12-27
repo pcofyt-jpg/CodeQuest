@@ -46,7 +46,7 @@ onmessage = (e) => {
   py.globals.set("__cq_stdin", JSON.stringify(m.stdin || []));
   py.globals.set("__cq_level", JSON.stringify(m.level || null));
   let result;
-  try { result = py.runPython(${JSON.stringify(runCall())}); }
+  try { result = py.runPython(m.steps ? ${JSON.stringify(runCall(true))} : ${JSON.stringify(runCall())}); }
   catch (err) { result = JSON.stringify({ error: { type: "InternalError", message: String(err && err.message || err), line: null }, robot: null, output: [] }); }
   postMessage({ type: "done", id: m.id, result });
 };
@@ -123,14 +123,14 @@ class PythonRunner {
     this.readyPromise = null;
   }
 
-  /** Запускает программу. Запуски идут по очереди. */
-  run(code: string, stdin: string[], level: RobotLevel | null, onLine?: (line: string) => void): Promise<PyRunResult> {
-    const task = this.queue.then(() => this.runNow(code, stdin, level, onLine));
+  /** Запускает программу. Запуски идут по очереди. steps — режим «По шагам». */
+  run(code: string, stdin: string[], level: RobotLevel | null, onLine?: (line: string) => void, steps = false): Promise<PyRunResult> {
+    const task = this.queue.then(() => this.runNow(code, stdin, level, onLine, steps));
     this.queue = task.catch(() => {});
     return task;
   }
 
-  private async runNow(code: string, stdin: string[], level: RobotLevel | null, onLine?: (line: string) => void): Promise<PyRunResult> {
+  private async runNow(code: string, stdin: string[], level: RobotLevel | null, onLine?: (line: string) => void, steps = false): Promise<PyRunResult> {
     try {
       await this.ensure();
     } catch {
@@ -147,7 +147,7 @@ class PythonRunner {
         resolve({ error: null, robot: null, output, timedOut: true });
       }, RUN_TIMEOUT_MS);
       this.pending = { id, resolve, onLine, output, timer };
-      this.worker!.postMessage({ type: "run", id, code, stdin, level });
+      this.worker!.postMessage({ type: "run", id, code, stdin, level, steps });
     });
   }
 }

@@ -1,7 +1,7 @@
 import type { PyError } from "./prelude";
 
 /** Слова, с которыми сравниваем опечатки: встроенные функции и команды робота. */
-const KNOWN = ["print", "input", "int", "str", "range", "len", "robot", "right", "left", "up", "down", "say", "True", "False", "while", "for", "if", "else", "elif"];
+const KNOWN = ["print", "input", "int", "str", "range", "len", "robot", "right", "left", "up", "down", "say", "can_right", "can_left", "can_up", "can_down", "at_flag", "True", "False", "while", "for", "if", "else", "elif"];
 
 function distance(a: string, b: string): number {
   const dp = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array<number>(b.length).fill(0)]);

@@ -5,7 +5,7 @@ import { courseLessons, lessons } from "./catalog";
 import { courses } from "@/content/courses";
 
 /** Задачники и «Сверстай по образцу»: короткие задачи без теста после урока. */
-const TASK_COURSES = ["zadachnik-1", "zadachnik-2", "obrazec"];
+const TASK_COURSES = ["zadachnik-1", "zadachnik-2", "zadachnik-3", "py-zadachnik", "obrazec"];
 import { templates } from "@/content/templates";
 import { images } from "@/content/images";
 import { glossary, findTermId } from "@/content/glossary";
@@ -31,20 +31,23 @@ describe("каталог уроков", () => {
     const order = lessons.map((l) => l.course);
     expect(order.filter((c, i) => i === 0 || c !== order[i - 1])).toEqual([
       "start", "pervyj-sajt", "struktura", "zadachnik-1", "nastoyashchij-sajt", "zadachnik-2", "igry", "obrazec",
-      "stranicy", "js-spiski", "igry-dvizhenie", "pro-verstka", "internet",
-      "python", "python-2", "py-oshibki", "py-funkcii", "py-dannye", "kiber", "nejroseti", "py-proekt",
+      "stranicy", "js-spiski", "igry-dvizhenie", "zadachnik-3", "pro-verstka", "internet", "ekzameny",
+      "python", "python-2", "py-oshibki", "py-funkcii", "py-dannye", "kiber", "nejroseti", "py-zadachnik", "py-proekt",
     ]);
     expect(courseLessons("pro-verstka")).toHaveLength(12);
     expect(courseLessons("js-spiski")).toHaveLength(12);
     expect(courseLessons("stranicy")).toHaveLength(10);
     expect(courseLessons("igry-dvizhenie")).toHaveLength(8);
     expect(courseLessons("internet")).toHaveLength(3);
+    expect(courseLessons("ekzameny")).toHaveLength(3);
     expect(courseLessons("nejroseti")).toHaveLength(6);
     expect(courseLessons("py-oshibki")).toHaveLength(4);
     expect(courseLessons("py-funkcii")).toHaveLength(5);
     expect(courseLessons("py-dannye")).toHaveLength(5);
     expect(courseLessons("py-proekt")).toHaveLength(3);
     expect(courseLessons("zadachnik-1")).toHaveLength(6);
+    expect(courseLessons("zadachnik-3")).toHaveLength(6);
+    expect(courseLessons("py-zadachnik")).toHaveLength(6);
     expect(courseLessons("obrazec")).toHaveLength(6);
     expect(courseLessons("struktura")).toHaveLength(8);
     expect(courseLessons("kiber")).toHaveLength(10);
@@ -235,16 +238,19 @@ describe("applyAdditions: вставка перед тегом", () => {
 });
 
 describe("два больших сквозных курса", () => {
-  it("покрывают все 165 уроков и переходят между главами внутри курса", () => {
+  it("покрывают все 180 уроков и переходят между главами внутри курса", () => {
     expect(BIG_COURSES.map((b) => b.id)).toEqual(["web", "python"]);
     const webLessons = BIG_COURSES[0]!.chapterIds.flatMap((id) => courseLessons(id));
     const pyLessons = BIG_COURSES[1]!.chapterIds.flatMap((id) => courseLessons(id));
-    expect(webLessons).toHaveLength(112);
-    expect(pyLessons).toHaveLength(53);
+    expect(webLessons).toHaveLength(121);
+    expect(pyLessons).toHaveLength(59);
     expect(nextLessonInBigCourse("py-def")?.slug).toBe("py-sluchaj");
     expect(nextLessonInBigCourse("py-priklyuchenie")?.slug).toBe("py-sled");
-    expect(nextLessonInBigCourse("igra-istoriya")?.slug).toBe(courseLessons("pro-verstka")[0]!.slug);
-    expect(nextLessonInBigCourse("oshibki-ii")).toBeNull();
+    expect(nextLessonInBigCourse("igra-istoriya")?.slug).toBe("zj-pult");
+    expect(nextLessonInBigCourse("zj-turnir")?.slug).toBe(courseLessons("pro-verstka")[0]!.slug);
+    expect(nextLessonInBigCourse("ii-odnobokie-dannye")?.slug).toBe("zp-pryzhki");
+    expect(nextLessonInBigCourse("oshibki-ii")?.slug).toBe("ekzamen-stranica");
+    expect(nextLessonInBigCourse("ekzamen-knigi")).toBeNull();
     expect(nextLessonInBigCourse(courseLessons("start")[3]!.slug)?.slug).toBe("lichnye-dannye");
     expect(prevLessonInBigCourse("chya-kartinka")?.slug).toBe(courseLessons("pro-verstka").at(-1)!.slug);
     expect(nextLessonInBigCourse("kiber-kvest")?.slug).toBe("ii-sleduyushchee-slovo");

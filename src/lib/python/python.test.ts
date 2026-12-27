@@ -1,8 +1,10 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { loadPyodide, type PyodideInterface } from "pyodide";
-import { PYTHON_PRELUDE, MAX_ROBOT_STEPS, runCall, type PyRunResult, type RobotLevel } from "./prelude";
+import { PYTHON_PRELUDE, MAX_ROBOT_STEPS, MAX_TRACE_STEPS, runCall, type PyRunResult, type RobotLevel } from "./prelude";
 import { evaluatePythonChecks } from "./checks";
 import { explainPyError, suggestPyName } from "./explain";
+import { worlds } from "@/content/expedition/worlds";
+import { evaluateLevel } from "@/lib/expedition/evaluate";
 import { courseLessons, getLesson } from "@/content/lessons/catalog";
 import { runSourceCheck } from "@/lib/checks/sourceChecks";
 import type { Check, ProjectFiles } from "@/content/lessons/types";
@@ -23,9 +25,9 @@ beforeAll(async () => {
 
 describe("уроки на Python: эталоны проходят, стартовый код — нет", () => {
   const lessons = [...courseLessons("python"), ...courseLessons("python-2"), ...courseLessons("kiber"), ...courseLessons("nejroseti"),
-  ...["py-oshibki", "py-funkcii", "py-dannye", "py-proekt"].flatMap((id) => courseLessons(id))];
-  it("53 урока Python — все на Python", () => {
-    expect(lessons).toHaveLength(53);
+  ...["py-oshibki", "py-funkcii", "py-dannye", "py-zadachnik", "py-proekt"].flatMap((id) => courseLessons(id))];
+  it("59 уроков Python — все на Python", () => {
+    expect(lessons).toHaveLength(59);
     for (const l of lessons) expect(l.lang, l.slug).toBe("python");
   });
 
@@ -39,6 +41,56 @@ describe("уроки на Python: эталоны проходят, старто�
       expect(bad.results.every((r) => r.ok), "стартовый код не должен проходить").toBe(false);
     }, 30_000);
   }
+});
+
+const runSteps = async (code: string, stdin: string[] = [], level: RobotLevel | null = null): Promise<PyRunResult> => {
+  pyo.globals.set("__cq_code", code);
+  pyo.globals.set("__cq_stdin", JSON.stringify(stdin));
+  pyo.globals.set("__cq_level", JSON.stringify(level));
+  return JSON.parse(pyo.runPython(runCall(true)) as string) as PyRunResult;
+};
+
+describe("«По шагам»", () => {
+  it("показывает строку, переменные и вывод перед каждым шагом", async () => {
+    const r = await runSteps("x = 2\nx = x * 5\nprint(x)");
+    expect(r.steps!.map((s) => s.line)).toEqual([1, 2, 3, null]);
+    expect(r.steps![2]!.vars).toEqual([{ name: "x", value: "10", fn: null }]);
+    expect(r.steps!.map((s) => s.out)).toEqual([0, 0, 0, 1]);
+    expect(r.stepsCut).toBe(false);
+  });
+  it("заходит в функцию и показывает её ответ", async () => {
+    const r = await runSteps("def twice(n):\n    return n * 2\n\na = twice(4)");
+    expect(r.steps!.some((s) => s.vars.some((v) => v.fn === "twice" && v.name === "n" && v.value === "4"))).toBe(true);
+    expect(r.steps!.find((s) => s.ret)?.ret).toEqual({ fn: "twice", value: "8" });
+  });
+  it("бесконечный цикл обрезается, а не виснет", async () => {
+    const r = await runSteps("n = 0\nwhile True:\n    n = n + 1");
+    expect(r.stepsCut).toBe(true);
+    expect(r.steps).toHaveLength(MAX_TRACE_STEPS);
+    expect(r.error).toBeNull();
+  });
+  it("ошибка сохраняет строку, обычный запуск шагов не пишет", async () => {
+    const r = await runSteps("a = 1\nb = a / 0");
+    expect(r.error?.line).toBe(2);
+    expect((await run("a = 1", [], null)).steps).toBeUndefined();
+  });
+});
+
+describe("«Экспедиция Кью»", () => {
+  for (const { level } of worlds.flatMap((w) => w.levels.map((l) => ({ level: l })))) {
+    it(level.id, async () => {
+      expect((await evaluateLevel(run, level.solution, level)).stars, "эталон").toBe(3);
+      expect((await evaluateLevel(run, level.start, level)).stars, "заготовка").toBe(0);
+    }, 30_000);
+  }
+  it("звёзды: без кристаллов и длинной программой их меньше", async () => {
+    const [w1, w2] = worlds;
+    expect((await evaluateLevel(run, "robot.right(4)", w1!.levels[2]!)).stars).toBe(0);
+    expect((await evaluateLevel(run, "robot.right()\nrobot.up()\n".repeat(5), w2!.levels[0]!)).stars).toBe(0);
+    expect((await evaluateLevel(run, "robot.right(); robot.up(); ".repeat(5), w2!.levels[0]!)).stars).toBe(0);
+    const mosty = worlds[3]!;
+    expect((await evaluateLevel(run, "for i in range(3):\n    robot.up(2)\n    robot.right(2)\n    robot.down(2)\n", mosty.levels[0]!)).stars).toBe(0);
+  });
 });
 
 describe("робот и ввод", () => {
@@ -68,6 +120,31 @@ const sourceOk = (slug: string, code: string) => {
 };
 
 describe("методист: обходные решения не проходят автопроверку", () => {
+  it("zp-dnevnik-chteniya: строка average(pages) без вызова не проходит", async () => {
+    const lesson = getLesson("zp-dnevnik-chteniya")!;
+    const fake = py(`def average(numbers):
+    return 0
+
+pages = []
+while True:
+    text = input("Страниц или всё: ")
+    if text == "всё":
+        break
+    pages.append(int(text))
+if len(pages) == 0:
+    print("Записей пока нет")
+else:
+    print("Всего:", sum(pages))
+    print("В среднем:", 15.0)
+    print("Лучший день:", max(pages))
+print("average(pages)")
+`);
+    const bad = await evaluatePythonChecks(run, fake, lesson.checks, null);
+    expect(bad.results.every((r) => r.ok)).toBe(false);
+    const good = await evaluatePythonChecks(run, lesson.reference, lesson.checks, null);
+    expect(good.results.filter((r) => !r.ok)).toEqual([]);
+  }, 30_000);
+
   it("py-ekzamen: одного def count_active мало, нужен вызов", () => {
     const unused = `def count_active(days):\n    return 0\nprint("Активных дней: 0 из 0")\n`;
     const called = `def count_active(days):\n    return 0\nresult = count_active([])\nprint(result)\n`;

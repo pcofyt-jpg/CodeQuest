@@ -75,8 +75,10 @@ export function LearningPage() {
     if (s.done === s.total) return "Пройдено";
     if (s.done > 0) return `Идёт · ${s.done} из ${s.total}`;
     if (s.open) return "Открыто";
-    const req = courses.find((x) => x.id === c.requires);
-    return req ? `После: ${cardTitle(req)}` : "Закрыто";
+    const needed = [...(c.requires ? [c.requires] : []), ...(c.requiresAll ?? [])]
+      .map((id) => courses.find((x) => x.id === id))
+      .filter((x): x is Course => !!x);
+    return needed.length ? `После: ${needed.map(cardTitle).join(" и ")}` : "Закрыто";
   };
 
   if (mapCourseId) {

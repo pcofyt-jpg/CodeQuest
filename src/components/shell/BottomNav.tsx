@@ -17,9 +17,9 @@ const TABS = [
   {
     href: "/praktika/",
     label: "Практика",
-    match: (p: string) => p.startsWith("/praktika") || p.startsWith("/proekty") || p.startsWith("/shpargalka"),
+    match: (p: string) => p.startsWith("/praktika") || p.startsWith("/ekspediciya") || p.startsWith("/proekty") || p.startsWith("/shpargalka"),
   },
-  { href: "/progress/", label: "Прогресс", match: (p: string) => p.startsWith("/progress") },
+  { href: "/progress/", label: "Прогресс", match: (p: string) => p.startsWith("/progress") || p.startsWith("/vzroslomu") },
 ] as const;
 
 function TabIcon({ name, active }: { name: (typeof TABS)[number]["label"]; active: boolean }) {
@@ -62,7 +62,7 @@ export function BottomNav() {
   return (
     <nav
       aria-label="Основное меню"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-[#ead7be] bg-[#fffdf8]/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-sm"
+      className="print:hidden fixed inset-x-0 bottom-0 z-40 border-t border-[#ead7be] bg-[#fffdf8]/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-sm"
     >
       <ul className="mx-auto flex max-w-6xl items-stretch justify-around px-2 pt-1.5 pb-1.5">
         {TABS.map((tab) => {

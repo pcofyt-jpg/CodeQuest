@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import type { Exercise } from "@/content/lessons/types";
 import { optionOrder } from "@/lib/shuffle";
 
@@ -22,6 +22,7 @@ export function PracticeBlock({
   onAllDone?: () => void;
   doneText?: string;
 }) {
+  const titleId = useId(); // на странице урока может быть два блока: «Вспомни» и «Попробуй»
   const [current, setCurrent] = useState(0);
   const [done, setDone] = useState<boolean[]>(() => exercises.map(() => false));
   const allDone = done.every(Boolean);
@@ -35,9 +36,9 @@ export function PracticeBlock({
     });
 
   return (
-    <section aria-labelledby="practice-title" className="rounded-2xl border border-line bg-paper px-5 py-4">
+    <section aria-labelledby={titleId} className="rounded-2xl border border-line bg-paper px-5 py-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 id="practice-title" className="text-lg font-bold text-ink">
+        <h2 id={titleId} className="text-lg font-bold text-ink">
           {title}
         </h2>
         <ol aria-label="Задания разминки" className="flex gap-1.5">
@@ -63,8 +64,9 @@ export function PracticeBlock({
         </ol>
       </div>
       <p className="mt-1 text-sm text-muted">
-        Задание {current + 1} из {exercises.length}
-        {captions?.[current] ? ` · ${captions[current]}` : ""}
+        {exercises.length > 1 && `Задание ${current + 1} из ${exercises.length}`}
+        {exercises.length > 1 && captions?.[current] ? " · " : ""}
+        {captions?.[current] ?? ""}
       </p>
 
       <div className="mt-3">

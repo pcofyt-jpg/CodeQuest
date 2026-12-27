@@ -36,6 +36,17 @@ describe("доступ к урокам", () => {
     expect(lessonOpen(items, 5, ["a1", "a2"], courses)).toBe(false);
   });
 
+  it("курс с двумя условиями ждёт оба предыдущих курса", () => {
+    const both: Course[] = [
+      ...courses,
+      { id: "c3", number: 3, title: "Курс 3", description: "", status: "ready", planet: "#000" },
+      { id: "task", number: 4, title: "Задачник", description: "", status: "ready", requires: "c2", requiresAll: ["c3"], planet: "#000" },
+    ];
+    const route = [...items, { slug: "c3a", course: "c3" }, { slug: "t1", course: "task" }];
+    expect(lessonOpen(route, 7, ["a1", "a2", "b1", "b2"], both)).toBe(false);
+    expect(lessonOpen(route, 7, ["a1", "a2", "b1", "b2", "c3a"], both)).toBe(true);
+  });
+
   it("«продолжить» ведёт дальше самого дальнего пройденного, а новичка — в «Старт»", () => {
     expect(nextIndex(items, [], courses)).toBe(0);
     expect(nextIndex(items, ["s1"], courses)).toBe(1);

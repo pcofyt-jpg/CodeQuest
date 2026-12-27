@@ -16,9 +16,10 @@ export function lessonOpen(items: Item[], index: number, completed: string[], co
   if (completed.includes(l.slug)) return true;
   const prev = items[index - 1];
   if (prev && prev.course === l.course) return completed.includes(prev.slug);
-  const req = courses.find((c) => c.id === l.course)?.requires;
-  if (!req) return true;
-  return items.filter((x) => x.course === req).every((x) => completed.includes(x.slug));
+  const course = courses.find((c) => c.id === l.course);
+  const needed = [...(course?.requires ? [course.requires] : []), ...(course?.requiresAll ?? [])];
+  if (needed.length === 0) return true;
+  return needed.every((id) => items.filter((x) => x.course === id).every((x) => completed.includes(x.slug)));
 }
 
 /** «Куда продолжить»: следующий непройденный урок после самого дальнего пройденного. */
