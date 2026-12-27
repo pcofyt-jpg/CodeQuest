@@ -398,7 +398,8 @@ function bridgeScript(config: {
         return true;
       case "jsFn":
         try {
-          var fn = (0, eval)(c.name);
+          // eval запрещён политикой безопасности фрейма; function name() {} и так лежит в window
+          var fn = window[c.name];
           if (typeof fn !== "function") return false;
           for (var fi = 0; fi < c.cases.length; fi++) {
             var got = fn.apply(null, c.cases[fi].args);

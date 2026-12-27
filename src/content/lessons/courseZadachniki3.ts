@@ -148,9 +148,10 @@ document.querySelector("#right").addEventListener("click", function () {
       pultCss,
     ),
     checks: [
+      // Первой: сценарии идут подряд на одной странице, и счётчик копится.
+      { kind: "scenario", steps: [{ key: "a" }, { key: "w" }, { click: "#right" }, { expect: { selector: "#count", equals: "3" } }, { key: "x" }, { expect: { selector: "#count", equals: "3" } }, { expect: { selector: "#cmd", contains: "Вправо" } }], message: "Счётчик растёт только от верных команд", fix: "Увеличивай count внутри go, а не сразу в обработчике любой клавиши." },
       { kind: "scenario", steps: [{ key: "a" }, { expect: { selector: "#cmd", contains: "Влево" } }, { key: "w" }, { expect: { selector: "#cmd", contains: "Вперёд" } }, { key: "d" }, { expect: { selector: "#cmd", contains: "Вправо" } }], message: "Клавиши a, w и d показывают Влево, Вперёд и Вправо", fix: "Сравни event.key с \"a\", \"w\" и \"d\" и запиши команду в cmd.textContent." },
       { kind: "scenario", steps: [{ click: "#left" }, { expect: { selector: "#cmd", contains: "Влево" } }, { click: "#fwd" }, { expect: { selector: "#cmd", contains: "Вперёд" } }, { click: "#right" }, { expect: { selector: "#cmd", contains: "Вправо" } }], message: "Кнопки пульта дают те же три команды", fix: "Повесь click на #left, #fwd и #right и вызови ту же функцию, что и для клавиш." },
-      { kind: "scenario", steps: [{ key: "a" }, { key: "w" }, { click: "#right" }, { expect: { selector: "#count", equals: "3" } }, { key: "x" }, { expect: { selector: "#count", equals: "3" } }, { expect: { selector: "#cmd", contains: "Вправо" } }], message: "Счётчик растёт только от верных команд", fix: "Увеличивай count внутри go, а не сразу в обработчике любой клавиши." },
       { kind: "noOverflow", message: "Пульт помещается на узком экране", fix: "Кнопкам дай перенос: у .pad поставь flex-wrap: wrap и не задавай ширину больше экрана." },
       noErrors,
     ],
