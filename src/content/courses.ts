@@ -196,7 +196,7 @@ export const courses: Course[] = [
     title: "Профессиональная вёрстка",
     description: "Сетка Grid, позиционирование, переменные, плавность и анимации, формы, таблицы и доступность.",
     status: "ready",
-    requires: "nastoyashchij-sajt",
+    requires: "igry",
     skills: [
       "раскладывать страницы сеткой CSS Grid",
       "ставить элементы точно: position и sticky",

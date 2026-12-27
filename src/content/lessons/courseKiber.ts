@@ -483,15 +483,25 @@ best_count = 0
       },
     ],
     steps: [
-      "Первое правило (длина) уже есть. Заведи три переменные-флажка: has_digit, has_upper, has_special = False.",
-      "Пройди по символам пароля и поднимай флажки: isdigit, isupper, not isalnum.",
-      "За каждый поднятый флажок — плюс очко. В конце: 1 и меньше — «слабый», 2–3 — «средний», 4 — «надёжный».",
+      "Правила про длину и цифры уже готовы. Посмотри, как поднимается флажок has_digit.",
+      "В том же цикле подними ещё два флажка: has_upper для заглавной буквы (isupper) и has_special для особого знака (not isalnum).",
+      "За каждый новый флажок прибавь очко — так же, как за цифры. В конце: 1 и меньше — «слабый», 2–3 — «средний», 4 — «надёжный».",
     ],
     starter: py(`password = input("Пароль: ")
 score = 0
 if len(password) >= 8:
     score = score + 1
-# Урок 6: ещё три правила — есть цифра, есть заглавная буква, есть особый знак (не буква и не цифра).
+has_digit = False
+has_upper = False
+has_special = False
+for ch in password:
+    if ch.isdigit():
+        has_digit = True
+    # Подними has_upper и has_special
+if has_digit:
+    score = score + 1
+# Прибавь очки за has_upper и has_special
+
 # В конце: score <= 1 — «слабый», 2 или 3 — «средний», 4 — «надёжный»
 `),
     focusFile: "py",
