@@ -4,6 +4,7 @@ import { useMemo, useState, useSyncExternalStore } from "react";
 import { PracticeBlock } from "@/components/studio/PracticeBlock";
 import { lessons } from "@/content/lessons/catalog";
 import { pickDaily, todayKey } from "@/lib/daily/pick";
+import { useHard } from "@/lib/lessons/useHard";
 
 const KEY = "codequest:daily:v1";
 const listeners = new Set<() => void>();
@@ -35,7 +36,8 @@ export function DailyWarmup({ completed }: { completed: string[] }) {
     readDone,
     () => "",
   );
-  const items = useMemo(() => pickDaily(lessons, completed, `${date}#${round}`), [completed, date, round]);
+  const hard = useHard();
+  const items = useMemo(() => pickDaily(lessons, completed, `${date}#${round}`, 4, hard), [completed, date, round, hard]);
   if (items.length < 2) return null;
   const doneToday = doneDate === date && round === 0;
 

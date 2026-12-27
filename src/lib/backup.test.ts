@@ -18,6 +18,14 @@ describe("резервная копия", () => {
     }
   });
 
+  it("переносит звёзды экспедиции, а старая копия их не стирает", () => {
+    const expedition = { version: 1 as const, stars: { "les-1": 3, "net-takogo": 3, "les-2": 9 }, code: { "les-1": "robot.right(4)" } };
+    const parsed = parseBackup(makeBackup(EMPTY_PROGRESS, [], expedition));
+    expect(parsed.ok && parsed.expedition).toEqual({ version: 1, stars: { "les-1": 3 }, code: { "les-1": "robot.right(4)" } });
+    const old = parseBackup(JSON.stringify({ kind: "codequest-backup", version: 1, progress: null, projects: [] }));
+    expect(old.ok && old.expedition).toBeNull();
+  });
+
   it("отклоняет чужие и испорченные файлы с понятной причиной", () => {
     expect(parseBackup("не json").ok).toBe(false);
     expect(parseBackup(JSON.stringify({ kind: "other" })).ok).toBe(false);

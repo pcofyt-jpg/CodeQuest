@@ -8,6 +8,8 @@ import { lessons } from "@/content/lessons/catalog";
 import { currentLessonIndex } from "@/lib/lessons/access";
 import { bigCourseStat, cardTitle, courseStat, lessonWord } from "@/lib/courses/progressView";
 import { progressStore } from "@/lib/progress/store";
+import { expeditionStore } from "@/lib/expedition/store";
+import { hardStore } from "@/lib/lessons/hard";
 import { motivationStore } from "@/lib/motivation/store";
 import { useHydrated, useProgress } from "@/lib/progress/useProgress";
 import { useMotivation } from "@/lib/motivation/useMotivation";
@@ -52,6 +54,11 @@ export function ProgressPage() {
           {doneCount === 0 ? "Начать →" : "Открыть →"}
         </Link>
       </section>
+
+      <Link href="/vzroslomu/" className="flex min-h-11 flex-col rounded-3xl border border-line bg-surface p-5">
+        <span className="text-lg font-extrabold">Показать взрослому</span>
+        <span className="mt-1 text-[15px] text-muted">Одна страница: что пройдено, где было трудно и о чём спросить.</span>
+      </Link>
 
       <div className={`flex flex-col gap-5 ${hydrated ? "" : "opacity-0"}`}>
         {BIG_COURSES.map((big) => {
@@ -111,6 +118,8 @@ export function ProgressPage() {
                   onClick={() => {
                     progressStore.resetAll();
                     motivationStore.resetAll();
+                    hardStore.resetAll();
+                    expeditionStore.resetAll();
                     setConfirmReset(false);
                   }}
                 >

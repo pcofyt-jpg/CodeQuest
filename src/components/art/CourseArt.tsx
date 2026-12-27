@@ -7,6 +7,8 @@ const ART_FILE: Record<string, string> = {
   "zadachnik-1": "zadachnik-1.webp",
   "nastoyashchij-sajt": "nastoyashchij-sajt.webp",
   "zadachnik-2": "zadachnik-2.webp",
+  "zadachnik-3": "zadachnik-2.webp",
+  "py-zadachnik": "zadachnik-1.webp",
   obrazec: "obrazec.webp",
   python: "python.webp",
   "python-2": "python.webp",

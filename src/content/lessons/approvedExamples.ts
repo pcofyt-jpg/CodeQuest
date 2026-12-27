@@ -173,6 +173,18 @@ export const APPROVED_EXAMPLE_SLUGS: readonly string[] = [
   "py-plan-do-koda",
   "py-otzyv",
   "py-ekzamen",
+  "zj-pianino",
+  "zj-svetofor",
+  "zj-soobshchenie",
+  "zj-lyubimyj-cvet",
+  "zj-zvyozdy",
+  "zj-turnir",
+  "zp-pryzhki",
+  "zp-verevka",
+  "zp-otvet",
+  "zp-progulka",
+  "zp-blizhe",
+  "zp-dnevnik-chteniya",
 ];
 
 const approved = new Set(APPROVED_EXAMPLE_SLUGS);

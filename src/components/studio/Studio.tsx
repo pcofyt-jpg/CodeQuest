@@ -9,9 +9,12 @@ import type { CodeFile, Lesson, ProjectFiles } from "@/content/lessons/types";
 import { downloadSite } from "@/lib/export/site";
 import { progressStore, type QuizScore } from "@/lib/progress/store";
 import { currentLessonIndex, isLessonOpen } from "@/lib/lessons/access";
-import { courseLabel, courses } from "@/content/courses";
-import { nextLessonInBigCourse } from "@/lib/courses/progressView";
+import { bigCourseOfChapter, courseLabel, courses } from "@/content/courses";
+import { bigCourseLessons, nextLessonInBigCourse } from "@/lib/courses/progressView";
 import { attemptsStore } from "@/lib/lessons/attempts";
+import { HARD_AFTER_FAILS, hardStore } from "@/lib/lessons/hard";
+import { useHard } from "@/lib/lessons/useHard";
+import { pickRecall } from "@/lib/daily/recall";
 import { useHydrated, useProgress } from "@/lib/progress/useProgress";
 import { lessonCheckpoint, lessonStarter } from "@/lib/lessons/projectFlow";
 import { isProjectReviewLesson } from "@/lib/lessons/solutionReview";
@@ -185,7 +188,10 @@ function Workspace({ lesson, index, completedSlugs, starter, checkpoint, initial
       motivationStore.clearReview(lessonReviewId(lesson.slug));
     } else if (runner.outcome.status === "done") {
       attemptsStore.noteCheck(lesson.slug, runner.outcome.files, false);
-      if (attemptsStore.get(lesson.slug) >= 3) motivationStore.markReview(lessonReviewId(lesson.slug));
+      if (attemptsStore.get(lesson.slug) >= HARD_AFTER_FAILS) {
+        motivationStore.markReview(lessonReviewId(lesson.slug));
+        hardStore.mark(lesson.slug);
+      }
     }
   }, [runner.outcome, lesson.slug, completedSlugs]);
   const failedAttempts = useSyncExternalStore(
@@ -224,6 +230,12 @@ function Workspace({ lesson, index, completedSlugs, starter, checkpoint, initial
     isProjectReviewLesson(lesson.slug) && lesson.track === "project"
       ? (checkpoint ?? lesson.starter ?? lessonStart)
       : files;
+
+  // «Вспомни»: выбираем один раз при открытии урока, чтобы задание не менялось на ходу.
+  const hard = useHard();
+  const [recall] = useState(() =>
+    pickRecall(bigCourseLessons(bigCourseOfChapter(lesson.course).id), lesson.slug, completedSlugs, hard),
+  );
 
   const handleCheckpoint = checkpoint ? () => replaceCode(checkpoint) : null;
 
@@ -295,6 +307,8 @@ function Workspace({ lesson, index, completedSlugs, starter, checkpoint, initial
             failedAttempts={failedAttempts}
             currentFiles={files}
             plusBaseline={plusBaseline}
+            recall={recall}
+            piecesStarter={checkpoint ?? lesson.starter ?? lessonStart}
             reviewAfterRestart={reviewAfterRestart}
             onShowHint={() => setHintsShown((n) => Math.min(n + 1, lesson.hints.length))}
             outcome={runner.outcome}

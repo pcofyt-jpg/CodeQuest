@@ -3,6 +3,7 @@ import type { Exercise, Lesson } from "@/content/lessons/types";
 /**
  * «Разминка дня»: короткие задания из уже пройденных уроков — вперемешку HTML, CSS, JavaScript и Python.
  * Повторение с промежутками: чем раньше пройден урок, тем чаще его задания попадаются.
+ * Уроки, где было трудно, попадаются втрое чаще.
  * Набор один на весь день (зерно — дата), из одного урока — не больше двух заданий.
  */
 export type DailyItem = { exercise: Exercise; caption: string };
@@ -22,12 +23,12 @@ function hash(text: string): number {
   return h >>> 0;
 }
 
-export function pickDaily(lessons: Lesson[], completed: string[], seedText: string, count = 4): DailyItem[] {
+export function pickDaily(lessons: Lesson[], completed: string[], seedText: string, count = 4, hard: string[] = []): DailyItem[] {
   const pool: (DailyItem & { weight: number; slug: string })[] = [];
   completed.forEach((slug, order) => {
     const l = lessons.find((x) => x.slug === slug);
     if (!l?.practice?.length) return;
-    const weight = completed.length - order; // раньше пройден — больше вес
+    const weight = (completed.length - order) * (hard.includes(slug) ? 3 : 1); // раньше пройден — больше вес
     for (const exercise of l.practice) pool.push({ exercise, caption: `из урока «${l.title}»`, weight, slug });
   });
   const random = rng(hash(seedText));
