@@ -5,6 +5,7 @@ import { courses } from "@/content/courses";
 import { runSourceCheck } from "@/lib/checks/sourceChecks";
 import { countLines, meetsMust } from "@/lib/expedition/evaluate";
 import { isLevelOpen, isWorldOpen } from "@/lib/expedition/store";
+import { buildPreviewDocument } from "@/lib/preview/buildDocument";
 import type { Check, ProjectFiles } from "@/content/lessons/types";
 
 const js = (code: string): ProjectFiles => ({ html: "", css: "", js: code });
@@ -87,5 +88,16 @@ describe("методист: экспедиция", () => {
     expect(meetsMust("while robot.can_right():\n    robot.right()\n", worlds[2]!.levels[0]!)).toBe(true);
     expect(meetsMust("def most():\n    robot.up(2)\n", worlds[3]!.levels[0]!)).toBe(true);
     expect(meetsMust("for i in range(3):\n    robot.up(2)\n", worlds[3]!.levels[0]!)).toBe(false);
+  });
+});
+
+describe("уроки с проверкой функции можно пройти", () => {
+  it("проверочный скрипт не вызывает eval: политика фрейма его запрещает", () => {
+    const { html } = buildPreviewDocument({ html: "<p>1</p>", css: "", js: "" }, { token: "t", checks: [] });
+    expect(html).not.toMatch(/\beval\b\s*\)?\s*\(/);
+  });
+  it("у пульта счётчик проверяется первым, пока страница свежая", () => {
+    const first = getLesson("zj-pult")!.checks[0]!;
+    expect(JSON.stringify(first)).toContain("#count");
   });
 });

@@ -68,7 +68,7 @@ export const worlds: ExpeditionWorld[] = [
   {
     id: "les",
     title: "Лесная тропа",
-    about: "Маяк погас: его кристаллы раскатились по свету. Кью идёт их собирать, а дорогу пишешь ты. Мир открывается после урока «Маршрут робота».",
+    about: "Маяк погас: его кристаллы раскатились по свету. Кью идёт их собирать, а дорогу пишешь ты.",
     requires: "robot-marshrut",
     commands: [
       { code: "robot.right(3)", what: "три шага вправо" },
@@ -215,7 +215,7 @@ export const worlds: ExpeditionWorld[] = [
         start: "robot.right(3)\n",
         hint: "Цикл while проверяет датчик перед каждым шагом. Внутри цикла — один шаг.",
         maxLines: 2,
-        must: "while\\s+robot\\.can_right\\s*\\(",
+        must: "while\\s+(?:not\\s+)?robot\\.(?:can_right|at_flag)\\s*\\(",
         solution: "while robot.can_right():\n    robot.right()\n",
       },
       {

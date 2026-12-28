@@ -31,7 +31,7 @@ export function PracticeHubPage() {
         <span className="text-lg font-extrabold">Экспедиция Кью</span>
         <span className="mt-1 text-[15px]">
           Игра, где робота ведёт твой код на Python: {allLevels.length} уровней.
-          {hydrated && stars > 0 ? ` Звёзд: ${stars} из ${MAX_STARS}.` : " Первый мир открыт всем."}
+          {hydrated && stars > 0 ? ` Звёзд: ${stars} из ${MAX_STARS}.` : " Первый мир откроется после урока «Маршрут с поворотами»."}
         </span>
       </Link>
 
