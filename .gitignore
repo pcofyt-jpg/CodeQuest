@@ -11,3 +11,6 @@ next-env.d.ts
 
 # Файлы Python (копируются из node_modules при сборке)
 public/pyodide/
+
+# Список уроков для e2e/test_every_lesson.py (создаётся перед проверкой)
+e2e/.lessons.json
