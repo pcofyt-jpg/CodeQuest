@@ -68,6 +68,23 @@ jobs:
           # Берём из Variables, а если его положили в Secrets — оттуда.
           NEXT_PUBLIC_AI_MENTOR_URL: ${{ vars.AI_MENTOR_URL || secrets.AI_MENTOR_URL }}
 
+      # Собранный сайт открывается в браузере: каждый урок должен проходиться образцом.
+      # Если хоть один урок сломан, сайт не обновится.
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Все уроки в браузере
+        timeout-minutes: 40
+        env:
+          BASE_URL: http://localhost:3000
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+          python -m http.server 3000 --directory out > /dev/null 2>&1 &
+          curl --silent --fail --retry 10 --retry-connrefused --retry-delay 1 http://localhost:3000/ > /dev/null
+          python e2e/test_every_lesson.py
+
       - uses: actions/upload-pages-artifact@v5
         with:
           path: out
